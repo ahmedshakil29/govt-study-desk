@@ -2414,3 +2414,949 @@ Chain-এ উপাদান = 4
 - Dijkstra: ঋণাত্মক edge-এ সঠিক ফলের নিশ্চয়তা নেই।
 - Prim: Minimum Spanning Tree বের করে।
 - Kruskal: এটিও Minimum Spanning Tree-র algorithm।
+
+# IT Jobs Preparation Hub — Most Important MCQs (প্রশ্ন ১–৪০)
+
+**মোট প্রশ্ন:** ৪০টি
+**যাচাইয়ের তারিখ:** ১ ডিসেম্বর ২০২৬
+**অপশন চিহ্ন:** PDF-এর A, B, C, D = এই ফাইলের ক, খ, গ, ঘ
+
+## যাচাইয়ের ফলাফল
+
+৪০টি প্রশ্নে কোনো উত্তর নিশ্চিতভাবে ভুল পাওয়া যায়নি। তবে নিচের প্রশ্নগুলোতে মতভেদ, শর্ত বা শব্দচয়নের সমস্যা আছে।
+
+### সতর্কতার প্রশ্ন (⚠️)
+
+| প্রশ্ন | PDF-এর উত্তর    | মন্তব্য                                                                 |
+| ------ | --------------- | ----------------------------------------------------------------------- |
+| ৬      | ঘ (Round Robin) | FCFS-ও সাধারণ শর্তে starvation-free; পরীক্ষার প্রচলিত উত্তর Round Robin |
+| ৯      | খ (LRU)         | সবচেয়ে কম fault দেয় Optimal (অপশনে নেই); LRU সব ক্ষেত্রে সেরা নয়     |
+| ১১     | গ (3NF)         | BCNF-ও transitive dependency রাখে না; তবে প্রথম দূর করে 3NF             |
+| ১৬     | খ (Reliable)    | TCP connection-oriented এবং stateful-ও                                  |
+| ২১     | গ               | কিছু মডেলে প্রথম ধাপ Planning (অপশনে নেই)                               |
+| ২৪     | খ               | সঠিকভাবে বললে "linearly independent path"-এর সংখ্যা, সব path নয়        |
+| ৩৮     | ক (2^l)         | root level 0 হলে ক; root level 1 হলে খ                                  |
+
+---
+
+### ১. Time complexity of Binary Search?
+
+- ক. O(n)
+- **খ. O(log n)** ✅
+- গ. O(n log n)
+- ঘ. O(1)
+
+**ব্যাখ্যা:** Binary Search sorted ডেটায় মাঝের element-এর সাথে তুলনা করে প্রতিবার অনুসন্ধানের পরিসর অর্ধেক করে। Worst ও average case O(log n), best case O(1)।
+
+**সমাধান:**
+
+সূত্র: T(n) = T(n/2) + O(1)
+
+k ধাপ পরে বাকি element = n / 2ᵏ
+
+শেষ অবস্থায় n / 2ᵏ = 1
+
+2ᵏ = n
+
+k = log₂ n
+
+∴ সময় = **O(log n)**
+
+**যাচাই:**
+
+n = 16 হলে পরিসর: 16 → 8 → 4 → 2 → 1
+
+অর্ধেক করা হয়েছে 4 বার
+
+log₂ 16 = 4 ✓
+
+**ভুল অপশন:**
+
+- ক. O(n): Linear Search-এর সময়।
+- গ. O(n log n): দক্ষ comparison sort-এর সময়।
+- ঘ. O(1): কেবল best case (প্রথম তুলনাতেই পাওয়া গেলে)।
+
+---
+
+### ২. Worst-case complexity of Quick Sort?
+
+- ক. O(n log n)
+- খ. O(log n)
+- **গ. O(n²)** ✅
+- ঘ. O(n)
+
+**ব্যাখ্যা:** প্রতিবার pivot সবচেয়ে ছোট বা বড় element হলে partition অত্যন্ত অসম হয়। যেমন প্রথম বা শেষ element-কে pivot ধরলে আগে থেকে sorted array-তে এমন হয়।
+
+**সমাধান:**
+
+সূত্র: T(n) = T(n − 1) + O(n)
+
+মোট তুলনা = (n − 1) + (n − 2) + ... + 1
+
+= n(n − 1) / 2
+
+∴ সময় = **O(n²)**
+
+**যাচাই:**
+
+n = 5 হলে তুলনা = 4 + 3 + 2 + 1 = 10
+
+5 × 4 / 2 = 10 ✓
+
+**ভুল অপশন:**
+
+- ক. O(n log n): best ও average case।
+- খ. O(log n): balanced partition-এ recursion stack-এর গভীরতা এই মানের হয়, মোট সময় নয়।
+- ঘ. O(n): সব element অন্তত একবার দেখতে হয়, তবে worst case এর চেয়ে অনেক বেশি।
+
+---
+
+### ৩. Which data structure uses LIFO?
+
+- ক. Queue
+- **খ. Stack** ✅
+- গ. Tree
+- ঘ. Graph
+
+**ব্যাখ্যা:** **LIFO (Last In First Out)**: সবশেষে যা ঢোকে তা আগে বের হয়। Stack-এর প্রধান অপারেশন push, pop ও peek। ব্যবহার: function call, undo, expression evaluation।
+
+উদাহরণ: push 1, push 2, push 3 করার পর pop করলে প্রথমে 3 বের হবে।
+
+**ভুল অপশন:**
+
+- ক. Queue: FIFO।
+- গ. Tree: hierarchical স্ট্রাকচার।
+- ঘ. Graph: vertex ও edge-এর সমষ্টি।
+
+---
+
+### ৪. Minimum number of edges in a tree with n nodes?
+
+- ক. n
+- খ. n+1
+- **গ. n-1** ✅
+- ঘ. n²
+
+**ব্যাখ্যা:** Tree হলো connected ও cycle-বিহীন graph। n (≥ 1) node-এর tree-তে সবসময় ঠিক **n − 1** টি edge থাকে। তাই সর্বনিম্ন ও সর্বোচ্চ সংখ্যা একই।
+
+**সমাধান:**
+
+সূত্র: E = n − 1
+
+root ছাড়া প্রতিটি node-এর একটি করে parent edge আছে
+
+root ছাড়া node সংখ্যা = n − 1
+
+∴ edge সংখ্যা = **n − 1**
+
+**যাচাই:**
+
+n = 4 হলে: A — B — C — D
+
+edge আছে 3টি
+
+4 − 1 = 3 ✓
+
+**ভুল অপশন:**
+
+- ক. n: n টি edge হলে connected graph-এ cycle তৈরি হয়।
+- খ. n+1: একাধিক cycle তৈরি হয়।
+- ঘ. n²: simple graph-এ এত edge সম্ভব নয়।
+
+---
+
+### ৫. BFS uses:
+
+- ক. Stack
+- **খ. Queue** ✅
+- গ. Priority Queue
+- ঘ. Heap
+
+**ব্যাখ্যা:** **Breadth First Search** আগে সব প্রতিবেশী node দেখে, তারপর পরের স্তরে যায়। FIFO Queue এই ক্রম বজায় রাখে। Time complexity (adjacency list) O(V + E)। Unweighted graph-এ BFS shortest path দেয়।
+
+**ভুল অপশন:**
+
+- ক. Stack: DFS-এ ব্যবহৃত হয়।
+- গ. Priority Queue: Dijkstra ও Prim-এ ব্যবহৃত হয়।
+- ঘ. Heap: priority queue বাস্তবায়ন ও Heap Sort-এ ব্যবহৃত হয়।
+
+---
+
+### ৬. Which scheduling avoids starvation?
+
+- ক. FCFS
+- খ. SJF
+- গ. Priority
+- **ঘ. Round Robin** ✅
+
+**ব্যাখ্যা:** **Round Robin** প্রতিটি process-কে পালা করে নির্দিষ্ট time quantum দেয়। n টি process ও quantum q হলে পরের পালার জন্য সর্বোচ্চ অপেক্ষা প্রায় (n − 1) × q (context switch বাদে)। তাই কেউ অনির্দিষ্টকাল বঞ্চিত হয় না।
+
+⚠️ **নোট:** প্রতিটি process শেষ হলে **FCFS-এও starvation হয় না**, যদিও convoy effect-এ অপেক্ষা দীর্ঘ হতে পারে। তবে প্রথম process অসীম loop-এ আটকে থাকলে non-preemptive FCFS-এ বাকিরা সুযোগ পায় না। তাই পরীক্ষায় সবচেয়ে উপযুক্ত উত্তর **Round Robin**।
+
+**ভুল অপশন:**
+
+- ক. FCFS: উপরের নোট দেখো।
+- খ. SJF: ছোট job বারবার এলে বড় job বঞ্চিত হতে পারে।
+- গ. Priority: কম priority-র process বঞ্চিত হতে পারে; সমাধান **aging**।
+
+---
+
+### ৭. Deadlock requires:
+
+- ক. 2 conditions
+- খ. 3 conditions
+- **গ. 4 conditions** ✅
+- ঘ. 5 conditions
+
+**ব্যাখ্যা:** Coffman-এর চারটি শর্ত **একসাথে** থাকলে deadlock হতে পারে:
+
+1. **Mutual Exclusion:** resource একবারে একটি process ব্যবহার করে
+2. **Hold and Wait:** একটি resource ধরে রেখে অন্যটির অপেক্ষা
+3. **No Preemption:** জোর করে resource কেড়ে নেওয়া যায় না
+4. **Circular Wait:** process-গুলো চক্রাকারে একে অপরের অপেক্ষায় থাকে
+
+যেকোনো একটি শর্ত ভাঙলে deadlock প্রতিরোধ করা যায়।
+
+**ঘটনাক্রম:** ১৯৭১ সালে E. G. Coffman ও সহগবেষকরা এই শর্তগুলো সুসংবদ্ধভাবে উপস্থাপন করেন।
+
+**ভুল অপশন:** ২, ৩ বা ৫ সংখ্যাগুলো প্রচলিত তত্ত্বের সাথে মেলে না।
+
+---
+
+### ৮. Thrashing occurs due to:
+
+- ক. CPU overload
+- **খ. Excessive paging** ✅
+- গ. Deadlock
+- ঘ. Fragmentation
+
+**ব্যাখ্যা:** Process-গুলোর প্রয়োজনের তুলনায় memory frame কম হলে বারবার page fault হয়। তখন system কাজের চেয়ে page আনা-নেওয়াতেই বেশি সময় ব্যয় করে এবং CPU utilization কমে যায়। প্রতিকার: working set model, page fault frequency নিয়ন্ত্রণ, multiprogramming-এর মাত্রা কমানো।
+
+**ভুল অপশন:**
+
+- ক. CPU overload: thrashing-এ CPU বরং অনেক সময় অলস থাকে।
+- গ. Deadlock: process-গুলো অপেক্ষায় আটকে যাওয়া, আলাদা সমস্যা।
+- ঘ. Fragmentation: memory-র অপচয়, thrashing-এর সরাসরি সংজ্ঞাগত কারণ নয়।
+
+---
+
+### ৯. Page replacement algorithm with least faults generally:
+
+- ক. FIFO
+- **খ. LRU** ✅
+- গ. Random
+- ঘ. FCFS
+
+**ব্যাখ্যা:** **LRU (Least Recently Used)** সবচেয়ে দীর্ঘ সময় অব্যবহৃত page সরায়। locality of reference-এর কারণে বাস্তবে এটি সাধারণত FIFO ও Random-এর চেয়ে কম fault দেয়। LRU-তে Belady's anomaly হয় না।
+
+⚠️ **নোট:** তাত্ত্বিকভাবে সর্বনিম্ন fault দেয় **Optimal (OPT)**, যা অপশনে নেই। এটি ভবিষ্যতের reference জানা ধরে নেয়। কিছু বিশেষ reference string-এ LRU অন্য পদ্ধতির চেয়ে খারাপও করতে পারে; তাই প্রশ্নে "generally" বলা হয়েছে।
+
+**ভুল অপশন:**
+
+- ক. FIFO: সবচেয়ে পুরোনো page সরায়; Belady's anomaly হতে পারে।
+- গ. Random: ব্যবহারের ইতিহাস বিবেচনা করে না।
+- ঘ. FCFS: মূলত CPU/disk scheduling-এর নাম।
+
+---
+
+### ১০. Semaphore is used for:
+
+- ক. Scheduling
+- খ. Memory allocation
+- **গ. Synchronization** ✅
+- ঘ. Paging
+
+**ব্যাখ্যা:** **Semaphore** একটি integer variable, যা `wait()` (P) ও `signal()` (V) নামের atomic অপারেশন দিয়ে নিয়ন্ত্রিত হয়। এটি process synchronization ও critical section-এ প্রবেশ নিয়ন্ত্রণ করে। ধরন: binary ও counting semaphore।
+
+```c
+wait(S);      // S কম থাকলে অপেক্ষা
+/* critical section */
+signal(S);    // resource ছেড়ে দেওয়া
+```
+
+**ঘটনাক্রম:** Edsger W. Dijkstra ১৯৬০-এর দশকে semaphore ধারণা দেন।
+
+**ভুল অপশন:**
+
+- ক. Scheduling: scheduler-এর কাজ।
+- খ. Memory allocation: memory manager-এর কাজ।
+- ঘ. Paging: memory management কৌশল।
+
+---
+
+### ১১. Which normal form removes transitive dependency?
+
+- ক. 1NF
+- খ. 2NF
+- **গ. 3NF** ✅
+- ঘ. BCNF
+
+**ব্যাখ্যা:** কোনো non-key attribute অন্য non-key attribute-এর মাধ্যমে key-র ওপর নির্ভর করলে তা transitive dependency। **3NF** = 2NF + non-prime attribute-এর transitive dependency নেই।
+
+উদাহরণ: `Student(ID, DeptID, DeptName)`-এ ID → DeptID → DeptName। ভাগ করলে হয় `Student(ID, DeptID)` ও `Department(DeptID, DeptName)`।
+
+⚠️ **নোট:** BCNF 3NF-এর চেয়ে কঠোর, তাই সেখানেও এমন dependency থাকে না। প্রশ্নে সাধারণত যে ধাপে প্রথম দূর হয় সেটি চাওয়া হয়।
+
+**ভুল অপশন:**
+
+- ক. 1NF: atomic value নিশ্চিত করে।
+- খ. 2NF: partial dependency দূর করে।
+- ঘ. BCNF: প্রতিটি non-trivial dependency-র বাম পাশ superkey হতে হয়।
+
+---
+
+### ১২. ACID property 'A' stands for:
+
+- ক. Accuracy
+- **খ. Atomicity** ✅
+- গ. Access
+- ঘ. Allocation
+
+**ব্যাখ্যা:** ACID = **Atomicity, Consistency, Isolation, Durability**। Atomicity মানে transaction-এর সব কাজ সম্পন্ন হবে, নয়তো কোনোটিই কার্যকর হবে না। যেমন টাকা পাঠাতে debit হয়ে credit ব্যর্থ হলে পুরোটা rollback হয়।
+
+**ঘটনাক্রম:** ১৯৮৩ সালে Theo Härder ও Andreas Reuter "ACID" শব্দটি প্রচলন করেন।
+
+**ভুল অপশন:** Accuracy, Access ও Allocation ACID-এর কোনো property নয়।
+
+---
+
+### ১৩. Primary key can be:
+
+- ক. NULL
+- খ. Duplicate
+- **গ. Unique & Not NULL** ✅
+- ঘ. Foreign
+
+**ব্যাখ্যা:** Primary key table-এর প্রতিটি row আলাদাভাবে শনাক্ত করে, তাই এটি unique ও NOT NULL। একটি table-এ একটিই primary key থাকে, তবে তা একাধিক column নিয়ে (composite) হতে পারে। কোনো column একই সাথে primary key ও foreign key-ও হতে পারে, কিন্তু সেটি primary key-র আবশ্যিক বৈশিষ্ট্য নয়।
+
+```sql
+CREATE TABLE students (
+    id INT PRIMARY KEY,
+    name VARCHAR(100)
+);
+```
+
+**ভুল অপশন:**
+
+- ক. NULL: অনুমোদিত নয়।
+- খ. Duplicate: অনুমোদিত নয়।
+- ঘ. Foreign: অন্য table-এর key-কে reference করার ভূমিকা।
+
+---
+
+### ১৪. SQL clause used with aggregate & non-aggregate column:
+
+- ক. HAVING
+- খ. WHERE
+- **গ. GROUP BY** ✅
+- ঘ. ORDER BY
+
+**ব্যাখ্যা:** SELECT-এ aggregate function-এর সাথে সাধারণ column থাকলে সাধারণত সেই column **GROUP BY**-তে দিতে হয় (functional dependency-র কিছু ব্যতিক্রম আছে)।
+
+```sql
+SELECT dept, COUNT(*) AS total
+FROM students
+GROUP BY dept
+HAVING COUNT(*) > 10;
+```
+
+**ভুল অপশন:**
+
+- ক. HAVING: group তৈরির পর group filter করে।
+- খ. WHERE: group করার আগে row filter করে।
+- ঘ. ORDER BY: ফলাফল সাজায়।
+
+---
+
+### ১৫. Join that returns common records:
+
+- ক. LEFT
+- খ. RIGHT
+- **গ. INNER** ✅
+- ঘ. FULL
+
+**ব্যাখ্যা:** **INNER JOIN** কেবল সেই row-গুলো দেয়, যেখানে দুই table-এ join condition মেলে।
+
+```sql
+SELECT s.name, d.dept_name
+FROM students s
+INNER JOIN departments d ON s.dept_id = d.id;
+```
+
+**ভুল অপশন:**
+
+- ক. LEFT: বাম table-এর সব row ও ডানের মিল থাকা row।
+- খ. RIGHT: ডান table-এর সব row ও বামের মিল থাকা row।
+- ঘ. FULL: দুই table-এর সব row; অমিল অংশে NULL।
+
+---
+
+### ১৬. TCP is:
+
+- ক. Connectionless
+- **খ. Reliable** ✅
+- গ. Unreliable
+- ঘ. Stateless
+
+**ব্যাখ্যা:** **TCP (Transmission Control Protocol)** নির্ভরযোগ্য, connection-oriented, Transport layer প্রোটোকল। এটি three-way handshake (SYN → SYN-ACK → ACK), sequence number, acknowledgment, retransmission, flow control ও congestion control ব্যবহার করে।
+
+⚠️ **নোট:** TCP সংযোগের অবস্থা সংরক্ষণ করে, তাই এটি stateful। অপশনে "Connection-oriented" থাকলে সেটিও সঠিক হতো।
+
+**ভুল অপশন:**
+
+- ক. Connectionless: UDP-র বৈশিষ্ট্য।
+- গ. Unreliable: UDP-র বৈশিষ্ট্য।
+- ঘ. Stateless: TCP stateful।
+
+---
+
+### ১৭. Which layer handles routing?
+
+- ক. Transport
+- **খ. Network** ✅
+- গ. Data Link
+- ঘ. Session
+
+**ব্যাখ্যা:** OSI মডেলের **Network layer (Layer 3)** logical addressing (IP) ও routing করে। Router এই স্তরের প্রধান ডিভাইস।
+
+**ভুল অপশন:**
+
+- ক. Transport (Layer 4): end-to-end যোগাযোগ, port।
+- গ. Data Link (Layer 2): framing, MAC address, switching।
+- ঘ. Session (Layer 5): session স্থাপন ও নিয়ন্ত্রণ।
+
+---
+
+### ১৮. Port number size:
+
+- ক. 8 bit
+- **খ. 16 bit** ✅
+- গ. 32 bit
+- ঘ. 64 bit
+
+**ব্যাখ্যা:** TCP ও UDP header-এ source ও destination port প্রতিটি 16 bit।
+
+**সমাধান:**
+
+সূত্র: মোট মান = 2ᵇ (b = bit সংখ্যা)
+
+মোট port = 2¹⁶
+
+= 65,536
+
+পরিসর = **0 থেকে 65535**
+
+**যাচাই:**
+
+65535 + 1 = 65536 = 2¹⁶ ✓
+
+**ভুল অপশন:** 8 bit-এ মাত্র 256টি মান হয়। 32 ও 64 bit TCP/UDP port-এর আকার নয়। পরিসর: well-known 0–1023, registered 1024–49151, dynamic 49152–65535।
+
+---
+
+### ১৯. IPv4 size:
+
+- ক. 16 bit
+- **খ. 32 bit** ✅
+- গ. 64 bit
+- ঘ. 128 bit
+
+**ব্যাখ্যা:** IPv4 address 32 bit, যা চারটি 8-bit octet হিসেবে dotted decimal-এ লেখা হয়, যেমন 192.168.1.1।
+
+**সমাধান:**
+
+সূত্র: মোট bit = octet সংখ্যা × 8
+
+= 4 × 8
+
+= **32 bit**
+
+মোট address = 2³²
+
+= 4,294,967,296
+
+**যাচাই:**
+
+8 + 8 + 8 + 8 = 32 ✓
+
+**ভুল অপশন:**
+
+- ক ও গ: IP address-এর আকার নয়।
+- ঘ. 128 bit: IPv6-এর আকার।
+
+---
+
+### ২০. Sliding window is used for:
+
+- ক. Routing
+- **খ. Flow control** ✅
+- গ. Switching
+- ঘ. Framing
+
+**ব্যাখ্যা:** **Sliding Window** পদ্ধতিতে প্রেরক acknowledgment পাওয়ার আগে window-র আকার পর্যন্ত একাধিক frame বা byte পাঠাতে পারে। এতে প্রাপকের সামর্থ্য অনুযায়ী প্রবাহ নিয়ন্ত্রিত হয় এবং link-এর ব্যবহার বাড়ে। Go-Back-N ও Selective Repeat এর ওপর ভিত্তি করে error control-ও করে।
+
+**ভুল অপশন:**
+
+- ক. Routing: পথ নির্বাচন।
+- গ. Switching: frame বা packet এক port থেকে অন্য port-এ পাঠানো।
+- ঘ. Framing: bit stream-কে frame-এ ভাগ করা।
+
+---
+
+### ২১. First phase of SDLC:
+
+- ক. Coding
+- খ. Testing
+- **গ. Requirement Analysis** ✅
+- ঘ. Maintenance
+
+**ব্যাখ্যা:** দেওয়া অপশনগুলোর মধ্যে **Requirement Analysis** সবার আগে আসে। এখানে ব্যবহারকারীর চাহিদা সংগ্রহ করে SRS (Software Requirements Specification) তৈরি করা হয়।
+
+**ঘটনাক্রম:** Requirement Analysis → Design → Coding → Testing → Deployment → Maintenance
+
+⚠️ **নোট:** অনেক SDLC বর্ণনায় প্রথম ধাপ **Planning** বা feasibility study। সেটি অপশনে থাকলে উৎস বা পাঠ্যবই অনুযায়ী উত্তর বদলাতে পারে।
+
+**ভুল অপশন:** Coding, Testing ও Maintenance requirement নির্ধারণের পরের ধাপ।
+
+---
+
+### ২২. Waterfall model is:
+
+- ক. Iterative
+- **খ. Linear** ✅
+- গ. Spiral
+- ঘ. Agile
+
+**ব্যাখ্যা:** **Waterfall** একটি linear sequential মডেল: এক ধাপ শেষ করে পরের ধাপে যাওয়া হয়। Requirement স্পষ্ট ও স্থির থাকলে এটি উপযোগী; পরে পরিবর্তন করা ব্যয়বহুল।
+
+**ঘটনাক্রম:** ১৯৭০ সালে Winston W. Royce-এর প্রবন্ধে ধাপভিত্তিক এই চিত্র পরিচিতি পায় (তিনি এর সীমাবদ্ধতাও দেখান)।
+
+**ভুল অপশন:**
+
+- ক. Iterative: বারবার চক্রে উন্নয়ন।
+- গ. Spiral: risk analysis-কেন্দ্রিক আলাদা মডেল (Barry Boehm)।
+- ঘ. Agile: iterative ও incremental পদ্ধতি।
+
+---
+
+### ২৩. Black-box testing checks:
+
+- ক. Internal logic
+- খ. Code
+- **গ. Functionality** ✅
+- ঘ. Structure
+
+**ব্যাখ্যা:** **Black-box testing**-এ ভেতরের code না দেখে input দিয়ে output যাচাই করা হয়। কৌশল: Equivalence Partitioning, Boundary Value Analysis, Decision Table।
+
+উদাহরণ: বয়সের বৈধ সীমা 18–60 হলে 17, 18, 60, 61 দিয়ে পরীক্ষা করা।
+
+**ভুল অপশন:** Internal logic, Code ও Structure পরীক্ষা করা হয় **White-box testing**-এ।
+
+---
+
+### ২৪. Cyclomatic complexity measures:
+
+- ক. Code length
+- **খ. Number of paths** ✅
+- গ. Memory
+- ঘ. Bugs
+
+**ব্যাখ্যা:** Cyclomatic complexity program-এর control flow graph-এ **linearly independent path**-এর সংখ্যা মাপে। মান বেশি হলে পরীক্ষা ও রক্ষণাবেক্ষণ সাধারণত কঠিন হয়। সূত্র: V(G) = E − N + 2P (E = edge, N = node, P = connected component)।
+
+**সমাধান:**
+
+উদাহরণ: একটি `if-else` যুক্ত program
+
+edge, E = 4
+
+node, N = 4
+
+component, P = 1
+
+V(G) = E − N + 2P
+
+= 4 − 4 + 2 × 1
+
+= **2**
+
+**ঘটনাক্রম:** ১৯৭৬ সালে Thomas J. McCabe এই metric প্রস্তাব করেন।
+
+⚠️ **নোট:** এটি সম্ভাব্য সব execution path-এর সংখ্যা নয়; loop থাকলে সেই সংখ্যা অনেক বড় হতে পারে।
+
+**যাচাই:**
+
+decision সংখ্যা = 1
+
+V(G) = decision + 1 = 2 ✓
+
+**ভুল অপশন:**
+
+- ক. Code length: LOC দিয়ে মাপা হয়।
+- গ. Memory: space complexity বা profiling-এর বিষয়।
+- ঘ. Bugs: সরাসরি bug গণনা করে না।
+
+---
+
+### ২৫. Agile focuses on:
+
+- ক. Documentation
+- **খ. Customer interaction** ✅
+- গ. Rigid plan
+- ঘ. No testing
+
+**ব্যাখ্যা:** Agile Manifesto-র চারটি মূল্যবোধ:
+
+1. Individuals and interactions over processes and tools
+2. Working software over comprehensive documentation
+3. **Customer collaboration** over contract negotiation
+4. Responding to change over following a plan
+
+Agile-এ ছোট iteration-এ কাজ করে নিয়মিত customer feedback নেওয়া হয়।
+
+**ঘটনাক্রম:** ২০০১ সালে যুক্তরাষ্ট্রের Utah-এর Snowbird-এ ১৭ জন সফটওয়্যার বিশেষজ্ঞ Agile Manifesto তৈরি করেন।
+
+**ভুল অপশন:**
+
+- ক. Documentation: প্রয়োজনীয়, তবে working software বেশি গুরুত্ব পায়।
+- গ. Rigid plan: Agile পরিবর্তনকে গ্রহণ করে।
+- ঘ. No testing: Agile-এ ধারাবাহিক testing হয়।
+
+---
+
+### ২৬. Lexical analyzer generates:
+
+- ক. Parse tree
+- **খ. Tokens** ✅
+- গ. Assembly code
+- ঘ. Object code
+
+**ব্যাখ্যা:** Compiler-এর প্রথম ধাপ lexical analysis source code-এর character stream পড়ে **token** তৈরি করে এবং সাধারণত whitespace ও comment বাদ দেয়।
+
+উদাহরণ: `int x = 10;` থেকে token: `int`, `x`, `=`, `10`, `;` (মোট ৫টি)।
+
+**ভুল অপশন:**
+
+- ক. Parse tree: syntax analyzer তৈরি করে।
+- গ. Assembly code: code generation-এর ফল হতে পারে।
+- ঘ. Object code: compile/assemble প্রক্রিয়ার পরবর্তী ধাপের ফল।
+
+---
+
+### ২৭. Parsing is done in:
+
+- ক. Lexical phase
+- **খ. Syntax phase** ✅
+- গ. Code gen
+- ঘ. Optimization
+
+**ব্যাখ্যা:** **Syntax analysis**-কেই parsing বলে। Parser token-গুলো grammar অনুযায়ী আছে কি না যাচাই করে parse tree তৈরি করে। ধরন: top-down (যেমন LL) ও bottom-up (যেমন LR)।
+
+**ঘটনাক্রম:** Lexical → Syntax → Semantic → Intermediate Code → Optimization → Code Generation
+
+**ভুল অপশন:**
+
+- ক. Lexical: token তৈরি।
+- গ. Code gen: target code তৈরি।
+- ঘ. Optimization: code-এর দক্ষতা বাড়ানো।
+
+---
+
+### ২৮. Symbol table stores:
+
+- ক. Keywords
+- **খ. Identifiers info** ✅
+- গ. Machine code
+- ঘ. Operators
+
+**ব্যাখ্যা:** **Symbol table** variable, function, class ইত্যাদি identifier-এর নাম, type, scope, memory location প্রভৃতি তথ্য রাখে। Compiler-এর বিভিন্ন ধাপ এটি ব্যবহার করে। সাধারণত hash table দিয়ে বাস্তবায়ন করা হয়।
+
+**ভুল অপশন:**
+
+- ক. Keywords: আগে থেকে নির্ধারিত; কিছু compiler আলাদা বা একই table-এ রাখতে পারে, কিন্তু মূল উদ্দেশ্য identifier।
+- গ. Machine code: output code-এ থাকে।
+- ঘ. Operators: language-এর পূর্বনির্ধারিত অংশ।
+
+---
+
+### ২৯. XOR truth output when inputs differ?
+
+- ক. 0
+- **খ. 1** ✅
+- গ. Both
+- ঘ. None
+
+**ব্যাখ্যা:** XOR (Exclusive OR)-এ দুই input ভিন্ন হলে output 1, একই হলে 0। Boolean রূপ: Y = A'B + AB'
+
+| A   | B   | A ⊕ B |
+| --- | --- | ----- |
+| 0   | 0   | 0     |
+| 0   | 1   | 1     |
+| 1   | 0   | 1     |
+| 1   | 1   | 0     |
+
+**ভুল অপশন:** 0 আসে কেবল input একই হলে। নির্দিষ্ট input-এ output একটিই, তাই "Both" বা "None" হয় না।
+
+---
+
+### ৩০. Flip-flop is:
+
+- ক. Combinational
+- **খ. Sequential** ✅
+- গ. Linear
+- ঘ. Analog
+
+**ব্যাখ্যা:** **Flip-flop** ১ bit তথ্য ধরে রাখার memory element। এর output বর্তমান input এবং আগের state-এর ওপর নির্ভর করতে পারে, তাই এটি sequential circuit। ধরন: SR, JK, D, T।
+
+**ভুল অপশন:**
+
+- ক. Combinational: output কেবল বর্তমান input-এর ওপর নির্ভরশীল (adder, MUX)।
+- গ. Linear: এই শ্রেণিবিভাগে প্রযোজ্য নয়।
+- ঘ. Analog: flip-flop digital circuit।
+
+---
+
+### ৩১. Number of select lines in 8:1 MUX:
+
+- ক. 2
+- **খ. 3** ✅
+- গ. 4
+- ঘ. 8
+
+**ব্যাখ্যা:** Multiplexer অনেক input থেকে select line-এর মান অনুযায়ী একটিকে output-এ পাঠায়।
+
+**সমাধান:**
+
+সূত্র: 2ˢ = N (s = select line, N = input)
+
+2ˢ = 8
+
+2ˢ = 2³
+
+∴ s = **3**
+
+**যাচাই:**
+
+3টি select line-এ সংমিশ্রণ: 000 থেকে 111
+
+মোট = 2³ = 8 ✓
+
+**ভুল অপশন:** 2টি line দিয়ে 4:1, 4টি দিয়ে 16:1 MUX হয়। 8 হলো input সংখ্যা।
+
+---
+
+### ৩২. Heap data structure used in:
+
+- ক. BFS
+- খ. DFS
+- **গ. Dijkstra** ✅
+- ঘ. Topological sort
+
+**ব্যাখ্যা:** **Dijkstra** অ্যালগরিদমে সবচেয়ে কম দূরত্বের vertex দ্রুত বের করতে **min-heap** (priority queue) ব্যবহার করা হয়। Binary heap ও adjacency list-এ সময় O((V + E) log V)। Heap ছাড়া array দিয়েও করা যায় (O(V²))। এটি ঋণাত্মক edge weight-এ সঠিক ফলের নিশ্চয়তা দেয় না।
+
+**ঘটনাক্রম:** Edsger W. Dijkstra ১৯৫৬ সালে অ্যালগরিদমটি উদ্ভাবন করেন এবং ১৯৫৯ সালে প্রকাশ করেন।
+
+**ভুল অপশন:**
+
+- ক. BFS: Queue।
+- খ. DFS: Stack বা recursion।
+- ঘ. Topological sort: সাধারণত Queue (Kahn) বা DFS।
+
+---
+
+### ৩৩. Worst-case BST search:
+
+- ক. O(log n)
+- **খ. O(n)** ✅
+- গ. O(1)
+- ঘ. O(n log n)
+
+**ব্যাখ্যা:** Binary Search Tree একদিকে হেলে (skewed) গেলে তা linked list-এর মতো হয়, তখন সব node দেখতে হতে পারে। AVL বা Red-Black Tree-তে worst case O(log n)।
+
+**সমাধান:**
+
+সূত্র: search সময় = O(h), h = tree-র উচ্চতা
+
+skewed tree-তে h = n − 1 (edge হিসেবে)
+
+সময় = O(n − 1)
+
+= **O(n)**
+
+**যাচাই:**
+
+ক্রমে 1, 2, 3, 4 insert করলে সব node ডানে যায়
+
+4 খুঁজতে তুলনা লাগে 4টি = n ✓
+
+**ভুল অপশন:**
+
+- ক. O(log n): balanced tree-তে।
+- গ. O(1): কেবল root-এই পাওয়া গেলে (best case)।
+- ঘ. O(n log n): একটি search-এ এত সময় লাগে না।
+
+---
+
+### ৩৪. Context switch occurs in:
+
+- ক. Process
+- খ. Thread
+- **গ. Both** ✅
+- ঘ. None
+
+**ব্যাখ্যা:** CPU এক process বা thread থেকে অন্যটিতে যাওয়ার সময় বর্তমান অবস্থা (register, program counter ইত্যাদি) সংরক্ষণ করে নতুনটির অবস্থা load করে। একই process-এর thread-এর মধ্যে switch সাধারণত দ্রুত, কারণ address space বদলাতে হয় না।
+
+**ভুল অপশন:** শুধু Process বা শুধু Thread অসম্পূর্ণ; "None" ভুল।
+
+---
+
+### ৩৫. Which avoids deadlock?
+
+- **ক. Banker's Algorithm** ✅
+- খ. FIFO
+- গ. LRU
+- ঘ. FCFS
+
+**ব্যাখ্যা:** **Banker's Algorithm** resource দেওয়ার আগে দেখে system **safe state**-এ থাকবে কি না। অনিরাপদ হলে অনুরোধটি অপেক্ষায় রাখে। শর্ত: প্রতিটি process-এর সর্বোচ্চ চাহিদা আগে জানতে হয়। সূত্র: Need = Max − Allocation।
+
+**ঘটনাক্রম:** Edsger W. Dijkstra অ্যালগরিদমটি তৈরি করেন।
+
+**ভুল অপশন:**
+
+- খ. FIFO: page replacement বা queue নীতি।
+- গ. LRU: page replacement।
+- ঘ. FCFS: scheduling নীতি।
+
+---
+
+### ৩৬. Foreign key ensures:
+
+- ক. Redundancy
+- **খ. Integrity** ✅
+- গ. Duplication
+- ঘ. Speed
+
+**ব্যাখ্যা:** **Foreign key** referential integrity নিশ্চিত করে: child table-এর মান parent table-এর referenced key-তে থাকতে হবে (column nullable হলে NULL অনুমোদিত)।
+
+```sql
+CREATE TABLE enrollments (
+    id INT PRIMARY KEY,
+    student_id INT,
+    FOREIGN KEY (student_id) REFERENCES students(id)
+);
+```
+
+**ভুল অপশন:**
+
+- ক ও গ: Redundancy বা duplication তৈরি করা এর উদ্দেশ্য নয়।
+- ঘ. Speed: দ্রুততার জন্য index ব্যবহৃত হয়; foreign key নিজে সেই নিশ্চয়তা দেয় না।
+
+---
+
+### ৩৭. DNS works on:
+
+- ক. TCP
+- খ. UDP
+- **গ. Both** ✅
+- ঘ. ICMP
+
+**ব্যাখ্যা:** DNS **port 53**-এ UDP ও TCP দুটোই ব্যবহার করে। সাধারণ query সচরাচর UDP-তে যায়। বড় বা truncated response এবং zone transfer-এ TCP ব্যবহৃত হয়। RFC 7766 অনুযায়ী সব general-purpose DNS implementation-কে দুটোই সমর্থন করতে হবে।
+
+**ভুল অপশন:**
+
+- ক ও খ: একটি মাত্র বললে অসম্পূর্ণ।
+- ঘ. ICMP: error ও diagnostic বার্তার প্রোটোকল (যেমন ping)।
+
+---
+
+### ৩৮. Binary tree max nodes at level l:
+
+- **ক. 2^l** ✅ _(root level 0 হলে; PDF-এর উত্তর)_
+- **খ. 2^(l-1)** ✅ _(root level 1 হলে)_
+- গ. l²
+- ঘ. 2l
+
+**ব্যাখ্যা:** প্রতিটি node-এর সর্বোচ্চ ২টি child থাকে, তাই প্রতি স্তরে সর্বোচ্চ node সংখ্যা দ্বিগুণ হয়।
+
+**সমাধান:**
+
+সূত্র (root level 0):
+
+level 0-তে node = 1 = 2⁰
+
+level 1-তে node = 2 = 2¹
+
+level 2-তে node = 4 = 2²
+
+∴ level l-তে সর্বোচ্চ node = **2ˡ**
+
+সূত্র (root level 1):
+
+level 1-তে node = 1 = 2⁰
+
+level 2-তে node = 2 = 2¹
+
+∴ level l-তে সর্বোচ্চ node = **2ˡ⁻¹**
+
+⚠️ **নোট:** প্রশ্নে root-এর level বলা নেই, তাই উত্তর convention-এর ওপর নির্ভরশীল। পরীক্ষায় আগে দেখো root-কে level 0 না 1 ধরা হয়েছে। কিছু না বলা থাকলে এবং দুটি অপশনই থাকলে প্রশ্নটি দ্ব্যর্থক।
+
+**যাচাই:**
+
+তৃতীয় স্তরে (root, child, grandchild) node = 4
+
+root level 0 হলে l = 2, 2² = 4 ✓
+
+root level 1 হলে l = 3, 2³⁻¹ = 4 ✓
+
+**ভুল অপশন:** l² ও 2l উপরের দ্বিগুণ হওয়ার নিয়মের সাথে সব স্তরে মেলে না।
+
+---
+
+### ৩৯. Hashing average search:
+
+- **ক. O(1)** ✅
+- খ. O(n)
+- গ. O(log n)
+- ঘ. O(n log n)
+
+**ব্যাখ্যা:** Hash function key থেকে সরাসরি index বের করে। ভালো hash function ও নিয়ন্ত্রিত load factor থাকলে average search O(1)। অনেক collision হলে worst case O(n) হতে পারে।
+
+**সমাধান:**
+
+সূত্র (chaining): গড় সময় = O(1 + α)
+
+load factor, α = n / m (n = key, m = slot)
+
+table resize করে α ধ্রুবক রাখলে
+
+O(1 + α) = **O(1)**
+
+**যাচাই:**
+
+n = 50, m = 100 হলে α = 0.5
+
+গড় chain-এর দৈর্ঘ্য ছোট ও ধ্রুবক সীমার মধ্যে ✓
+
+**ভুল অপশন:**
+
+- খ. O(n): worst case।
+- গ. O(log n): balanced search tree বা binary search।
+- ঘ. O(n log n): sorting-এর সময়।
+
+---
+
+### ৪০. Virtual memory provides:
+
+- ক. Extra CPU
+- **খ. Extra RAM illusion** ✅
+- গ. Security
+- ঘ. Bandwidth
+
+**ব্যাখ্যা:** **Virtual memory** secondary storage ব্যবহার করে physical RAM-এর চেয়ে বড় memory থাকার ধারণা দেয়। প্রয়োজনীয় page-ই RAM-এ আনা হয় (demand paging)। এটি process-গুলোর address space আলাদা রেখে সুরক্ষাতেও সাহায্য করে, তবে এই প্রশ্নে মূল সুবিধা চাওয়া হয়েছে। বাস্তবে RAM বাড়ে না এবং disk RAM-এর চেয়ে ধীর।
+
+**ভুল অপশন:**
+
+- ক. Extra CPU: processor বাড়ায় না।
+- গ. Security: সহায়ক সুবিধা, প্রধান উত্তর নয়।
+- ঘ. Bandwidth: network বা data transfer ক্ষমতার বিষয়।
+
+---
