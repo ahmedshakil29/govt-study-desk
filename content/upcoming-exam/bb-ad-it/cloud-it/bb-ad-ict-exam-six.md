@@ -1,20 +1,21 @@
-# BB AD (ICT) EXAM SIX — প্রশ্ন ও যাচাইকৃত উত্তর
+# BB AD (ICT) EXAM SIX - ALL
 
-> মোট প্রশ্ন: ৫০ | প্রতিটি ১ পয়েন্ট | সময়: ৩০ মিনিট
-> উৎস: Cloud IT Solution (Live Exam / Public Quiz)
+> Subject: ALL
+> মোট প্রশ্ন: ৫০ টি
+> Exam Mode
 
 ## ভুল উত্তরের তালিকা
 
 আপলোড করা PDF-টি একটি অমীমাংসিত পরীক্ষার পেজ (Answered 0/50)। এতে কোনো উত্তর চিহ্নিত বা দেওয়া নেই, তাই "PDF-এর উত্তর ভুল" এমন কিছু নেই। সব উত্তর নিজে যাচাই করে দেওয়া হয়েছে। যেসব প্রশ্নে সংস্করণ/পাঠ্যবই ভেদে মতভেদ বা সূক্ষ্ম সতর্কতা আছে, সেগুলো নিচে দেখানো হলো (ফাইলের ভেতরে ⚠️ নোটসহ):
 
-| প্রশ্ন | বিষয় | সতর্কতা |
-|---|---|---|
-| ২ | C-এর keyword সংখ্যা | ANSI C (C89/C90) = ৩২; C99 = ৩৭; C11 = ৪৪ — অপশনে ৩২-ই আছে |
-| ২৪ | Deadlock-এর শর্ত | প্রশ্নে "NOT necessary" চাওয়া হয়েছে; সঠিক শর্ত হলো **No Preemption**, তাই "Preemption" উত্তর |
-| ৩২ | Syntax analysis-এর আউটপুট | Parse tree; Token stream হলো lexical analysis-এর আউটপুট |
-| ৩৩ | Semicolon না থাকা | Syntax analysis (কেউ কেউ ভুলে Lexical ভাবে) |
-| ৩৫ | Network layer-এর device | Router; Switch অপশনে স্পষ্টভাবে "Layer 2" লেখা |
-| ৩৭ | Class A-এর first octet | ১–১২৬ (ব্যবহারযোগ্য); তাত্ত্বিকভাবে ০–১২৭ |
+| প্রশ্ন | বিষয়                     | সতর্কতা                                                                                        |
+| ------ | ------------------------- | ---------------------------------------------------------------------------------------------- |
+| ২      | C-এর keyword সংখ্যা       | ANSI C (C89/C90) = ৩২; C99 = ৩৭; C11 = ৪৪ — অপশনে ৩২-ই আছে                                     |
+| ২৪     | Deadlock-এর শর্ত          | প্রশ্নে "NOT necessary" চাওয়া হয়েছে; সঠিক শর্ত হলো **No Preemption**, তাই "Preemption" উত্তর |
+| ৩২     | Syntax analysis-এর আউটপুট | Parse tree; Token stream হলো lexical analysis-এর আউটপুট                                        |
+| ৩৩     | Semicolon না থাকা         | Syntax analysis (কেউ কেউ ভুলে Lexical ভাবে)                                                    |
+| ৩৫     | Network layer-এর device   | Router; Switch অপশনে স্পষ্টভাবে "Layer 2" লেখা                                                 |
+| ৩৭     | Class A-এর first octet    | ১–১২৬ (ব্যবহারযোগ্য); তাত্ত্বিকভাবে ০–১২৭                                                      |
 
 ---
 
@@ -25,9 +26,10 @@
 - গ. Guido van Rossum
 - ঘ. James Gosling
 
-**ব্যাখ্যা:** C ভাষা তৈরি করেছেন Dennis Ritchie, AT&T Bell Laboratories-এ। ১৯৬৯–১৯৭৩ সালের মধ্যে, বিশেষ করে ১৯৭২ সালে এটি গড়ে ওঠে, মূলত UNIX অপারেটিং সিস্টেম লেখার জন্য। পরে Brian Kernighan ও Ritchie-র বই *The C Programming Language* (K&R, ১৯৭৮) ভাষাটিকে জনপ্রিয় করে।
+**ব্যাখ্যা:** C ভাষা তৈরি করেছেন Dennis Ritchie, AT&T Bell Laboratories-এ। ১৯৬৯–১৯৭৩ সালের মধ্যে, বিশেষ করে ১৯৭২ সালে এটি গড়ে ওঠে, মূলত UNIX অপারেটিং সিস্টেম লেখার জন্য। পরে Brian Kernighan ও Ritchie-র বই _The C Programming Language_ (K&R, ১৯৭৮) ভাষাটিকে জনপ্রিয় করে।
 
 **ভুল অপশন:**
+
 - Bjarne Stroustrup: C++ এর স্রষ্টা (১৯৭৯ সালে "C with Classes", ১৯৮৫ সালে C++ নাম)।
 - Guido van Rossum: Python এর স্রষ্টা (প্রথম প্রকাশ ১৯৯১)।
 - James Gosling: Java এর স্রষ্টা (Sun Microsystems, ১৯৯৫)।
@@ -43,7 +45,7 @@
 
 **ব্যাখ্যা:** মূল ANSI C (C89/C90) স্ট্যান্ডার্ডে keyword আছে ৩২টি: auto, break, case, char, const, continue, default, do, double, else, enum, extern, float, for, goto, if, int, long, register, return, short, signed, sizeof, static, struct, switch, typedef, union, unsigned, void, volatile, while।
 
-⚠️ **নোট:** পরবর্তী স্ট্যান্ডার্ডে সংখ্যা বেড়েছে — C99-এ ৩৭টি (inline, restrict, _Bool, _Complex, _Imaginary যুক্ত), C11-এ ৪৪টি (_Alignas, _Alignof, _Atomic, _Generic, _Noreturn, _Static_assert, _Thread_local যুক্ত), C23-এ আরও কিছু। তবে পাঠ্যবই ও পরীক্ষায় "C-তে ৩২টি keyword" ধরা হয় এবং অপশনে ৩২-ই আছে।
+⚠️ **নোট:** পরবর্তী স্ট্যান্ডার্ডে সংখ্যা বেড়েছে — C99-এ ৩৭টি (inline, restrict, \_Bool, \_Complex, \_Imaginary যুক্ত), C11-এ ৪৪টি (\_Alignas, \_Alignof, \_Atomic, \_Generic, \_Noreturn, \_Static_assert, \_Thread_local যুক্ত), C23-এ আরও কিছু। তবে পাঠ্যবই ও পরীক্ষায় "C-তে ৩২টি keyword" ধরা হয় এবং অপশনে ৩২-ই আছে।
 
 **ভুল অপশন:** ৬৪, ২৮, ৪০ — কোনো C স্ট্যান্ডার্ডেই এই সংখ্যা নেই।
 
@@ -66,6 +68,7 @@ do {
 ```
 
 **ভুল অপশন:**
+
 - `for` ও `while`: entry-controlled loop। শর্ত আগে পরীক্ষা হয়, মিথ্যা হলে body একবারও চলে না।
 - None of the above: ভুল, কারণ `do…while` শর্ত পূরণ করে।
 
@@ -81,6 +84,7 @@ do {
 **ব্যাখ্যা:** `printf()` ফাংশন যতগুলো character ছাপে, সেই সংখ্যা return করে। এখানে `printf("0")` পর্দায় `0` ছাপে এবং `1` return করে। `if`-এর শর্ত হিসেবে ১ (অশূন্য) সত্য ধরা হয়।
 
 **সমাধান:**
+
 - ধাপ ১: `if (printf("0"))` মূল্যায়নের সময় প্রথমে `printf("0")` চলে → পর্দায় ছাপে `0`
 - ধাপ ২: `printf("0")` এর return value = ১ (একটি character ছাপা হয়েছে)
 - ধাপ ৩: `if (1)` সত্য → `i = 5;` চলে, `else` অংশ বাদ যায়
@@ -90,6 +94,7 @@ do {
 **যাচাই:** `i` শুরুতে uninitialized, কিন্তু দুই শাখাতেই (`5` বা `3`) মান বসে, তাই সমস্যা নেই। সত্য শাখা বলে `i = 5`, আর আগে `0` ছাপা হয়েছে → `05`। ✔
 
 **ভুল অপশন:**
+
 - `5`: শুধু `printf("%d", i)` এর ফল; কিন্তু `if`-এর ভেতরের `printf("0")` ও `0` ছাপে, সেটা বাদ পড়ে।
 - `3` ও `03`: `printf("0")` ০ return করলে `else` চলত। কিন্তু এটি ১ return করে।
 
@@ -110,6 +115,7 @@ void change2(int *p) { *p = 99; }   // ঠিকানা কপি হয়, �
 ```
 
 **ভুল অপশন:**
+
 - Call by reference: C++-এ `&` দিয়ে সরাসরি আছে; C-তে নেই।
 - Call by name: ALGOL 60-এর পদ্ধতি।
 - Call by result: Ada/ALGOL W-তে আছে; C-তে নয়।
@@ -126,6 +132,7 @@ void change2(int *p) { *p = 99; }   // ঠিকানা কপি হয়, �
 **ব্যাখ্যা:** Encapsulation হলো data ও সেই data-র উপর কাজ করা method-কে একটি class-এর ভেতরে একত্র করা এবং `private`/`protected` দিয়ে ভেতরের বিবরণ আড়াল করা (data hiding)।
 
 **ভুল অপশন:**
+
 - Compilation: OOP ধারণা নয়, এটি source code থেকে machine code বানানোর প্রক্রিয়া।
 - Polymorphism: একই নামের কাজ ভিন্ন রূপে করা।
 - Inheritance: এক class অন্য class-এর বৈশিষ্ট্য উত্তরাধিকার সূত্রে পাওয়া।
@@ -142,6 +149,7 @@ void change2(int *p) { *p = 99; }   // ঠিকানা কপি হয়, �
 **ব্যাখ্যা:** Function overloading-এ একই নামের একাধিক ফাংশন থাকে, কিন্তু parameter-এর সংখ্যা বা ধরন আলাদা। কোন ফাংশন চলবে তা compiler কম্পাইল করার সময়েই ঠিক করে ফেলে (static binding), তাই এটি compile-time polymorphism।
 
 **ভুল অপশন:**
+
 - Run-time polymorphism: virtual function ও function overriding দিয়ে হয়, call resolve হয় চালানোর সময় (dynamic binding)।
 - Encapsulation ও Inheritance: ভিন্ন OOP ধারণা।
 
@@ -157,6 +165,7 @@ void change2(int *p) { *p = 99; }   // ঠিকানা কপি হয়, �
 **ব্যাখ্যা:** C++-এ যে class-এ অন্তত একটি pure virtual function (`virtual void f() = 0;`) থাকে, সেটি abstract class। এর object তৈরি করা যায় না; উত্তরাধিকারী class-কে ফাংশনটি implement করতে হয়।
 
 **ভুল অপশন:**
+
 - Static class: C++-এ এমন ধারণা নেই (C#-এ আছে, যেখানে instance তৈরি করা যায় না, তবে pure virtual-এর সাথে সম্পর্ক নেই)।
 - Friend class: অন্য class-এর private member-এ প্রবেশের অনুমতি পাওয়া class।
 - Final class: যে class থেকে আর inherit করা যায় না।
@@ -173,11 +182,13 @@ void change2(int *p) { *p = 99; }   // ঠিকানা কপি হয়, �
 **ব্যাখ্যা:** NAND এবং NOR প্রত্যেকে একা যেকোনো Boolean ফাংশন (AND, OR, NOT সহ) তৈরি করতে পারে, তাই এগুলো universal gate।
 
 উদাহরণ (NAND দিয়ে):
+
 - NOT: `A NAND A = A'`
 - AND: `(A NAND B)` কে আবার NOT করলে `A·B`
 - OR: `A' NAND B' = A + B` (De Morgan)
 
 **ভুল অপশন:**
+
 - AND ও OR: NOT ছাড়া inversion সম্ভব নয়, তাই সম্পূর্ণ নয়।
 - XOR ও XNOR: এগুলো দিয়ে সব ফাংশন তৈরি করা যায় না।
 - NOT ও OR: এই দুইটি একসাথে সম্পূর্ণ সেট (functionally complete), কিন্তু "universal gate" বলতে একটিমাত্র গেটকে বোঝায়; তাই এটি উত্তর নয়।
@@ -194,6 +205,7 @@ void change2(int *p) { *p = 99; }   // ঠিকানা কপি হয়, �
 **ব্যাখ্যা:** দশমিক সংখ্যাকে বারবার ২ দিয়ে ভাগ করে ভাগশেষগুলো নিচ থেকে উপরে পড়লে বাইনারি পাওয়া যায়।
 
 **সমাধান:**
+
 - ২৫ ÷ ২ = ১২, ভাগশেষ **১**
 - ১২ ÷ ২ = ৬, ভাগশেষ **০**
 - ৬ ÷ ২ = ৩, ভাগশেষ **০**
@@ -204,6 +216,7 @@ void change2(int *p) { *p = 99; }   // ঠিকানা কপি হয়, �
 **যাচাই:** 1×16 + 1×8 + 0×4 + 0×2 + 1×1 = 16 + 8 + 0 + 0 + 1 = 25 ✔
 
 **ভুল অপশন:**
+
 - 10101 = 16 + 4 + 1 = 21
 - 11010 = 16 + 8 + 2 = 26
 - 10011 = 16 + 2 + 1 = 19
@@ -220,6 +233,7 @@ void change2(int *p) { *p = 99; }   // ঠিকানা কপি হয়, �
 **ব্যাখ্যা:** Absorption law: `A + A·B = A`। B-এর মান যা-ই হোক, ফলাফল A-এর উপরই নির্ভর করে।
 
 **সমাধান:**
+
 - A + A·B
 - = A·1 + A·B (কারণ A = A·1)
 - = A·(1 + B) (A common নিয়ে)
@@ -227,12 +241,14 @@ void change2(int *p) { *p = 99; }   // ঠিকানা কপি হয়, �
 - = **A**
 
 **যাচাই (truth table):**
+
 - A=0, B=0 → 0 + 0 = 0 = A ✔
 - A=0, B=1 → 0 + 0 = 0 = A ✔
 - A=1, B=0 → 1 + 0 = 1 = A ✔
 - A=1, B=1 → 1 + 1 = 1 = A ✔
 
 **ভুল অপশন:**
+
 - B: A=1, B=0 হলে ফল ১, কিন্তু B = ০ → মেলে না।
 - A + B: A=0, B=1 হলে ১, কিন্তু আসল ফল ০ → মেলে না।
 - A·B: A=1, B=0 হলে আসল ফল ১, কিন্তু A·B = ০ → মেলে না।
@@ -248,14 +264,15 @@ void change2(int *p) { *p = 99; }   // ঠিকানা কপি হয়, �
 
 **ব্যাখ্যা:** Half adder দুই বিট যোগ করে। SUM = A ⊕ B (XOR), আর CARRY = A·B (AND)।
 
-| A | B | SUM (A⊕B) | CARRY (A·B) |
-|---|---|---|---|
-| 0 | 0 | 0 | 0 |
-| 0 | 1 | 1 | 0 |
-| 1 | 0 | 1 | 0 |
-| 1 | 1 | 0 | 1 |
+| A   | B   | SUM (A⊕B) | CARRY (A·B) |
+| --- | --- | --------- | ----------- |
+| 0   | 0   | 0         | 0           |
+| 0   | 1   | 1         | 0           |
+| 1   | 0   | 1         | 0           |
+| 1   | 1   | 0         | 1           |
 
 **ভুল অপশন:**
+
 - AND: এটি CARRY-এর সূত্র।
 - OR: 1+1 এর ক্ষেত্রে SUM = ১ দেয়, কিন্তু সঠিক SUM = ০।
 - NAND: SUM-এর সঙ্গে মেলে না (0,0 এ ১ দেয়)।
@@ -272,6 +289,7 @@ void change2(int *p) { *p = 99; }   // ঠিকানা কপি হয়, �
 **ব্যাখ্যা:** n টি flip-flop দিয়ে সর্বোচ্চ 2ⁿ টি অবস্থা (state) পাওয়া যায়। Mod-16 counter ০ থেকে ১৫, মোট ১৬টি অবস্থা গোনে।
 
 **সমাধান:**
+
 - প্রয়োজন: 2ⁿ ≥ ১৬
 - n = 3 হলে 2³ = ৮ (< ১৬) ✗
 - n = 4 হলে 2⁴ = ১৬ ✔
@@ -280,6 +298,7 @@ void change2(int *p) { *p = 99; }   // ঠিকানা কপি হয়, �
 **যাচাই:** ৪টি flip-flop দিয়ে ০০০০ থেকে ১১১১ (০–১৫) পর্যন্ত গোনা যায় এবং এরপর আবার ০০০০ হয় → mod-16 ✔
 
 **ভুল অপশন:**
+
 - 5: 2⁵ = ৩২ → mod-32 counter-এর জন্য।
 - 3: 2³ = ৮ → mod-8 counter।
 - 16: এটি mod (state সংখ্যা), flip-flop সংখ্যা নয়।
@@ -296,6 +315,7 @@ void change2(int *p) { *p = 99; }   // ঠিকানা কপি হয়, �
 **ব্যাখ্যা:** Primary key টেবিলের প্রতিটি record-কে অনন্যভাবে শনাক্ত করে এবং এতে NULL বা duplicate মান থাকতে পারে না।
 
 **ভুল অপশন:**
+
 - Foreign key: অন্য টেবিলের primary key-কে নির্দেশ করে; duplicate ও NULL থাকতে পারে।
 - Candidate-only key: প্রচলিত পরিভাষা নয়। Candidate key-গুলোর মধ্য থেকেই একটি primary key হয়।
 - Composite attribute: একাধিক উপ-অংশ নিয়ে গঠিত attribute (যেমন Name = First + Last); key-এর ধারণা নয়।
@@ -312,6 +332,7 @@ void change2(int *p) { *p = 99; }   // ঠিকানা কপি হয়, �
 **ব্যাখ্যা:** `DROP TABLE table_name;` টেবিলের সব data এবং কাঠামো (structure) স্থায়ীভাবে মুছে দেয়।
 
 **ভুল অপশন:**
+
 - TRUNCATE: সব row মুছে দেয়, কিন্তু টেবিলের কাঠামো থাকে।
 - DELETE: নির্দিষ্ট (WHERE সহ) বা সব row মুছে; কাঠামো থাকে।
 - REMOVE: standard SQL-এর কমান্ড নয়।
@@ -328,6 +349,7 @@ void change2(int *p) { *p = 99; }   // ঠিকানা কপি হয়, �
 **ব্যাখ্যা:** 3NF হলো 2NF + কোনো non-key attribute অন্য non-key attribute-এর উপর নির্ভর করবে না, অর্থাৎ transitive dependency (A → B, B → C হলে A → C) নেই।
 
 **ভুল অপশন:**
+
 - Partial dependency: 2NF দূর করে।
 - Multivalued attributes: 1NF দূর করে।
 - Primary keys: normalization-এ primary key সরানো হয় না।
@@ -344,6 +366,7 @@ void change2(int *p) { *p = 99; }   // ঠিকানা কপি হয়, �
 **ব্যাখ্যা:** `HAVING` GROUP BY দিয়ে তৈরি গ্রুপের উপর শর্ত দেয় (aggregate function সহ, যেমন `HAVING COUNT(*) > 5`)।
 
 **ভুল অপশন:**
+
 - WHERE: গ্রুপ করার আগে প্রতিটি row ফিল্টার করে।
 - ORDER BY: ফলাফল সাজায়।
 - LIMIT: ফেরত আসা row-এর সংখ্যা সীমিত করে।
@@ -360,11 +383,13 @@ void change2(int *p) { *p = 99; }   // ঠিকানা কপি হয়, �
 **ব্যাখ্যা:** John McCarthy "Artificial Intelligence" শব্দটি চালু করেন।
 
 **ঘটনাক্রম:**
+
 - ১৯৫৫ (আগস্ট): McCarthy, Marvin Minsky, Nathaniel Rochester ও Claude Shannon Rockefeller Foundation-এ প্রস্তাব পাঠান, যেখানে শব্দটি প্রথম ব্যবহৃত হয়।
 - ১৯৫৬ (গ্রীষ্ম): Dartmouth College-এ ঐতিহাসিক Dartmouth Workshop অনুষ্ঠিত হয়, একে AI-এর জন্মক্ষণ ধরা হয়।
 - ১৯৫৮: McCarthy LISP ভাষা উদ্ভাবন করেন।
 
 **ভুল অপশন:**
+
 - Charles Babbage: Analytical Engine-এর জনক ("Father of the Computer")।
 - Alan Turing: ১৯৫০ সালে "Computing Machinery and Intelligence" ও Turing Test; "AI" নামটি তার দেওয়া নয়।
 - Dennis Ritchie: C ভাষার স্রষ্টা।
@@ -384,7 +409,7 @@ void change2(int *p) { *p = 99; }   // ঠিকানা কপি হয়, �
 
 ---
 
-### ২০. In the A* search algorithm, the evaluation function is:
+### ২০. In the A\* search algorithm, the evaluation function is:
 
 - **ক. f(n) = g(n) + h(n)** ✅
 - খ. f(n) = g(n) × h(n)
@@ -394,6 +419,7 @@ void change2(int *p) { *p = 99; }   // ঠিকানা কপি হয়, �
 **ব্যাখ্যা:** A*-এ `g(n)` = শুরু থেকে n পর্যন্ত প্রকৃত খরচ, `h(n)` = n থেকে লক্ষ্য পর্যন্ত আনুমানিক খরচ (heuristic)। সামগ্রিক আনুমানিক খরচ `f(n) = g(n) + h(n)`। h(n) admissible (কখনো প্রকৃত খরচের বেশি নয়) হলে A* optimal সমাধান দেয়।
 
 **ভুল অপশন:**
+
 - `g × h` ও `g − h`: এগুলো মোট খরচের অর্থ বহন করে না।
 - `h(n)` only: এটি Greedy Best-First Search।
 
@@ -409,6 +435,7 @@ void change2(int *p) { *p = 99; }   // ঠিকানা কপি হয়, �
 **ব্যাখ্যা:** Program Counter (PC) পরবর্তী যে instruction execute হবে তার memory address ধারণ করে। প্রতিটি instruction fetch-এর পর PC সাধারণত স্বয়ংক্রিয়ভাবে বাড়ে।
 
 **ভুল অপশন:**
+
 - Opcode: Instruction Register (IR)-এ থাকে।
 - Stack size: Stack Pointer (SP) stack-এর শীর্ষ ঠিকানা রাখে; "size" নয়।
 - Last operation-এর ফল: Accumulator/Flag register-এ থাকে।
@@ -438,6 +465,7 @@ void change2(int *p) { *p = 99; }   // ঠিকানা কপি হয়, �
 **ব্যাখ্যা:** n-বিট address bus দিয়ে 2ⁿ টি ভিন্ন ঠিকানা পাওয়া যায়। 8085-এ প্রতি ঠিকানায় ১ বাইট থাকে।
 
 **সমাধান:**
+
 - Address bus = 16 বিট
 - ঠিকানার সংখ্যা = 2¹⁶ = 65,536
 - প্রতি ঠিকানায় ১ বাইট → 65,536 বাইট
@@ -446,6 +474,7 @@ void change2(int *p) { *p = 99; }   // ঠিকানা কপি হয়, �
 **যাচাই:** 64 × 1024 = 65,536 ✔
 
 **ভুল অপশন:**
+
 - 256 KB = 2¹⁸ বাইট (১৮-বিট bus লাগত)।
 - 16 KB = 2¹⁴ বাইট (১৪-বিট bus)।
 - 1 MB = 2²⁰ বাইট (২০-বিট bus) — এটি Intel 8086-এর সক্ষমতা।
@@ -460,6 +489,7 @@ void change2(int *p) { *p = 99; }   // ঠিকানা কপি হয়, �
 - **ঘ. Preemption** ✅
 
 **ব্যাখ্যা:** Deadlock ঘটতে চারটি শর্ত (Coffman conditions) একসাথে পূরণ হতে হয়:
+
 - Mutual exclusion (একই সময়ে একটি রিসোর্স একটি প্রসেস ব্যবহার করে)
 - Hold and wait (রিসোর্স ধরে রেখে আরেকটির অপেক্ষা)
 - **No preemption** (জোর করে রিসোর্স কেড়ে নেওয়া যায় না)
@@ -507,6 +537,7 @@ void change2(int *p) { *p = 99; }   // ঠিকানা কপি হয়, �
 **ব্যাখ্যা:** Paging-এ physical memory সমান আকারের frame এবং logical memory সমান আকারের page-এ ভাগ হয়। এতে external fragmentation হয় না।
 
 **ভুল অপশন:**
+
 - Segmentation: logical অংশ (code, data, stack) অনুযায়ী পরিবর্তনশীল আকারে ভাগ।
 - Overlaying: মেমোরির চেয়ে বড় প্রোগ্রাম চালাতে অংশ অংশ করে লোড করার কৌশল।
 - Swapping: পুরো প্রসেস RAM ও disk-এর মধ্যে স্থানান্তর।
@@ -547,6 +578,7 @@ void change2(int *p) { *p = 99; }   // ঠিকানা কপি হয়, �
 - ঘ. Low cohesion and high coupling
 
 **ব্যাখ্যা:**
+
 - **High cohesion:** একটি module-এর ভেতরের উপাদানগুলো একই কাজের জন্য ঘনিষ্ঠভাবে সম্পর্কিত।
 - **Low coupling:** module-গুলো একে অপরের উপর কম নির্ভরশীল। ফলে রক্ষণাবেক্ষণ ও পুনর্ব্যবহার সহজ হয়।
 
@@ -564,6 +596,7 @@ void change2(int *p) { *p = 99; }   // ঠিকানা কপি হয়, �
 **ব্যাখ্যা:** Lexical analysis (scanner/lexer) source code-এর character stream পড়ে অর্থবহ token (keyword, identifier, operator, literal) বানায় এবং whitespace/comment বাদ দেয়।
 
 **ভুল অপশন:**
+
 - Syntax analysis: token-এর grammar মিলিয়ে parse tree বানায়।
 - Semantic analysis: type checking ও অর্থগত বিশ্লেষণ।
 - Code generation: target code তৈরি করে।
@@ -582,6 +615,7 @@ void change2(int *p) { *p = 99; }   // ঠিকানা কপি হয়, �
 ⚠️ **নোট:** "Token stream" হলো Lexical analysis-এর আউটপুট এবং Syntax analysis-এর ইনপুট। তাই প্রশ্নের উত্তর Parse tree। কিছু বইয়ে "syntax tree/abstract syntax tree" লেখা থাকে, একই ধারণা।
 
 **ভুল অপশন:**
+
 - Symbol table only: একাধিক phase জুড়ে তৈরি ও ব্যবহৃত হয়; syntax analysis-এর একমাত্র আউটপুট নয়।
 - Machine code: code generation-এর আউটপুট।
 - Token stream: lexical analysis-এর আউটপুট।
@@ -600,6 +634,7 @@ void change2(int *p) { *p = 99; }   // ঠিকানা কপি হয়, �
 ⚠️ **নোট:** Lexical analysis শুধু অবৈধ token (যেমন অচেনা চিহ্ন, ভুল গঠিত সংখ্যা) ধরে। গঠনগত grammar-এর ভুল ধরা Syntax analysis-এর কাজ।
 
 **ভুল অপশন:**
+
 - Code optimization: ভুলমুক্ত code-কে দ্রুততর করে; ভুল খোঁজে না।
 - Linking: object file ও library জোড়া লাগায় (undefined reference ধরে)।
 - Lexical analysis: উপরের নোট দেখুন।
@@ -629,6 +664,7 @@ void change2(int *p) { *p = 99; }   // ঠিকানা কপি হয়, �
 **ব্যাখ্যা:** Router IP address দেখে packet এক নেটওয়ার্ক থেকে আরেক নেটওয়ার্কে পাঠায়। এটি Network layer (Layer 3)-এ কাজ করে।
 
 **ভুল অপশন:**
+
 - Repeater ও Hub: Physical layer (Layer 1)।
 - Switch (Layer 2): Data Link layer, MAC address দেখে ফ্রেম পাঠায়।
 
@@ -646,6 +682,7 @@ void change2(int *p) { *p = 99; }   // ঠিকানা কপি হয়, �
 **ব্যাখ্যা:** HTTP-এর ডিফল্ট পোর্ট ৮০।
 
 **ভুল অপশন:**
+
 - 443: HTTPS
 - 21: FTP (control)
 - 25: SMTP
@@ -664,6 +701,7 @@ void change2(int *p) { *p = 99; }   // ঠিকানা কপি হয়, �
 ⚠️ **নোট:** কিছু বইয়ে তাত্ত্বিকভাবে "0–127" লেখা থাকে। অপশনে ১–১২৬ আছে এবং এটিই প্রচলিত ও সবচেয়ে সঠিক উত্তর।
 
 **ভুল অপশন:**
+
 - 192–223: Class C
 - 128–191: Class B
 - 224–239: Class D (Multicast)
@@ -680,6 +718,7 @@ void change2(int *p) { *p = 99; }   // ঠিকানা কপি হয়, �
 **ব্যাখ্যা:** (x₀, f(x₀)) বিন্দুতে বক্ররেখার স্পর্শক x-অক্ষকে যেখানে ছেদ করে সেটিই পরবর্তী আনুমানিক মূল। স্পর্শকের সমীকরণ y − f(x₀) = f′(x₀)(x − x₀); y = 0 বসিয়ে পাওয়া যায় x₁ = x₀ − f(x₀)/f′(x₀)।
 
 **সমাধান (উদাহরণ: f(x) = x² − 2, x₀ = 1):**
+
 - f(x) = x² − 2, f′(x) = 2x
 - f(1) = 1 − 2 = −1, f′(1) = 2
 - x₁ = 1 − (−1)/2 = 1 + 0.5 = **1.5**
@@ -689,6 +728,7 @@ void change2(int *p) { *p = 99; }   // ঠিকানা কপি হয়, �
 **যাচাই:** √2 = 1.4142… ; দুই ধাপেই ফল ১.৪১৬৭ — মূলের খুব কাছে ✔
 
 **ভুল অপশন:**
+
 - (ক) যোগ চিহ্ন: ফল মূল থেকে দূরে সরে যায় (উদাহরণে x₁ = 0.5)।
 - (গ) x₀ বাদ: ভুল সূত্র।
 - (ঘ) f ও f′ উল্টো: মাত্রা (dimension) মেলে না।
@@ -707,6 +747,7 @@ void change2(int *p) { *p = 99; }   // ঠিকানা কপি হয়, �
 উদাহরণ: f(x) = x² − 2; f(1) = −1 (ঋণাত্মক), f(2) = +2 (ধনাত্মক) → মূল ১ ও ২-এর মাঝে।
 
 **ভুল অপশন:**
+
 - Equal / both positive: একই চিহ্ন হলে মূল থাকার নিশ্চয়তা নেই।
 - Both zero: তাহলে a ও b নিজেই মূল, পদ্ধতির প্রয়োজন নেই।
 
@@ -722,12 +763,14 @@ void change2(int *p) { *p = 99; }   // ঠিকানা কপি হয়, �
 **ব্যাখ্যা:** Simpson's 1/3 rule প্রতি দুটি sub-interval-এর (তিন বিন্দু) মধ্য দিয়ে একটি প্যারাবোলা ফিট করে। তাই sub-interval-এর সংখ্যা n অবশ্যই **জোড়** হতে হবে।
 
 **সমাধান:**
+
 - h = (b − a)/n
 - ∫f(x)dx ≈ (h/3)·[y₀ + 4(y₁ + y₃ + …) + 2(y₂ + y₄ + …) + yₙ]
 - n = 4 (জোড়) → দুটি প্যারাবোলা জোড়া, কাজ করে ✔
 - n = 3 (বিজোড়) → শেষে একটি sub-interval একা পড়ে, কাজ করে না ✘
 
 **ভুল অপশন:**
+
 - Odd: নিয়ম ভঙ্গ করে।
 - Multiple of 3: এটি Simpson's **3/8** rule-এর শর্ত।
 - Prime: কোনো সম্পর্ক নেই (২ ছাড়া সব বিজোড় হয়ে যায়)।
@@ -770,6 +813,7 @@ void change2(int *p) { *p = 99; }   // ঠিকানা কপি হয়, �
 **ব্যাখ্যা:** Binary search প্রতি ধাপে অনুসন্ধানের পরিসর অর্ধেক করে। শর্ত: array অবশ্যই sorted।
 
 **সমাধান (n = 1024 ধরে):**
+
 - ধাপ ১: ১০২৪ → ৫১২
 - ধাপ ২: ৫১২ → ২৫৬
 - … এভাবে অর্ধেক করতে থাকলে ১-এ পৌঁছাতে ১০ বার ভাগ লাগে
@@ -778,6 +822,7 @@ void change2(int *p) { *p = 99; }   // ঠিকানা কপি হয়, �
 **যাচাই:** O(n) হলে ১০২৪টি তুলনা লাগত; binary search-এ মাত্র ~১০–১১টি ✔
 
 **ভুল অপশন:**
+
 - O(1): constant time (যেমন index দিয়ে সরাসরি access)।
 - O(n): Linear search।
 - O(n log n): Merge sort-এর মতো sorting algorithm।
@@ -794,6 +839,7 @@ void change2(int *p) { *p = 99; }   // ঠিকানা কপি হয়, �
 **ব্যাখ্যা:** Inorder traversal-এর ক্রম: Left → Root → Right। BST-তে বাম subtree-র মান root-এর চেয়ে ছোট এবং ডান subtree-র মান বড়, তাই inorder-এ উপাদান ক্রমবর্ধমান (sorted ascending) আসে।
 
 **ভুল অপশন:**
+
 - Descending: Reverse inorder (Right → Root → Left) দিলে পাওয়া যায়।
 - Level order: Breadth-first traversal।
 - Random: BST-এ inorder সবসময় নির্দিষ্ট, sorted ক্রম দেয়।
@@ -810,6 +856,7 @@ void change2(int *p) { *p = 99; }   // ঠিকানা কপি হয়, �
 **ব্যাখ্যা:** Merge sort array-কে অর্ধেক করে ভাগ করে (log n স্তর), প্রতি স্তরে merge করতে O(n) লাগে। তাই best, average ও worst — সব ক্ষেত্রেই O(n log n)। অতিরিক্ত মেমোরি O(n)।
 
 **ভুল অপশন:**
+
 - O(log n) ও O(n): সব উপাদান অন্তত একবার দেখতে হয় এবং ভাগ-জোড়ার কাজ আছে, তাই এত কম সম্ভব নয়।
 - O(n²): Bubble/Insertion sort-এর worst case।
 
@@ -825,6 +872,7 @@ void change2(int *p) { *p = 99; }   // ঠিকানা কপি হয়, �
 **ব্যাখ্যা:** Quick sort-এ pivot যদি সবসময় সবচেয়ে ছোট বা সবচেয়ে বড় উপাদান হয় (যেমন আগে থেকে sorted array-তে প্রথম/শেষ উপাদানকে pivot ধরলে), partition খুব অসম হয় এবং recursion গভীরতা n হয়ে যায়। তখন সময় O(n²)। গড় ও best case-এ O(n log n)।
 
 **ভুল অপশন:**
+
 - O(n log n): গড় ও best case।
 - O(n), O(log n): sorting-এর জন্য এত কম সম্ভব নয়।
 
@@ -840,6 +888,7 @@ void change2(int *p) { *p = 99; }   // ঠিকানা কপি হয়, �
 **ব্যাখ্যা:** Dijkstra একটি নির্দিষ্ট source node থেকে গ্রাফের বাকি সব node-এ সংক্ষিপ্ততম পথ বের করে, তবে edge-এর ওজন (weight) ঋণাত্মক হতে পারবে না।
 
 **ভুল অপশন:**
+
 - Maximum flow: Ford-Fulkerson/Edmonds-Karp।
 - Topological order: DFS বা Kahn's algorithm (DAG-এর জন্য)।
 - Minimum spanning tree: Prim's/Kruskal's।
@@ -855,6 +904,7 @@ void change2(int *p) { *p = 99; }   // ঠিকানা কপি হয়, �
 - **ঘ. Confidentiality, Integrity, Availability** ✅
 
 **ব্যাখ্যা:**
+
 - **Confidentiality:** শুধু অনুমোদিত ব্যক্তিই তথ্য দেখতে পারবে।
 - **Integrity:** তথ্য অননুমোদিতভাবে পরিবর্তিত হবে না, সঠিক থাকবে।
 - **Availability:** প্রয়োজনের সময় তথ্য ও সেবা পাওয়া যাবে।
@@ -886,6 +936,7 @@ void change2(int *p) { *p = 99; }   // ঠিকানা কপি হয়, �
 **ব্যাখ্যা:** Ransomware ভুক্তভোগীর ফাইল encrypt করে (বা সিস্টেম লক করে) এবং ফাইল ফেরত দেওয়ার বিনিময়ে মুক্তিপণ (সাধারণত ক্রিপ্টোকারেন্সিতে) দাবি করে। উদাহরণ: WannaCry (২০১৭)।
 
 **ভুল অপশন:**
+
 - Blocks only advertisements: এটি ad-blocker এর কাজ।
 - Speeds up the computer: ক্ষতিকর নয়, এমন সফটওয়্যারের কাজ।
 - Deletes only temporary files: cleanup tool-এর কাজ; ransomware-এর মূল বৈশিষ্ট্য encryption ও payment দাবি।
