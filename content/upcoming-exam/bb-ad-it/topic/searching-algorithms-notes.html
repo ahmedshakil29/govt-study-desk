@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Searching Algorithms — Exam-Oriented Chapter Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;700&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--ink:#17212b;--mute:#566271;--line:#dbe1e8;--acc:#0b6e6e;--accbg:#e3f3f2;--trap:#9a4a06;--trapbg:#fdf0e1;--def:#2a4fa8;--defbg:#e9eefb;--code:#0f1b26;--codeink:#dbe7f3;--ok:#1d7a3e}
+@media (prefers-color-scheme:dark){:root{--bg:#10161c;--card:#18212a;--ink:#e6edf3;--mute:#9aa8b6;--line:#2b3744;--acc:#4fc3bd;--accbg:#12302f;--trap:#f0b06a;--trapbg:#33250f;--def:#8fb0ff;--defbg:#1a2745;--code:#0a0f14;--codeink:#d3e0ee;--ok:#6fd694}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.85 "Noto Sans Bengali","Hind Siliguri",Kalpurush,system-ui,sans-serif}
+.wrap{display:grid;grid-template-columns:250px minmax(0,1fr);max-width:1180px;margin:0 auto;gap:32px;padding:0 20px}
+nav.toc{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding:28px 0;font-size:14px}
+nav.toc b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:17px;margin-bottom:10px}
+nav.toc a{display:block;padding:4px 10px;color:var(--mute);text-decoration:none;border-left:2px solid var(--line);line-height:1.5}
+nav.toc a:hover,nav.toc a:focus-visible{color:var(--acc);border-left-color:var(--acc);outline:none}
+main{padding:28px 0 80px;min-width:0}
+header.top{padding:8px 0 24px;border-bottom:1px solid var(--line);margin-bottom:8px}
+header.top h1{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(30px,5vw,44px);line-height:1.2;margin:0 0 10px}
+header.top p{margin:0;color:var(--mute);max-width:62ch}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 28px 22px;margin:22px 0}
+h2{font-family:"Source Serif 4",Georgia,serif;font-size:25px;line-height:1.35;margin:22px 0 6px;color:var(--acc)}
+h3{font-size:19px;margin:26px 0 4px}
+h4{font-size:16px;margin:18px 0 2px;color:var(--mute)}
+p{margin:8px 0;max-width:78ch}
+ul,ol{padding-left:22px;max-width:80ch}li{margin:3px 0}
+code{font:14px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--accbg);color:var(--acc);padding:1px 6px;border-radius:4px}
+pre{background:var(--code);color:var(--codeink);padding:14px 16px;border-radius:8px;overflow:auto;font:13.5px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:12px 0}
+pre code{background:none;color:inherit;padding:0;font-size:inherit}
+.def,.trap,.note{border-radius:8px;padding:10px 16px;margin:14px 0}
+.def{background:var(--defbg);border-left:4px solid var(--def)}
+.trap{background:var(--trapbg);border-left:4px solid var(--trap)}
+.note{background:var(--accbg);border-left:4px solid var(--acc)}
+.def>b:first-child,.trap>b:first-child,.note>b:first-child{display:block;margin-bottom:2px}
+.tw{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.6}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--accbg);white-space:nowrap}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.facts span{border:1px solid var(--line);border-radius:6px;padding:3px 10px;font-size:13.5px;background:var(--bg)}
+.facts span b{color:var(--acc)}
+.trace{font:13.5px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 14px;overflow:auto;white-space:pre;margin:12px 0}
+.mcq{border-top:1px solid var(--line);padding:12px 0}
+.mcq:first-of-type{border-top:0}
+.mcq .q{font-weight:500;margin:0}
+.mcq ol{list-style:none;padding:0;margin:6px 0}
+.mcq ol li{padding:1px 0}
+details{margin:4px 0}
+summary{cursor:pointer;color:var(--acc);font-size:14.5px;font-weight:500;width:max-content}
+summary:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+details .ans{background:var(--accbg);border-radius:6px;padding:8px 12px;margin-top:6px}
+details .ans b.k{color:var(--ok)}
+button.all{font:inherit;font-size:14px;background:var(--acc);color:var(--card);border:0;border-radius:6px;padding:6px 14px;cursor:pointer;margin:6px 0 10px}
+@media (max-width:860px){.wrap{grid-template-columns:1fr;gap:0}nav.toc{position:static;max-height:none;padding:16px 0 0;border-bottom:1px solid var(--line)}section{padding:6px 16px 18px}}
+@media print{nav.toc,button.all{display:none}.wrap{display:block}section{break-inside:avoid-page;border:0;padding:0}body{background:#fff;color:#000}}
+
+.wrap{display:block;max-width:960px;margin:0 auto;padding:0 20px}
+header.site{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line)}
+.site .in{max-width:1100px;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:22px}
+.brand{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:18px;white-space:nowrap;color:var(--ink);text-decoration:none}
+.site nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:thin;min-width:0}
+.site nav a{padding:15px 12px;color:var(--mute);text-decoration:none;font-size:14.5px;white-space:nowrap;border-bottom:3px solid transparent}
+.site nav a:hover{color:var(--ink)}
+.site nav a:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.site nav a.on{color:var(--acc);border-bottom-color:var(--acc);font-weight:500}
+.page{display:none}.page.on{display:block}
+.pager{display:flex;justify-content:space-between;gap:12px;margin:22px 0 0}
+.pager a{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 16px;color:var(--acc);text-decoration:none;font-size:14.5px}
+.pager a:hover{border-color:var(--acc)}
+.sim .ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 14px}
+.sim button{font:inherit;font-size:14px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:5px 14px;cursor:pointer}
+.sim button:hover{border-color:var(--acc)}
+.sim button:focus-visible,.sim input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.sim .bars{display:flex;align-items:flex-end;gap:6px;height:190px}
+.sim .bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.sim .bar i{font-style:normal;font-size:12px;color:var(--mute);margin-bottom:3px}
+.sim .bar div{width:100%;border-radius:4px 4px 0 0}
+.sim .msg{min-height:26px;color:var(--mute);font-size:14.5px;margin:8px 0}
+.sim .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0}
+.sim .stats div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:13px;color:var(--mute)}
+.sim .stats b{display:block;font-size:22px;font-weight:500;color:var(--ink)}
+.sim .leg{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute)}
+.sim .leg span:before{content:"";display:inline-block;width:10px;height:10px;margin-right:5px;background:var(--c)}
+@media (max-width:760px){.site .in{flex-direction:column;align-items:stretch;gap:0}.brand{padding:10px 0 0}.site nav a{padding:10px 10px}section{padding:6px 16px 18px}}
+@media print{header.site,.pager,.sim{display:none}.page{display:block!important}}
+
+.cells{display:grid;grid-template-columns:repeat(auto-fit,minmax(48px,1fr));gap:6px;margin:12px 0}
+.cell{text-align:center}
+.cell .mk{display:block;font-size:11px;color:var(--acc);min-height:16px;white-space:nowrap;font-weight:500}
+.cell .bx{border:2px solid var(--line);border-radius:6px;padding:7px 0;font-weight:500;background:var(--card)}
+.cell .ix{display:block;font-size:11px;color:var(--mute);margin-top:2px}
+.cell.out{opacity:.28}.cell.seen{opacity:.45}
+.cell.cur .bx{background:#EF9F27;border-color:#EF9F27;color:#1a1200}
+.cell.fnd .bx{background:#1D9E75;border-color:#1D9E75;color:#fff}
+</style>
+</head>
+<body>
+<header class="site"><div class="in"><a class="brand" href="#home">Searching Algorithms</a><nav aria-label="Chapter menu"><a href="#home" data-p="home">Overview</a><a href="#linear" data-p="linear">Linear</a><a href="#binary" data-p="binary">Binary</a><a href="#jump" data-p="jump">Jump</a><a href="#interpolation" data-p="interpolation">Interpolation</a><a href="#exponential" data-p="exponential">Exponential</a><a href="#compare" data-p="compare">Compare</a><a href="#revision" data-p="revision">Traps &amp; Revision</a><a href="#mcq" data-p="mcq">MCQ</a></nav></div></header>
+<main class="wrap">
+<div class="page" id="p-home">
+<header class="top">
+<h1>Searching Algorithms</h1>
+<p>BCS, Bangladesh Bank ও সরকারি IT/CSE নিয়োগ পরীক্ষার জন্য Exam-Oriented Chapter Notes। ব্যাখ্যা বাংলায়, Technical term ইংরেজিতে। কোড C++ এ। উপরের menu থেকে একটি algorithm বেছে নাও।</p>
+</header>
+<section id="intro">
+<h2>১. Topic Introduction</h2>
+<p><b>Searching</b> মানে একটি data collection (array, list ইত্যাদি) থেকে নির্দিষ্ট একটি মান (<b>key</b> বা <b>target</b>) খুঁজে বের করা। যেমন ফোনের contact list-এ কারও নাম খোঁজা, বা অভিধানে একটি শব্দ খোঁজা।</p>
+<p>খোঁজা শেষে দুটি ফল হতে পারে: <b>Successful search</b> (পাওয়া গেছে, সাধারণত index return করা হয়) অথবা <b>Unsuccessful search</b> (পাওয়া যায়নি, সাধারণত −1 return করা হয়)।</p>
+<p>পরীক্ষায় সবচেয়ে বেশি আসে <b>Linear Search</b> ও <b>Binary Search</b>। এর সাথে Time Complexity, শর্ত (sorted লাগবে কি না), এবং Jump, Interpolation, Exponential search-এর পার্থক্য থেকে প্রশ্ন আসে।</p>
+</section>
+<section id="defs">
+<h2>২. Important Definitions</h2>
+<div class="def"><b>Searching</b>
+The process of finding the location of a given element (key) in a collection of data.
+<p>বাংলায়: একটি data সংগ্রহের মধ্যে কাঙ্ক্ষিত element-এর অবস্থান (index) খুঁজে বের করার প্রক্রিয়া।</p></div>
+<div class="def"><b>Linear (Sequential) Search</b>
+Checks every element one by one from the beginning until the key is found or the list ends.
+<p>বাংলায়: শুরু থেকে এক এক করে প্রতিটি element মিলিয়ে দেখা, যতক্ষণ না পাওয়া যায় বা list শেষ হয়।</p></div>
+<div class="def"><b>Binary Search</b>
+A Divide and Conquer search on a <b>sorted</b> array that compares the key with the middle element and discards half of the remaining elements each step.
+<p>বাংলায়: Sorted array-র মাঝের element-এর সাথে key মিলিয়ে প্রতিবার অর্ধেক বাদ দিয়ে খোঁজা।</p></div>
+<div class="def"><b>Hashing</b>
+A technique that uses a hash function to convert a key into an array index so that searching takes O(1) time on average.
+<p>বাংলায়: Hash function দিয়ে key থেকে সরাসরি index বের করে গড়ে O(1) সময়ে খোঁজার কৌশল। দুটি key একই index পেলে একে <b>Collision</b> বলে।</p></div>
+<div class="def"><b>Sentinel</b>
+A special extra value (the key itself) placed at the end of the array so that the search loop does not need a separate bounds check.
+<p>বাংলায়: Array-র শেষে key-টিকেই বসিয়ে দেওয়া, যাতে loop-এ প্রতিবার "array শেষ হলো কি না" দেখতে না হয়।</p></div>
+</section>
+<section id="concepts">
+<h2>৩. Core Concepts &amp; Explanations</h2>
+<h3>৩.১ কোন Search কখন?</h3>
+<table><tr><th>পরিস্থিতি</th><th>উপযুক্ত Search</th></tr>
+<tr><td>Data unsorted</td><td>Linear Search (বা আগে sort করে Binary)</td></tr>
+<tr><td>Data sorted, random access আছে (array)</td><td>Binary Search</td></tr>
+<tr><td>Sorted, পেছনে যাওয়া ব্যয়বহুল (যেমন tape)</td><td>Jump Search</td></tr>
+<tr><td>Sorted এবং মান সমানভাবে ছড়ানো (uniform)</td><td>Interpolation Search</td></tr>
+<tr><td>Sorted, কিন্তু size অজানা বা অসীম (unbounded)</td><td>Exponential Search</td></tr>
+<tr><td>বারবার খোঁজা, order দরকার নেই</td><td>Hash Table (গড়ে O(1))</td></tr>
+<tr><td>Linked list</td><td>Linear Search (Binary কার্যকর নয়)</td></tr></table>
+<h3>৩.২ Binary Search কেন এত দ্রুত?</h3>
+<p>প্রতি ধাপে search space অর্ধেক হয়। n থেকে শুরু করে 1-এ নামতে ধাপ লাগে <code>log₂ n</code>। উদাহরণ: ১০ লক্ষ (10⁶) element-এ Linear Search-এ worst case-এ ১০ লক্ষ comparison, আর Binary Search-এ মাত্র <b>২০টি</b> (কারণ 2²⁰ = 1,048,576 ≥ 10⁶)।</p>
+<h3>৩.৩ Best, Average, Worst Case</h3>
+<ul><li><b>Best:</b> প্রথম চেষ্টাতেই পেয়ে যাওয়া (Linear-এ প্রথম element, Binary-তে ঠিক মাঝের element) = O(1)।</li>
+<li><b>Worst:</b> শেষ element-এ থাকা বা একদমই না থাকা।</li>
+<li><b>Average:</b> সব অবস্থান সমান সম্ভাব্য ধরে গড়।</li></ul>
+<div class="note"><b>মনে রাখো</b>
+Search algorithm বাছাইয়ে প্রথম প্রশ্ন: data কি sorted? Sorted না হলে Binary, Jump, Interpolation, Exponential কোনোটিই সঠিক ফল দেবে না।</div>
+</section>
+<section id="types">
+<h2>৪. Types / Classifications</h2>
+<table><tr><th>ধরন</th><th>Algorithm</th><th>Sorted লাগে?</th></tr>
+<tr><td>Sequential</td><td>Linear Search, Sentinel Linear Search</td><td>না</td></tr>
+<tr><td>Interval / Divide-based</td><td>Binary, Ternary, Jump, Interpolation, Exponential, Fibonacci Search</td><td>হ্যাঁ</td></tr>
+<tr><td>Hash-based</td><td>Hash Table lookup</td><td>না</td></tr>
+<tr><td>Tree-based</td><td>BST, AVL, B-Tree search</td><td>Tree-র structure নিজেই ordered</td></tr></table>
+<div class="note"><b>Ternary ও Fibonacci Search (সংক্ষেপে)</b>
+Ternary Search array কে তিন ভাগে ভাগ করে (দুটি mid), কিন্তু প্রতি ধাপে দুটি comparison লাগে, তাই মোট comparison আনুমানিক 2·log₃n ≈ 1.26·log₂n, অর্থাৎ Binary-র চেয়ে বেশি। Fibonacci Search Fibonacci সংখ্যা দিয়ে array ভাগ করে, শুধু যোগ-বিয়োগ লাগে (division লাগে না), time O(log n)।</div>
+</section>
+<div class="pager"></div>
+</div>
+<div class="page" id="p-linear">
+<section id="linear">
+<h2>৫. Linear Search</h2>
+<div class="def"><b>Linear Search</b>
+Sequentially checks each element of the list until a match is found or the whole list has been searched.
+<p>বাংলায়: প্রথম থেকে শেষ পর্যন্ত এক এক করে মিলিয়ে দেখা। Array sorted হওয়া জরুরি নয়।</p></div>
+<div class="facts"><span>Best <b>O(1)</b></span><span>Average <b>O(n)</b></span><span>Worst <b>O(n)</b></span><span>Space <b>O(1)</b></span><span>Sorted লাগে <b>না</b></span><span>Linked list-এ <b>চলে</b></span></div>
+<h3>Working Principle</h3>
+<ol><li>i = 0 থেকে শুরু করো।</li><li>a[i] == key হলে i return করো (পাওয়া গেছে)।</li><li>না হলে i++ করে পরের element দেখো।</li><li>শেষ পর্যন্ত না পেলে −1 return করো।</li></ol>
+<h3>Step-by-Step Example: [64, 34, 25, 12, 22, 11, 90], key = 22</h3>
+<div class="trace">64 == 22 ? না
+34 == 22 ? না
+25 == 22 ? না
+12 == 22 ? না
+22 == 22 ? হ্যাঁ  → index 4 এ পাওয়া গেছে (মোট 5টি comparison)
+key = 50 হলে: ৭টি element-ই দেখতে হবে → −1 (মোট 7টি comparison)</div>
+<h3>Complexity Calculation</h3>
+<p><b>Best:</b> key প্রথম element হলে 1 comparison = O(1)। <b>Worst:</b> key শেষে বা নেই, n comparison = O(n)। <b>Average (successful, সব অবস্থান সমান সম্ভাব্য):</b> <code>(1 + 2 + … + n) / n = (n + 1) / 2</code>, অর্থাৎ O(n)।</p>
+<div class="note"><b>Sentinel Linear Search</b>
+সাধারণ loop-এ প্রতি ধাপে দুটি শর্ত দেখতে হয় (i &lt; n এবং a[i] != key)। শেষ element সরিয়ে সেখানে key বসালে (sentinel) শুধু a[i] != key দেখলেই চলে, ফলে প্রতি ধাপে comparison অর্ধেক হয়। Time complexity তবুও O(n)।</div>
+<pre><code>int linearSearch(vector&lt;int&gt;&amp; a, int key) {
+    for (int i = 0; i &lt; (int)a.size(); i++)
+        if (a[i] == key) return i;
+    return -1;
+}
+
+// Sentinel version (n &gt;= 1)
+int sentinelSearch(vector&lt;int&gt;&amp; a, int key) {
+    int n = a.size(), last = a[n - 1];
+    a[n - 1] = key;                 // sentinel
+    int i = 0;
+    while (a[i] != key) i++;
+    a[n - 1] = last;                // আগের মান ফেরত
+    if (i &lt; n - 1 || last == key) return i;
+    return -1;
+}</code></pre>
+</section>
+<section><h2>Simulation</h2><p>Array-te algorithm step by step cholbe. Prev/Next diye nijer gotite dekho, ba Play dao.</p><div class="sim" data-alg="linear"></div></section>
+<div class="pager"></div>
+</div>
+<div class="page" id="p-binary">
+<section id="binary">
+<h2>৬. Binary Search</h2>
+<div class="def"><b>Binary Search</b>
+Repeatedly divides a sorted search interval in half. If the key is less than the middle element, search the left half; otherwise search the right half.
+<p>বাংলায়: Sorted array-র মাঝের element দেখো। key ছোট হলে বাম অর্ধেকে, বড় হলে ডান অর্ধেকে খোঁজো। প্রতিবার অর্ধেক element বাদ পড়ে।</p></div>
+<div class="facts"><span>Best <b>O(1)</b></span><span>Average <b>O(log n)</b></span><span>Worst <b>O(log n)</b></span><span>Space <b>O(1)</b> iterative</span><span>Space <b>O(log n)</b> recursive</span><span>Sorted <b>লাগবেই</b></span></div>
+<h3>Working Principle</h3>
+<ol><li><code>low = 0</code>, <code>high = n − 1</code>।</li><li><code>mid = low + (high − low) / 2</code>।</li><li>a[mid] == key হলে mid return করো।</li><li>a[mid] &lt; key হলে <code>low = mid + 1</code> (ডানে যাও)। a[mid] &gt; key হলে <code>high = mid − 1</code> (বামে যাও)।</li><li><code>low &gt; high</code> হয়ে গেলে key নেই, −1 return করো।</li></ol>
+<h3>Step-by-Step Example: [2, 5, 8, 12, 16, 23, 38, 56, 72, 91], key = 23</h3>
+<div class="trace">ধাপ 1: low=0, high=9, mid=4  a[4]=16 &lt; 23  → low = 5
+ধাপ 2: low=5, high=9, mid=7  a[7]=56 &gt; 23  → high = 6
+ধাপ 3: low=5, high=6, mid=5  a[5]=23 = 23  → পাওয়া গেছে, index 5
+মোট 3টি ধাপ (Linear-এ লাগত 6টি)</div>
+<h3>Complexity Calculation</h3>
+<p>Recurrence: <code>T(n) = T(n/2) + 1</code>। k ধাপ পরে size = n / 2<sup>k</sup>। এটি 1 হলে <code>n = 2<sup>k</sup></code>, তাই <code>k = log₂ n</code>। অতএব <b>O(log n)</b>। Worst case-এ সর্বোচ্চ comparison সংখ্যা = <code>⌊log₂ n⌋ + 1</code>। উদাহরণ: n = 1000 হলে ⌊9.97⌋ + 1 = <b>10</b>।</p>
+<p>Iterative version-এ বাড়তি memory লাগে না, O(1)। Recursive version-এ call stack-এর কারণে O(log n)।</p>
+<div class="trap"><b>Exam Trap: mid-এর overflow</b>
+<code>(low + high) / 2</code> লিখলে low ও high খুব বড় হলে (যেমন int-এর সীমার কাছাকাছি) যোগফল overflow করতে পারে। নিরাপদ রূপ: <code>low + (high − low) / 2</code>।</div>
+<div class="trap"><b>Exam Trap: Linked list-এ Binary Search</b>
+Linked list-এ মাঝের node-এ পৌঁছাতেই O(n) সময় লাগে (random access নেই), তাই Binary Search-এর সুবিধা থাকে না। Linked list-এ Linear Search বা Skip List ব্যবহার করা হয়।</div>
+<pre><code>// Iterative
+int binarySearch(vector&lt;int&gt;&amp; a, int key) {
+    int lo = 0, hi = (int)a.size() - 1;
+    while (lo &lt;= hi) {
+        int mid = lo + (hi - lo) / 2;
+        if (a[mid] == key) return mid;
+        if (a[mid] &lt; key) lo = mid + 1;
+        else hi = mid - 1;
+    }
+    return -1;
+}
+
+// Recursive
+int bs(vector&lt;int&gt;&amp; a, int lo, int hi, int key) {
+    if (lo &gt; hi) return -1;
+    int mid = lo + (hi - lo) / 2;
+    if (a[mid] == key) return mid;
+    return a[mid] &lt; key ? bs(a, mid + 1, hi, key)
+                        : bs(a, lo, mid - 1, key);
+}
+
+// C++ STL (sorted range-এ)
+// binary_search(a.begin(), a.end(), key);  → bool (আছে কি নেই)
+// lower_bound(a.begin(), a.end(), key);    → প্রথম element &gt;= key এর iterator
+// upper_bound(a.begin(), a.end(), key);    → প্রথম element &gt; key এর iterator</code></pre>
+</section>
+<section><h2>Simulation</h2><p>Array-te algorithm step by step cholbe. Prev/Next diye nijer gotite dekho, ba Play dao.</p><div class="sim" data-alg="binary"></div></section>
+<div class="pager"></div>
+</div>
+<div class="page" id="p-jump">
+<section id="jump">
+<h2>৭. Jump Search</h2>
+<div class="def"><b>Jump Search</b>
+Works on a sorted array by jumping ahead in fixed-size blocks (optimally &radic;n), and then doing a linear search inside the one block that may contain the key.
+<p>বাংলায়: Sorted array-তে নির্দিষ্ট দূরত্বে (সাধারণত √n) লাফিয়ে লাফিয়ে এগোনো হয়। যে block-এ key থাকতে পারে সেই block-এর ভেতরে Linear Search করা হয়।</p></div>
+<div class="facts"><span>Best <b>O(1)</b></span><span>Average <b>O(√n)</b></span><span>Worst <b>O(√n)</b></span><span>Space <b>O(1)</b></span><span>Sorted <b>লাগবে</b></span><span>Jump size <b>√n</b></span></div>
+<h3>Working Principle</h3>
+<ol><li>Jump size <code>m = √n</code> ধরো।</li><li>প্রতিটি block-এর শেষ element দেখো: a[m−1], a[2m−1], ... যতক্ষণ না সেটি key-এর <b>চেয়ে বড় বা সমান</b> হয়।</li><li>এই block-টির (আগের jump থেকে বর্তমান jump পর্যন্ত) ভেতরে Linear Search করো।</li></ol>
+<h3>Step-by-Step Example: [0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610], key = 55</h3>
+<div class="trace">n = 16, m = √16 = 4
+a[3]  = 2   &lt; 55 → jump
+a[7]  = 13  &lt; 55 → jump
+a[11] = 89  ≥ 55 → এই block (index 8 থেকে 11) এ আছে
+Linear: a[8]=21, a[9]=34, a[10]=55 → পাওয়া গেছে index 10
+মোট comparison: 3 (jump) + 3 (linear) = 6</div>
+<h3>Complexity Calculation (কেন √n?)</h3>
+<p>Block size m হলে সর্বোচ্চ n/m বার jump এবং block-এর ভেতরে সর্বোচ্চ (m − 1) বার linear step লাগে। মোট <code>f(m) = n/m + m − 1</code>। Minimize করতে derivative শূন্য: <code>−n/m² + 1 = 0</code>, তাই <code>m = √n</code>। তখন <code>f = 2√n − 1</code>, অর্থাৎ <b>O(√n)</b>।</p>
+<div class="note"><b>Binary Search থাকতে Jump Search কেন?</b>
+Jump Search শুধু <b>সামনের দিকে</b> যায়, পেছনে একবারই (একটি block) ফিরে আসে। যেখানে পেছনে যাওয়া ব্যয়বহুল (যেমন sequential-access storage বা tape), সেখানে এটি সুবিধাজনক। সাধারণ array-তে Binary Search বেশি দ্রুত (O(log n) &lt; O(√n)), তবে Jump Search Linear-এর চেয়ে ভালো (O(√n) &lt; O(n))।</div>
+<pre><code>int jumpSearch(vector&lt;int&gt;&amp; a, int key) {
+    int n = a.size();
+    int step = sqrt(n), prev = 0, blk = step;        // #include &lt;cmath&gt;
+    while (a[min(blk, n) - 1] &lt; key) {
+        prev = blk;
+        blk += step;
+        if (prev &gt;= n) return -1;
+    }
+    for (int i = prev; i &lt; min(blk, n); i++) {
+        if (a[i] == key) return i;
+        if (a[i] &gt; key) break;
+    }
+    return -1;
+}</code></pre>
+</section>
+<section><h2>Simulation</h2><p>Array-te algorithm step by step cholbe. Prev/Next diye nijer gotite dekho, ba Play dao.</p><div class="sim" data-alg="jump"></div></section>
+<div class="pager"></div>
+</div>
+<div class="page" id="p-interpolation">
+<section id="interpolation">
+<h2>৮. Interpolation Search</h2>
+<div class="def"><b>Interpolation Search</b>
+An improved variant of Binary Search for sorted, uniformly distributed data. Instead of always probing the middle, it estimates the probable position of the key from its value.
+<p>বাংলায়: সবসময় মাঝখানে না গিয়ে key-র মান দেখে অনুমান করে সম্ভাব্য অবস্থানে যায়। অভিধানে "Z" দিয়ে শুরু হওয়া শব্দ খুঁজতে আমরা শেষের দিকে খুলি, এটি সেই ধারণা।</p></div>
+<div class="facts"><span>Best <b>O(1)</b></span><span>Average <b>O(log log n)</b> (uniform)</span><span>Worst <b>O(n)</b></span><span>Space <b>O(1)</b></span><span>Sorted + Uniform <b>লাগবে</b></span></div>
+<h3>Position Formula</h3>
+<pre><code>pos = low + ((key - a[low]) * (high - low)) / (a[high] - a[low])</code></pre>
+<p>এটি আসলে সরলরেখার অনুপাত: key মান-পরিসরের কত শতাংশ জায়গায়, index-পরিসরেও ঠিক সেই শতাংশ জায়গায় থাকবে ধরে নেওয়া হয়।</p>
+<h3>Step-by-Step Example: [10, 20, 30, 40, 50, 60, 70, 80, 90, 100], key = 70</h3>
+<div class="trace">low=0, high=9, a[low]=10, a[high]=100
+pos = 0 + (70 − 10) × (9 − 0) / (100 − 10)
+    = 60 × 9 / 90 = 6
+a[6] = 70 = key → মাত্র ১টি ধাপে পাওয়া গেছে (Binary-তে লাগত 3টি)</div>
+<h3>Complexity Calculation</h3>
+<p>Uniform data-তে প্রতি ধাপে search space-এর size n থেকে আনুমানিক √n হয়ে যায় (n → √n → n<sup>1/4</sup> → ...)। 1-এ নামতে ধাপ লাগে <b>log log n</b>। কিন্তু data যদি exponentially বাড়ে (যেমন 1, 2, 4, 8, 16, ...), অনুমান বারবার ভুল হয় এবং প্রতি ধাপে মাত্র একটি element বাদ পড়ে, তাই worst case <b>O(n)</b>।</p>
+<pre><code>int interpolationSearch(vector&lt;int&gt;&amp; a, int key) {
+    int lo = 0, hi = (int)a.size() - 1;
+    while (lo &lt;= hi &amp;&amp; key &gt;= a[lo] &amp;&amp; key &lt;= a[hi]) {
+        if (a[hi] == a[lo]) return a[lo] == key ? lo : -1;   // ভাগ শূন্য এড়াতে
+        int pos = lo + (long long)(key - a[lo]) * (hi - lo) / (a[hi] - a[lo]);
+        if (a[pos] == key) return pos;
+        if (a[pos] &lt; key) lo = pos + 1;
+        else hi = pos - 1;
+    }
+    return -1;
+}</code></pre>
+</section>
+<section><h2>Simulation</h2><p>Array-te algorithm step by step cholbe. Prev/Next diye nijer gotite dekho, ba Play dao.</p><div class="sim" data-alg="interpolation"></div></section>
+<div class="pager"></div>
+</div>
+<div class="page" id="p-exponential">
+<section id="exponential">
+<h2>৯. Exponential Search</h2>
+<div class="def"><b>Exponential Search</b>
+First finds a range containing the key by repeatedly doubling an index (1, 2, 4, 8, ...), then applies Binary Search inside that range.
+<p>বাংলায়: প্রথমে index দ্বিগুণ করে (1, 2, 4, 8, ...) এমন একটি range বের করা হয় যেখানে key থাকতে পারে, তারপর ওই range-এ Binary Search চালানো হয়।</p></div>
+<div class="facts"><span>Best <b>O(1)</b></span><span>Average <b>O(log n)</b></span><span>Worst <b>O(log n)</b></span><span>Space <b>O(1)</b></span><span>Sorted <b>লাগবে</b></span></div>
+<h3>Working Principle</h3>
+<ol><li>a[0] == key হলে 0 return করো।</li><li><code>i = 1</code> থেকে শুরু করে যতক্ষণ <code>i &lt; n</code> এবং <code>a[i] ≤ key</code>, <code>i = i × 2</code> করো।</li><li>এখন key আছে <code>[i/2, min(i, n−1)]</code> range-এ। সেখানে Binary Search চালাও।</li></ol>
+<h3>Step-by-Step Example: [2, 3, 4, 10, 40, 60, 80, 100, 120, 150], key = 80</h3>
+<div class="trace">a[1]=3   ≤ 80 → i=2
+a[2]=4   ≤ 80 → i=4
+a[4]=40  ≤ 80 → i=8
+a[8]=120 &gt; 80  → থামো। Range = [4, 8]
+Binary Search [4..8]: mid=6, a[6]=80 → পাওয়া গেছে index 6</div>
+<h3>Complexity Calculation</h3>
+<p>Key যদি index p-তে থাকে, range খুঁজতে লাগে <code>log₂ p</code> ধাপ, আর range-এর size প্রায় p/2 বলে Binary Search-এ আরও <code>log₂ p</code> ধাপ। মোট <b>O(log p)</b>, যা worst case-এ O(log n)।</p>
+<div class="note"><b>কখন বিশেষ উপযোগী?</b>
+Array-র size অজানা বা অসীম (unbounded sorted data) হলে সরাসরি Binary Search চালানো যায় না, কারণ high জানা নেই। আবার key যদি শুরুর দিকে থাকে, Exponential Search সাধারণ Binary Search-এর চেয়ে দ্রুত।</div>
+<pre><code>int binaryRange(vector&lt;int&gt;&amp; a, int lo, int hi, int key) {
+    while (lo &lt;= hi) {
+        int mid = lo + (hi - lo) / 2;
+        if (a[mid] == key) return mid;
+        if (a[mid] &lt; key) lo = mid + 1;
+        else hi = mid - 1;
+    }
+    return -1;
+}
+int exponentialSearch(vector&lt;int&gt;&amp; a, int key) {
+    int n = a.size();
+    if (n == 0) return -1;
+    if (a[0] == key) return 0;
+    int i = 1;
+    while (i &lt; n &amp;&amp; a[i] &lt;= key) i *= 2;
+    return binaryRange(a, i / 2, min(i, n - 1), key);
+}</code></pre>
+</section>
+<section><h2>Simulation</h2><p>Array-te algorithm step by step cholbe. Prev/Next diye nijer gotite dekho, ba Play dao.</p><div class="sim" data-alg="exponential"></div></section>
+<div class="pager"></div>
+</div>
+<div class="page" id="p-compare">
+<section id="compare">
+<h2>১০. Comparison Table</h2>
+<div class="tw"><table>
+<tr><th>Algorithm</th><th>Sorted লাগে?</th><th>Best</th><th>Average</th><th>Worst</th><th>Space</th></tr>
+<tr><td>Linear</td><td>না</td><td>O(1)</td><td>O(n)</td><td>O(n)</td><td>O(1)</td></tr>
+<tr><td>Binary</td><td>হ্যাঁ</td><td>O(1)</td><td>O(log n)</td><td>O(log n)</td><td>O(1) iterative</td></tr>
+<tr><td>Jump</td><td>হ্যাঁ</td><td>O(1)</td><td>O(√n)</td><td>O(√n)</td><td>O(1)</td></tr>
+<tr><td>Interpolation</td><td>হ্যাঁ (uniform)</td><td>O(1)</td><td>O(log log n)</td><td>O(n)</td><td>O(1)</td></tr>
+<tr><td>Exponential</td><td>হ্যাঁ</td><td>O(1)</td><td>O(log n)</td><td>O(log n)</td><td>O(1)</td></tr>
+<tr><td>Ternary</td><td>হ্যাঁ</td><td>O(1)</td><td>O(log₃ n)</td><td>O(log₃ n)</td><td>O(1)</td></tr>
+<tr><td>Hash Table</td><td>না</td><td>O(1)</td><td>O(1)</td><td>O(n)</td><td>O(n)</td></tr>
+<tr><td>BST (balanced, যেমন AVL)</td><td>নিজেই ordered</td><td>O(1)</td><td>O(log n)</td><td>O(log n)</td><td>O(n)</td></tr>
+</table></div>
+<h3>গুরুত্বপূর্ণ পার্থক্য</h3>
+<table><tr><th>তুলনা</th><th>পার্থক্য</th></tr>
+<tr><td>Linear vs Binary</td><td>Linear-এ sorted লাগে না, কিন্তু O(n)। Binary sorted লাগে, কিন্তু O(log n)। এক-দুবার খুঁজলে sort-এর খরচ (O(n log n)) পোষায় না, বারবার খুঁজলে পোষায়।</td></tr>
+<tr><td>Binary vs Jump</td><td>Binary আগে-পিছে যায়, O(log n)। Jump শুধু সামনে যায়, O(√n)। পেছনে যাওয়া ব্যয়বহুল হলে Jump।</td></tr>
+<tr><td>Binary vs Interpolation</td><td>Binary সবসময় মাঝে যায় (data-র মান দেখে না), worst-ও O(log n)। Interpolation মান দেখে অনুমান করে, uniform data-তে দ্রুত (log log n), কিন্তু worst O(n)।</td></tr>
+<tr><td>Binary vs Exponential</td><td>Binary-তে size জানা দরকার। Exponential-এ size অজানা হলেও চলে।</td></tr>
+<tr><td>Hash vs Binary</td><td>Hash গড়ে O(1) কিন্তু order রাখে না ও range query (যেমন ১০ থেকে ২০-এর মধ্যে) কঠিন। Binary Search sorted order-এ range query সহজ করে।</td></tr></table>
+</section>
+<section id="proscons">
+<h2>১১. Advantages &amp; Disadvantages</h2>
+<table><tr><th>Algorithm</th><th>Advantages</th><th>Disadvantages</th></tr>
+<tr><td>Linear</td><td>সহজ, sorted লাগে না, linked list-এও চলে</td><td>বড় data-তে ধীর, O(n)</td></tr>
+<tr><td>Binary</td><td>খুব দ্রুত O(log n), বাড়তি memory লাগে না</td><td>Sorted লাগে, random access ছাড়া (linked list) কার্যকর নয়, insert/delete-এ sorted রাখা খরচসাপেক্ষ</td></tr>
+<tr><td>Jump</td><td>শুধু সামনে যায়, Linear-এর চেয়ে দ্রুত</td><td>Binary-র চেয়ে ধীর, sorted লাগে</td></tr>
+<tr><td>Interpolation</td><td>Uniform data-তে Binary-র চেয়েও দ্রুত</td><td>Non-uniform data-তে O(n), sorted লাগে</td></tr>
+<tr><td>Exponential</td><td>Unbounded data-তে কার্যকর, key শুরুর দিকে থাকলে দ্রুত</td><td>Sorted লাগে, কোড তুলনামূলক জটিল</td></tr>
+<tr><td>Hash Table</td><td>গড়ে O(1)</td><td>Extra memory, collision, order থাকে না</td></tr></table>
+</section>
+<section id="apps">
+<h2>১২. Applications / Real-Life Examples</h2>
+<ul>
+<li><b>অভিধান ও ফোনবুক:</b> sorted data-তে Binary Search-এর ধারণা।</li>
+<li><b>C++ STL:</b> <code>binary_search</code>, <code>lower_bound</code>, <code>upper_bound</code> (sorted range-এ O(log n))।</li>
+<li><b>Binary Search on Answer:</b> প্রতিযোগিতামূলক programming-এ "সর্বনিম্ন মান যা শর্ত পূরণ করে" ধরনের সমস্যা।</li>
+<li><b>Database Index:</b> B-Tree index-এ খোঁজা Binary Search-এর ধারণার সম্প্রসারণ।</li>
+<li><b>Debugging:</b> <code>git bisect</code> কোন commit-এ bug ঢুকেছে তা Binary Search-এর মতো খুঁজে বের করে।</li>
+<li><b>Hash Table:</b> compiler-এর symbol table, cache, <code>unordered_map</code>।</li>
+<li><b>Linear Search:</b> ছোট বা unsorted list, linked list, একবারই খুঁজতে হলে।</li>
+</ul>
+</section>
+<section id="formulas">
+<h2>১৩. Important Formulas</h2>
+<pre><code>Binary Search mid (নিরাপদ)           mid = low + (high - low) / 2
+Binary Search recurrence             T(n) = T(n/2) + 1  =>  O(log n)
+Binary Search max comparison         floor(log2 n) + 1     (n=1000 -> 10, n=10^6 -> 20)
+Linear Search avg (successful)       (n + 1) / 2
+Linear Search unsuccessful           n comparison
+Jump Search optimal step             m = sqrt(n)           time = 2*sqrt(n) - 1
+Interpolation position               pos = low + (key - a[low]) * (high - low) / (a[high] - a[low])
+Exponential Search                   i = 1, 2, 4, 8, ...   then Binary in [i/2, min(i, n-1)]</code></pre>
+</section>
+<div class="pager"></div>
+</div>
+<div class="page" id="p-revision">
+<section id="traps">
+<h2>১৪. Common Confusions &amp; Exam Traps</h2>
+<div class="trap"><b>১. Binary Search-এ Sorted শর্ত</b>
+Unsorted array-তে Binary Search ভুল ফল দিতে পারে। প্রশ্নে "unsorted" থাকলে উত্তর Linear Search।</div>
+<div class="trap"><b>২. Interpolation-এর worst case</b>
+এটি O(log log n) নয়, worst case <b>O(n)</b>। log log n শুধু uniform data-র average case।</div>
+<div class="trap"><b>৩. Jump Search-এর অবস্থান</b>
+দক্ষতার ক্রম: Binary (log n) &gt; Jump (√n) &gt; Linear (n)। Jump সবচেয়ে ভালো নয়।</div>
+<div class="trap"><b>৪. Hashing-এর worst case</b>
+গড়ে O(1) হলেও সব key একই bucket-এ গেলে worst case O(n)।</div>
+<div class="trap"><b>৫. Linked list-এ Binary Search</b>
+Random access নেই বলে লাভ হয় না। Binary Search-এ array-র মতো index-ভিত্তিক access দরকার।</div>
+<div class="trap"><b>৬. Space Complexity</b>
+Iterative Binary Search O(1), Recursive Binary Search O(log n) (call stack)।</div>
+<div class="trap"><b>৭. Unsuccessful search-এর comparison</b>
+Linear Search-এ n টি, Binary Search-এ প্রায় ⌊log₂ n⌋ + 1 টি। Successful search-এ কম হতে পারে।</div>
+<div class="trap"><b>৮. lower_bound বনাম binary_search</b>
+<code>binary_search</code> শুধু true/false দেয়। অবস্থান পেতে <code>lower_bound</code> (প্রথম element ≥ key) বা <code>upper_bound</code> (প্রথম element &gt; key) লাগে।</div>
+</section>
+<section id="revision">
+<h2>১৫. Quick Revision / Short Notes</h2>
+<ul>
+<li><b>Linear:</b> unsorted-এও চলে, O(n), best O(1), space O(1), linked list-এ চলে।</li>
+<li><b>Binary:</b> sorted লাগবেই, O(log n), best O(1), recurrence T(n) = T(n/2) + 1, mid = low + (high − low)/2।</li>
+<li><b>Jump:</b> block size √n, O(√n), শুধু সামনে এগোয় তারপর block-এ linear।</li>
+<li><b>Interpolation:</b> uniform sorted data, average O(log log n), worst O(n), formula দিয়ে position অনুমান।</li>
+<li><b>Exponential:</b> 1, 2, 4, 8, ... দিয়ে range, তারপর Binary, unbounded data-তে উপযোগী, O(log n)।</li>
+<li><b>Ternary:</b> দুটি mid, মোট comparison Binary-র চেয়ে বেশি।</li>
+<li><b>Hash:</b> average O(1), worst O(n), collision হয়।</li>
+<li><b>দক্ষতার ক্রম (sorted array):</b> Interpolation (uniform) &gt; Binary &gt; Jump &gt; Linear।</li>
+<li><b>STL:</b> binary_search (bool), lower_bound (≥), upper_bound (&gt;)।</li>
+</ul>
+</section>
+<div class="pager"></div>
+</div>
+<div class="page" id="p-mcq">
+<section id="mcq">
+<h2>১৬. Important Exam Questions (MCQ)</h2>
+<p>আগে নিজে উত্তর ভাবো, তারপর "উত্তর দেখো" তে ক্লিক করো।</p>
+<button class="all" id="toggleAll" type="button">সব উত্তর দেখাও</button>
+<div class="mcq"><p class="q">১. Binary Search-এর Worst case time complexity কত?</p>
+<ol><li>ক) O(n)</li><li>খ) O(1)</li><li>গ) O(n log n)</li><li>ঘ) O(log n)</li></ol>
+<details><summary>উত্তর দেখো</summary><div class="ans"><b class="k">ঘ) O(log n)</b>। প্রতি ধাপে search space অর্ধেক হয়, তাই ধাপ সংখ্যা log₂ n।</div></details></div>
+<div class="mcq"><p class="q">২. Binary Search প্রয়োগ করার জন্য অবশ্যই কোন শর্ত পূরণ করতে হবে?</p>
+<ol><li>ক) Array sorted হতে হবে</li><li>খ) Element গুলো distinct হতে হবে</li><li>গ) Array-র size 2-এর power হতে হবে</li><li>ঘ) শুধু integer হতে হবে</li></ol>
+<details><summary>উত্তর দেখো</summary><div class="ans"><b class="k">ক) Array sorted হতে হবে</b>। Sorted না হলে মাঝের element দেখে অর্ধেক বাদ দেওয়া যায় না। Distinct বা size-এর শর্ত নেই।</div></details></div>
+<div class="mcq"><p class="q">৩. ১০০টি element-এর array-তে key না থাকলে Linear Search-এ কয়টি comparison হয়?</p>
+<ol><li>ক) 100</li><li>খ) 50</li><li>গ) 101</li><li>ঘ) 99</li></ol>
+<details><summary>উত্তর দেখো</summary><div class="ans"><b class="k">ক) 100</b>। Unsuccessful search-এ সব n টি element-ই মেলাতে হয়।</div></details></div>
+<div class="mcq"><p class="q">৪. ১০০০টি element-এর sorted array-তে Binary Search-এ worst case-এ সর্বোচ্চ কয়টি comparison লাগে?</p>
+<ol><li>ক) 8</li><li>খ) 9</li><li>গ) 10</li><li>ঘ) 1000</li></ol>
+<details><summary>উত্তর দেখো</summary><div class="ans"><b class="k">গ) 10</b>। ⌊log₂ 1000⌋ + 1 = 9 + 1 = 10 (কারণ 2¹⁰ = 1024 ≥ 1000)।</div></details></div>
+<div class="mcq"><p class="q">৫. Jump Search-এর optimal jump size কত?</p>
+<ol><li>ক) n / 2</li><li>খ) √n</li><li>গ) log n</li><li>ঘ) n</li></ol>
+<details><summary>উত্তর দেখো</summary><div class="ans"><b class="k">খ) √n</b>। n/m + m কে minimize করলে m = √n পাওয়া যায়।</div></details></div>
+<div class="mcq"><p class="q">৬. Jump Search-এর time complexity কত?</p>
+<ol><li>ক) O(log n)</li><li>খ) O(n)</li><li>গ) O(n²)</li><li>ঘ) O(√n)</li></ol>
+<details><summary>উত্তর দেখো</summary><div class="ans"><b class="k">ঘ) O(√n)</b>। মোট ধাপ আনুমানিক 2√n − 1, অর্থাৎ O(√n)।</div></details></div>
+<div class="mcq"><p class="q">৭. Uniformly distributed sorted data-তে Interpolation Search-এর average time complexity কত?</p>
+<ol><li>ক) O(n)</li><li>খ) O(log n)</li><li>গ) O(log log n)</li><li>ঘ) O(√n)</li></ol>
+<details><summary>উত্তর দেখো</summary><div class="ans"><b class="k">গ) O(log log n)</b>। প্রতি ধাপে search space আনুমানিক n থেকে √n হয়, তাই ধাপ সংখ্যা log log n।</div></details></div>
+<div class="mcq"><p class="q">৮. Interpolation Search-এর Worst case time complexity কত?</p>
+<ol><li>ক) O(log n)</li><li>খ) O(n)</li><li>গ) O(√n)</li><li>ঘ) O(1)</li></ol>
+<details><summary>উত্তর দেখো</summary><div class="ans"><b class="k">খ) O(n)</b>। Data exponentially বাড়লে অনুমান ভুল হয় এবং প্রতি ধাপে একটি করে element বাদ পড়ে, তাই O(n)।</div></details></div>
+<div class="mcq"><p class="q">৯. Unsorted array-তে কোন search সরাসরি প্রয়োগ করা যায়?</p>
+<ol><li>ক) Binary Search</li><li>খ) Jump Search</li><li>গ) Exponential Search</li><li>ঘ) Linear Search</li></ol>
+<details><summary>উত্তর দেখো</summary><div class="ans"><b class="k">ঘ) Linear Search</b>। বাকি সবগুলোর জন্য sorted data লাগে।</div></details></div>
+<div class="mcq"><p class="q">১০. Linked list-এ Binary Search কার্যকর নয় কেন?</p>
+<ol><li>ক) Node গুলো sorted থাকে না</li><li>খ) মাঝের node-এ পৌঁছাতে O(n) সময় লাগে (random access নেই)</li><li>গ) Memory বেশি লাগে</li><li>ঘ) Pointer overflow হয়</li></ol>
+<details><summary>উত্তর দেখো</summary><div class="ans"><b class="k">খ) মাঝের node-এ পৌঁছাতে O(n) সময় লাগে (random access নেই)</b>। Array-র মতো index দিয়ে সরাসরি mid-এ যাওয়া যায় না, তাই O(log n) সুবিধা নষ্ট হয়।</div></details></div>
+<div class="mcq"><p class="q">১১. Binary Search-এ mid বের করার নিরাপদ (overflow-মুক্ত) সূত্র কোনটি?</p>
+<ol><li>ক) (high − low) / 2</li><li>খ) (low + high) / 2</li><li>গ) low + (high − low) / 2</li><li>ঘ) high / 2</li></ol>
+<details><summary>উত্তর দেখো</summary><div class="ans"><b class="k">গ) low + (high − low) / 2</b>। low + high খুব বড় হলে overflow করতে পারে, কিন্তু high − low করে না।</div></details></div>
+<div class="mcq"><p class="q">১২. কোন Search-টি অজানা বা অসীম size-এর sorted data-তে বিশেষ উপযোগী?</p>
+<ol><li>ক) Exponential Search</li><li>খ) Linear Search (sorted নয় এমন)</li><li>গ) Jump Search</li><li>ঘ) Interpolation Search</li></ol>
+<details><summary>উত্তর দেখো</summary><div class="ans"><b class="k">ক) Exponential Search</b>। Index দ্বিগুণ করে করে range বের করা যায়, শুরুতে size জানার দরকার নেই।</div></details></div>
+<div class="mcq"><p class="q">১৩. Exponential Search-এ range বের করার সময় index কীভাবে বাড়ে?</p>
+<ol><li>ক) 1, 2, 3, 4, ...</li><li>খ) 1, 2, 4, 8, ...</li><li>গ) 1, 3, 5, 7, ...</li><li>ঘ) 1, 4, 9, 16, ...</li></ol>
+<details><summary>উত্তর দেখো</summary><div class="ans"><b class="k">খ) 1, 2, 4, 8, ...</b>। প্রতিবার i = i × 2, তাই নাম Exponential।</div></details></div>
+<div class="mcq"><p class="q">১৪. Binary Search-এর Recurrence Relation কোনটি?</p>
+<ol><li>ক) T(n) = T(n − 1) + 1</li><li>খ) T(n) = 2T(n/2) + n</li><li>গ) T(n) = T(n/2) + 1</li><li>ঘ) T(n) = T(n/2) + n</li></ol>
+<details><summary>উত্তর দেখো</summary><div class="ans"><b class="k">গ) T(n) = T(n/2) + 1</b>। এক ধাপে একটি comparison (O(1)), তারপর অর্ধেক size-এর সমস্যা।</div></details></div>
+<div class="mcq"><p class="q">১৫. Iterative Binary Search-এর Space Complexity কত?</p>
+<ol><li>ক) O(n)</li><li>খ) O(log n)</li><li>গ) O(n²)</li><li>ঘ) O(1)</li></ol>
+<details><summary>উত্তর দেখো</summary><div class="ans"><b class="k">ঘ) O(1)</b>। শুধু low, high, mid variable লাগে। (Recursive হলে O(log n))।</div></details></div>
+<div class="mcq"><p class="q">১৬. Linear Search-এ successful search-এর average comparison সংখ্যা কত? (সব অবস্থান সমান সম্ভাব্য)</p>
+<ol><li>ক) n</li><li>খ) (n + 1) / 2</li><li>গ) n / 4</li><li>ঘ) log n</li></ol>
+<details><summary>উত্তর দেখো</summary><div class="ans"><b class="k">খ) (n + 1) / 2</b>। (1 + 2 + … + n) / n = (n + 1) / 2।</div></details></div>
+<div class="mcq"><p class="q">১৭. C++ STL-এ sorted range-এ key-র চেয়ে ছোট নয় এমন প্রথম element-এর iterator দেয় কোনটি?</p>
+<ol><li>ক) binary_search</li><li>খ) upper_bound</li><li>গ) lower_bound</li><li>ঘ) find</li></ol>
+<details><summary>উত্তর দেখো</summary><div class="ans"><b class="k">গ) lower_bound</b>। lower_bound প্রথম element ≥ key দেয়। binary_search শুধু bool, upper_bound প্রথম element > key।</div></details></div>
+<div class="mcq"><p class="q">১৮. Hash Table-এ search-এর average time complexity কত?</p>
+<ol><li>ক) O(1)</li><li>খ) O(log n)</li><li>গ) O(n)</li><li>ঘ) O(n log n)</li></ol>
+<details><summary>উত্তর দেখো</summary><div class="ans"><b class="k">ক) O(1)</b>। Hash function সরাসরি index দেয়। তবে collision বেশি হলে worst case O(n)।</div></details></div>
+<div class="mcq"><p class="q">১৯. Sentinel Linear Search-এর মূল সুবিধা কী?</p>
+<ol><li>ক) Array sorted হয়ে যায়</li><li>খ) Loop-এ প্রতি ধাপে bounds-check-এর comparison বাদ যায়</li><li>গ) Time complexity O(log n) হয়</li><li>ঘ) বাড়তি array লাগে</li></ol>
+<details><summary>উত্তর দেখো</summary><div class="ans"><b class="k">খ) Loop-এ প্রতি ধাপে bounds-check-এর comparison বাদ যায়</b>। Key-টিকে শেষে বসালে loop অবশ্যই থামবে, তাই i < n দেখতে হয় না। Complexity O(n)-ই থাকে।</div></details></div>
+<div class="mcq"><p class="q">২০. [2, 5, 8, 12, 16, 23, 38, 56, 72, 91] array-তে Binary Search দিয়ে 23 খুঁজতে কতটি element-এর সাথে মেলাতে হয়?</p>
+<ol><li>ক) 2</li><li>খ) 4</li><li>গ) 3</li><li>ঘ) 5</li></ol>
+<details><summary>উত্তর দেখো</summary><div class="ans"><b class="k">গ) 3</b>। mid = 4 (16), mid = 7 (56), mid = 5 (23)। মোট 3টি।</div></details></div>
+</section>
+<div class="pager"></div>
+</div>
+</main>
+<script>
+(function(){
+var pages=[].map.call(document.querySelectorAll('.page'),function(x){return x.id.slice(2);});
+var links=document.querySelectorAll('.site nav a');
+var stops=[];
+function show(id){
+  if(pages.indexOf(id)<0)id='home';
+  stops.forEach(function(f){f();});
+  document.querySelectorAll('.page').forEach(function(p){p.classList.toggle('on',p.id==='p-'+id);});
+  links.forEach(function(a){var on=a.dataset.p===id;a.classList.toggle('on',on);if(on){a.setAttribute('aria-current','page');a.scrollIntoView({block:'nearest',inline:'center'});}else a.removeAttribute('aria-current');});
+  window.scrollTo(0,0);
+  document.title=(links[pages.indexOf(id)].textContent)+' | Searching Algorithms Notes';
+}
+function route(){show(location.hash.replace('#','')||'home');}
+window.addEventListener('hashchange',route);
+pages.forEach(function(id,i){
+  var pg=document.querySelector('#p-'+id+' .pager');
+  var h='';
+  if(i>0)h+='<a href="#'+pages[i-1]+'">← '+links[i-1].innerHTML+'</a>';else h+='<span></span>';
+  if(i<pages.length-1)h+='<a href="#'+pages[i+1]+'">'+links[i+1].innerHTML+' →</a>';
+  pg.innerHTML=h;
+});
+
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1));}
+function mkArr(alg){
+  var N={linear:10,binary:12,jump:16,interpolation:12,exponential:16}[alg],a=[],i;
+  if(alg==='linear'){var pool=[];for(i=10;i<100;i++)pool.push(i);
+    for(i=pool.length-1;i>0;i--){var j=rnd(0,i),t=pool[i];pool[i]=pool[j];pool[j]=t;}
+    a=pool.slice(0,N);}
+  else{var v=rnd(3,9);for(i=0;i<N;i++){a.push(v);v+=alg==='interpolation'?rnd(7,10):rnd(3,11);}}
+  return a;
+}
+function gen(alg,a,x){
+  var f=[],c=0,n=a.length,seen=[];
+  function F(o){f.push({rng:o.rng||null,cur:o.cur===undefined?-1:o.cur,found:o.found===undefined?-1:o.found,seen:seen.slice(),marks:o.marks||{},c:c,msg:o.msg,res:o.res||''});}
+  function mk(m,i,l){m[i]=m[i]?m[i]+'/'+l:l;}
+  function done(i){F({found:i,cur:i,msg:'Peyechi! Key '+x+' ache index '+i+' e',res:'index '+i});}
+  function nope(m){F({msg:m,res:'Not found (-1)'});}
+  function bin(lo,hi,pre){
+    while(lo<=hi){var mid=lo+((hi-lo)>>1),m={};mk(m,lo,'low');mk(m,hi,'high');mk(m,mid,'mid');c++;
+      var t=a[mid]===x?'a['+mid+']='+a[mid]+' == '+x+', mil geche':(a[mid]<x?'a['+mid+']='+a[mid]+' < '+x+', tai dane jabo: low = '+(mid+1):'a['+mid+']='+a[mid]+' > '+x+', tai bame jabo: high = '+(mid-1));
+      F({rng:[lo,hi],cur:mid,marks:m,msg:pre+'mid = '+mid+'. '+t});
+      if(a[mid]===x){done(mid);return true;}
+      if(a[mid]<x)lo=mid+1;else hi=mid-1;}
+    return false;
+  }
+  if(alg==='linear'){
+    F({msg:'Key = '+x+'. Shuru theke ek ek kore milabo'});
+    for(var i=0;i<n;i++){c++;F({cur:i,msg:'a['+i+']='+a[i]+(a[i]===x?' == ':' != ')+x});
+      if(a[i]===x){done(i);return f;}seen.push(i);}
+    nope('Shob element dekha shesh, key nei');
+  }else if(alg==='binary'){
+    F({rng:[0,n-1],msg:'Key = '+x+'. Sorted array, low=0, high='+(n-1)});
+    if(!bin(0,n-1,''))nope('low > high hoye gese, key nei');
+  }else if(alg==='jump'){
+    var st=Math.floor(Math.sqrt(n)),prev=0,blk=st;
+    F({msg:'n = '+n+', jump size = floor(sqrt(n)) = '+st});
+    while(true){var idx=Math.min(blk,n)-1,m={};m[prev]='prev';c++;
+      if(a[idx]<x){F({cur:idx,rng:[prev,idx],marks:m,msg:'a['+idx+']='+a[idx]+' < '+x+', ei block e nei, jump korbo'});prev=blk;blk+=st;
+        if(prev>=n){nope('Array shesh, key nei');return f;}}
+      else{F({cur:idx,rng:[prev,idx],marks:m,msg:'a['+idx+']='+a[idx]+' >= '+x+', key thakle ei block e (index '+prev+'..'+idx+')'});break;}}
+    var end=Math.min(blk,n);
+    for(var i=prev;i<end;i++){var m2={};m2[prev]='prev';c++;F({cur:i,rng:[prev,end-1],marks:m2,msg:'Block er bhitore linear: a['+i+']='+a[i]+(a[i]===x?' == ':' vs ')+x});
+      if(a[i]===x){done(i);return f;}if(a[i]>x)break;}
+    nope('Block e key nei');
+  }else if(alg==='interpolation'){
+    var lo=0,hi=n-1;F({rng:[0,n-1],msg:'Key = '+x+', low=0, high='+(n-1)+'. Position anumaan korbo'});
+    while(lo<=hi&&x>=a[lo]&&x<=a[hi]){
+      if(a[hi]===a[lo]){if(a[lo]===x){c++;done(lo);return f;}break;}
+      var pos=lo+Math.floor((x-a[lo])*(hi-lo)/(a[hi]-a[lo])),m={};mk(m,lo,'low');mk(m,hi,'high');mk(m,pos,'pos');c++;
+      F({rng:[lo,hi],cur:pos,marks:m,msg:'pos = '+lo+' + ('+x+'-'+a[lo]+')*('+hi+'-'+lo+')/('+a[hi]+'-'+a[lo]+') = '+pos+'. a['+pos+']='+a[pos]+(a[pos]===x?' == '+x:(a[pos]<x?' < '+x+', low = '+(pos+1):' > '+x+', high = '+(pos-1)))});
+      if(a[pos]===x){done(pos);return f;}
+      if(a[pos]<x)lo=pos+1;else hi=pos-1;}
+    nope('Key range er baire, key nei');
+  }else if(alg==='exponential'){
+    c++;F({cur:0,msg:'Age a[0]='+a[0]+' check: key '+x+' ki shetai?'});
+    if(a[0]===x){done(0);return f;}
+    var i=1;
+    while(i<n&&a[i]<=x){c++;F({cur:i,rng:[0,i],msg:'a['+i+']='+a[i]+' <= '+x+', tai i = '+(i*2)});i*=2;}
+    var lo2=i>>1,hi2=Math.min(i,n-1);
+    if(i<n){c++;F({cur:i,rng:[lo2,hi2],msg:'a['+i+']='+a[i]+' > '+x+', thamlam. Range = ['+lo2+'..'+hi2+']'});}
+    else F({rng:[lo2,hi2],msg:'i >= n. Range = ['+lo2+'..'+hi2+']'});
+    if(!bin(lo2,hi2,'Binary: '))nope('Range e key nei');
+  }
+  return f;
+}
+function mount(el){
+  var alg=el.dataset.alg,a=[],x=0,frames=[],idx=0,timer=null;
+  el.innerHTML='<div class="ctl"><button type="button" class="pv" aria-label="Previous step">← Prev</button><button type="button" class="nx" aria-label="Next step">Next →</button><button type="button" class="pl">Play</button><button type="button" class="nw">New array</button><label style="font-size:13px;color:var(--mute);display:flex;align-items:center;gap:6px;">Key <input type="number" class="kv" style="width:76px;font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)"></label><label style="font-size:13px;color:var(--mute);display:flex;align-items:center;gap:6px;">Speed <input type="range" class="sp" min="1" max="10" step="1" value="5" style="width:90px"></label></div><div class="cells"></div><p class="msg" aria-live="polite"></p><div class="stats"><div>Comparisons<b class="c1">0</b></div><div>Step<b class="c3">0</b></div><div>Result<b class="c4" style="font-size:17px;padding-top:4px">…</b></div></div><div class="leg"><span style="--c:#EF9F27">checking</span><span style="--c:#1D9E75">found</span><span style="--c:#B4B2A9">eliminated / checked</span></div><p style="font-size:13px;color:var(--mute);margin:8px 0 0">Key box-e nijer number likhe (array-te na thaka number-o dite paro) Enter dao, tahole "not found" case-o dekhte parbe.</p>';
+  var q=function(s){return el.querySelector(s);};
+  function newArr(){a=mkArr(alg);x=a[rnd(0,a.length-1)];q('.kv').value=x;build();}
+  function draw(){
+    var fr=frames[idx],h='';
+    for(var i=0;i<a.length;i++){var cls='';
+      if(fr.rng&&(i<fr.rng[0]||i>fr.rng[1]))cls='out';
+      else if(fr.seen.indexOf(i)>=0)cls='seen';
+      if(fr.cur===i)cls='cur';if(fr.found===i)cls='fnd';
+      h+='<div class="cell '+cls+'"><span class="mk">'+(fr.marks[i]||'&nbsp;')+'</span><div class="bx">'+a[i]+'</div><span class="ix">'+i+'</span></div>';}
+    q('.cells').innerHTML=h;q('.msg').textContent=fr.msg;
+    q('.c1').textContent=fr.c;q('.c3').textContent=idx+' / '+(frames.length-1);q('.c4').textContent=fr.res||'…';
+  }
+  function stop(){if(timer){clearInterval(timer);timer=null;}q('.pl').textContent='Play';}
+  function build(){stop();frames=gen(alg,a,x);idx=0;draw();}
+  function tick(){if(idx<frames.length-1){idx++;draw();}else stop();}
+  function start(){timer=setInterval(tick,1300-q('.sp').value*110);q('.pl').textContent='Pause';}
+  q('.nx').onclick=function(){stop();tick();};
+  q('.pv').onclick=function(){stop();if(idx>0){idx--;draw();}};
+  q('.nw').onclick=newArr;
+  q('.pl').onclick=function(){if(timer){stop();return;}if(idx>=frames.length-1)idx=0;start();};
+  q('.sp').onchange=function(){if(timer){stop();start();}};
+  q('.kv').onchange=function(){var v=parseInt(q('.kv').value,10);if(!isNaN(v)){x=v;build();}};
+  stops.push(stop);newArr();
+}
+document.querySelectorAll('.sim').forEach(mount);
+var tb=document.getElementById('toggleAll');
+var ds=function(){return document.querySelectorAll('#mcq details');};
+if(tb)tb.addEventListener('click',function(){var open=tb.getAttribute('data-open')!=='1';ds().forEach(function(d){d.open=open;});tb.setAttribute('data-open',open?'1':'0');tb.textContent=open?'সব উত্তর লুকাও':'সব উত্তর দেখাও';});
+window.addEventListener('beforeprint',function(){ds().forEach(function(d){d.open=true;});});
+route();
+})();
+
+</script>
+</body>
+</html>

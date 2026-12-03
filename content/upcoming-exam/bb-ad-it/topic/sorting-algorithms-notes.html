@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sorting Algorithms — Exam-Oriented Chapter Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;700&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--ink:#17212b;--mute:#566271;--line:#dbe1e8;--acc:#0b6e6e;--accbg:#e3f3f2;--trap:#9a4a06;--trapbg:#fdf0e1;--def:#2a4fa8;--defbg:#e9eefb;--code:#0f1b26;--codeink:#dbe7f3;--ok:#1d7a3e}
+@media (prefers-color-scheme:dark){:root{--bg:#10161c;--card:#18212a;--ink:#e6edf3;--mute:#9aa8b6;--line:#2b3744;--acc:#4fc3bd;--accbg:#12302f;--trap:#f0b06a;--trapbg:#33250f;--def:#8fb0ff;--defbg:#1a2745;--code:#0a0f14;--codeink:#d3e0ee;--ok:#6fd694}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.85 "Noto Sans Bengali","Hind Siliguri",Kalpurush,system-ui,sans-serif}
+.wrap{display:grid;grid-template-columns:250px minmax(0,1fr);max-width:1180px;margin:0 auto;gap:32px;padding:0 20px}
+nav.toc{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding:28px 0;font-size:14px}
+nav.toc b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:17px;margin-bottom:10px}
+nav.toc a{display:block;padding:4px 10px;color:var(--mute);text-decoration:none;border-left:2px solid var(--line);line-height:1.5}
+nav.toc a:hover,nav.toc a:focus-visible{color:var(--acc);border-left-color:var(--acc);outline:none}
+main{padding:28px 0 80px;min-width:0}
+header.top{padding:8px 0 24px;border-bottom:1px solid var(--line);margin-bottom:8px}
+header.top h1{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(30px,5vw,44px);line-height:1.2;margin:0 0 10px}
+header.top p{margin:0;color:var(--mute);max-width:62ch}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 28px 22px;margin:22px 0}
+h2{font-family:"Source Serif 4",Georgia,serif;font-size:25px;line-height:1.35;margin:22px 0 6px;color:var(--acc)}
+h3{font-size:19px;margin:26px 0 4px}
+h4{font-size:16px;margin:18px 0 2px;color:var(--mute)}
+p{margin:8px 0;max-width:78ch}
+ul,ol{padding-left:22px;max-width:80ch}li{margin:3px 0}
+code{font:14px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--accbg);color:var(--acc);padding:1px 6px;border-radius:4px}
+pre{background:var(--code);color:var(--codeink);padding:14px 16px;border-radius:8px;overflow:auto;font:13.5px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:12px 0}
+pre code{background:none;color:inherit;padding:0;font-size:inherit}
+.def,.trap,.note{border-radius:8px;padding:10px 16px;margin:14px 0}
+.def{background:var(--defbg);border-left:4px solid var(--def)}
+.trap{background:var(--trapbg);border-left:4px solid var(--trap)}
+.note{background:var(--accbg);border-left:4px solid var(--acc)}
+.def>b:first-child,.trap>b:first-child,.note>b:first-child{display:block;margin-bottom:2px}
+.tw{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.6}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--accbg);white-space:nowrap}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.facts span{border:1px solid var(--line);border-radius:6px;padding:3px 10px;font-size:13.5px;background:var(--bg)}
+.facts span b{color:var(--acc)}
+.trace{font:13.5px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 14px;overflow:auto;white-space:pre;margin:12px 0}
+.mcq{border-top:1px solid var(--line);padding:12px 0}
+.mcq:first-of-type{border-top:0}
+.mcq .q{font-weight:500;margin:0}
+.mcq ol{list-style:none;padding:0;margin:6px 0}
+.mcq ol li{padding:1px 0}
+details{margin:4px 0}
+summary{cursor:pointer;color:var(--acc);font-size:14.5px;font-weight:500;width:max-content}
+summary:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+details .ans{background:var(--accbg);border-radius:6px;padding:8px 12px;margin-top:6px}
+details .ans b.k{color:var(--ok)}
+button.all{font:inherit;font-size:14px;background:var(--acc);color:var(--card);border:0;border-radius:6px;padding:6px 14px;cursor:pointer;margin:6px 0 10px}
+@media (max-width:860px){.wrap{grid-template-columns:1fr;gap:0}nav.toc{position:static;max-height:none;padding:16px 0 0;border-bottom:1px solid var(--line)}section{padding:6px 16px 18px}}
+@media print{nav.toc,button.all{display:none}.wrap{display:block}section{break-inside:avoid-page;border:0;padding:0}body{background:#fff;color:#000}}
+
+.wrap{display:block;max-width:960px;margin:0 auto;padding:0 20px}
+header.site{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line)}
+.site .in{max-width:1100px;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:22px}
+.brand{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:18px;white-space:nowrap;color:var(--ink);text-decoration:none}
+.site nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:thin;min-width:0}
+.site nav a{padding:15px 12px;color:var(--mute);text-decoration:none;font-size:14.5px;white-space:nowrap;border-bottom:3px solid transparent}
+.site nav a:hover{color:var(--ink)}
+.site nav a:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.site nav a.on{color:var(--acc);border-bottom-color:var(--acc);font-weight:500}
+.page{display:none}.page.on{display:block}
+.pager{display:flex;justify-content:space-between;gap:12px;margin:22px 0 0}
+.pager a{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 16px;color:var(--acc);text-decoration:none;font-size:14.5px}
+.pager a:hover{border-color:var(--acc)}
+.sim .ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 14px}
+.sim button{font:inherit;font-size:14px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:5px 14px;cursor:pointer}
+.sim button:hover{border-color:var(--acc)}
+.sim button:focus-visible,.sim input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.sim .bars{display:flex;align-items:flex-end;gap:6px;height:190px}
+.sim .bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.sim .bar i{font-style:normal;font-size:12px;color:var(--mute);margin-bottom:3px}
+.sim .bar div{width:100%;border-radius:4px 4px 0 0}
+.sim .msg{min-height:26px;color:var(--mute);font-size:14.5px;margin:8px 0}
+.sim .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0}
+.sim .stats div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:13px;color:var(--mute)}
+.sim .stats b{display:block;font-size:22px;font-weight:500;color:var(--ink)}
+.sim .leg{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute)}
+.sim .leg span:before{content:"";display:inline-block;width:10px;height:10px;margin-right:5px;background:var(--c)}
+@media (max-width:760px){.site .in{flex-direction:column;align-items:stretch;gap:0}.brand{padding:10px 0 0}.site nav a{padding:10px 10px}section{padding:6px 16px 18px}}
+@media print{header.site,.pager,.sim{display:none}.page{display:block!important}}
+</style>
+</head>
+<body>
+<header class="site"><div class="in"><a class="brand" href="#home">Sorting Algorithms</a><nav aria-label="Chapter menu"><a href="#home" data-p="home">Overview</a><a href="#bubble" data-p="bubble">Bubble</a><a href="#selection" data-p="selection">Selection</a><a href="#insertion" data-p="insertion">Insertion</a><a href="#merge" data-p="merge">Merge</a><a href="#quick" data-p="quick">Quick</a><a href="#heap" data-p="heap">Heap</a><a href="#linear" data-p="linear">Counting / Radix</a><a href="#compare" data-p="compare">Compare</a><a href="#revision" data-p="revision">Traps &amp; Revision</a><a href="#mcq" data-p="mcq">MCQ</a></nav></div></header>
+<main class="wrap">
+<div class="page" id="p-home">
+<header class="top">
+<h1>Sorting Algorithms</h1>
+<p>BCS, Bangladesh Bank ও সরকারি IT/CSE নিয়োগ পরীক্ষার জন্য Exam-Oriented Chapter Notes। ব্যাখ্যা বাংলায়, Technical term ইংরেজিতে। কোড C++ এ।</p>
+</header>
+<section id="intro">
+<h2>১. Topic Introduction</h2>
+<p><b>Sorting</b> মানে একটি collection-এর element গুলোকে একটি নির্দিষ্ট ক্রমে (ascending বা descending) সাজানো। যেমন ক্লাসের রোল অনুযায়ী খাতা সাজানো, বা দোকানে দাম অনুযায়ী পণ্য সাজানো।</p>
+<p>Sorting শেখা জরুরি কারণ sorted data-তে <b>Binary Search</b> (O(log n)) চালানো যায়, duplicate খুঁজে পাওয়া সহজ হয়, আর অনেক বড় algorithm (যেমন Kruskal's MST, Merge of two lists) sorting-এর ওপর দাঁড়িয়ে থাকে। পরীক্ষায় প্রতিটি algorithm-এর <b>Time Complexity, Space Complexity, Stable কি না, In-place কি না</b> এই চারটি জিনিস সবচেয়ে বেশি আসে।</p>
+</section>
+<section id="defs">
+<h2>২. Important Definitions</h2>
+<div class="def"><b>Sorting</b>
+Arranging the elements of a list in a specific order (ascending or descending) based on a key.
+<p>বাংলায়: একটি তালিকার উপাদানগুলোকে key অনুযায়ী নির্দিষ্ট ক্রমে সাজানোই sorting।</p></div>
+<div class="def"><b>Stable Sort</b>
+A sorting algorithm is stable if two equal keys keep their original relative order after sorting.
+<p>বাংলায়: দুটি সমান মানের element sorting-এর আগে যে ক্রমে ছিল, পরেও সেই ক্রমে থাকলে সেটি stable। উদাহরণ: (৭<sub>A</sub>, ৩, ৭<sub>B</sub>) sort করলে ফল (৩, ৭<sub>A</sub>, ৭<sub>B</sub>) হতে হবে, (৩, ৭<sub>B</sub>, ৭<sub>A</sub>) নয়।</p></div>
+<div class="def"><b>In-place Sort</b>
+An algorithm that sorts using only O(1) (or very small, e.g. O(log n)) extra memory.
+<p>বাংলায়: মূল array-র মধ্যেই সাজায়, বাড়তি বড় array লাগে না।</p></div>
+<div class="def"><b>Adaptive Sort</b>
+An algorithm whose running time improves when the input is already partially sorted.
+<p>বাংলায়: input আগে থেকে আংশিক sorted থাকলে যে algorithm দ্রুত শেষ হয়।</p></div>
+<div class="def"><b>Inversion</b>
+A pair of indices (i, j) with i &lt; j but a[i] &gt; a[j].
+<p>বাংলায়: যে জোড়ায় বামের element ডানের element-এর চেয়ে বড়। Array যত বেশি উল্টো, inversion তত বেশি।</p></div>
+<div class="def"><b>Internal vs External Sorting</b>
+Internal sorting keeps all data in main memory (RAM). External sorting is used when data is too large for RAM and lives on disk.
+<p>বাংলায়: সব data RAM-এ ধরলে internal, না ধরলে (disk ব্যবহার করে) external। Merge sort-এর ধারণা external sorting-এ বহুল ব্যবহৃত।</p></div>
+</section>
+<section id="concepts">
+<h2>৩. Core Concepts &amp; Explanations</h2>
+<h3>৩.১ Algorithm-এর চারটি মূল বৈশিষ্ট্য</h3>
+<table><tr><th>Property</th><th>অর্থ</th><th>উদাহরণ</th></tr>
+<tr><td>Time Complexity</td><td>Input size n বাড়লে কাজের ধাপ কীভাবে বাড়ে</td><td>Merge sort: O(n log n)</td></tr>
+<tr><td>Space Complexity</td><td>বাড়তি memory কত লাগে</td><td>Merge sort: O(n), Bubble: O(1)</td></tr>
+<tr><td>Stability</td><td>সমান key-এর আগের ক্রম বজায় থাকে কি না</td><td>Insertion: Stable, Selection: Unstable</td></tr>
+<tr><td>In-place</td><td>বাড়তি array লাগে কি না</td><td>Heap sort: In-place</td></tr></table>
+
+<h3>৩.২ Best, Average, Worst Case</h3>
+<ul><li><b>Best case:</b> সবচেয়ে সুবিধাজনক input (যেমন আগে থেকেই sorted)।</li>
+<li><b>Worst case:</b> সবচেয়ে খারাপ input (যেমন উল্টো sorted)। পরীক্ষায় সাধারণত Worst case জিজ্ঞেস করা হয় যদি আলাদা করে না বলা থাকে।</li>
+<li><b>Average case:</b> সব ধরনের input-এর গড়।</li></ul>
+<p>Big-O আসলে <b>upper bound</b>। Ω হলো lower bound, Θ হলো tight bound (উপরে ও নিচে দুই দিকেই)।</p>
+
+<h3>৩.৩ Comparison-based Sorting-এর Lower Bound</h3>
+<p>যে algorithm শুধু element-এর মধ্যে তুলনা (&lt;, &gt;) করে sort করে, তার জন্য সম্ভাব্য ফলাফল n! টি। প্রতিটি তুলনায় সম্ভাবনা সর্বোচ্চ অর্ধেক হয়, তাই decision tree-র উচ্চতা অন্তত <code>log₂(n!)</code>। Stirling's approximation অনুযায়ী <code>log₂(n!) ≈ n log₂ n − 1.44n</code>, অর্থাৎ <b>Ω(n log n)</b>।</p>
+<div class="note"><b>মনে রাখো</b>
+কোনো comparison-based algorithm worst case-এ O(n log n)-এর চেয়ে ভালো হতে পারে না। Counting, Radix, Bucket sort এই সীমা পার করতে পারে কারণ এগুলো তুলনা করে না।</div>
+
+<h3>৩.৪ Inversion ও Swap-এর সম্পর্ক</h3>
+<p>Bubble sort ও Insertion sort প্রতিবার শুধু <b>পাশাপাশি</b> দুটি element ঠিক করে, তাই প্রতিটি swap/shift ঠিক একটি inversion কমায়। ফলে মোট swap/shift সংখ্যা = <b>Inversion সংখ্যা</b>। Sorted array-তে inversion 0, সম্পূর্ণ উল্টো array-তে inversion <code>n(n−1)/2</code>।</p>
+</section>
+<section id="types">
+<h2>৪. Types / Classifications</h2>
+<table><tr><th>ভিত্তি</th><th>ধরন</th><th>Algorithm</th></tr>
+<tr><td>কাজের পদ্ধতি</td><td>Comparison-based</td><td>Bubble, Selection, Insertion, Merge, Quick, Heap, Shell</td></tr>
+<tr><td></td><td>Non-comparison (Distribution)</td><td>Counting, Radix, Bucket</td></tr>
+<tr><td>Strategy</td><td>Incremental / Brute force</td><td>Bubble, Selection, Insertion</td></tr>
+<tr><td></td><td>Divide and Conquer</td><td>Merge, Quick</td></tr>
+<tr><td></td><td>Data structure ভিত্তিক</td><td>Heap sort (Binary Heap)</td></tr>
+<tr><td>Memory</td><td>Internal / External</td><td>বেশিরভাগ internal; Merge-ভিত্তিক external</td></tr>
+<tr><td>Complexity</td><td>O(n²) গোষ্ঠী</td><td>Bubble, Selection, Insertion</td></tr>
+<tr><td></td><td>O(n log n) গোষ্ঠী</td><td>Merge, Heap, Quick (average)</td></tr></table>
+</section>
+<div class="pager"></div>
+</div>
+<div class="page" id="p-bubble">
+<section id="bubble">
+<h2>৫. Bubble Sort</h2>
+<div class="def"><b>Bubble Sort</b>
+Repeatedly compares adjacent elements and swaps them if they are in the wrong order. After each pass, the largest remaining element "bubbles up" to its final position.
+<p>বাংলায়: পাশাপাশি দুটি element তুলনা করে ভুল ক্রমে থাকলে swap করে। প্রতি pass-এ বাকিদের মধ্যে সবচেয়ে বড়টি পানির বুদবুদের মতো একদম ডানে গিয়ে বসে।</p></div>
+<div class="facts"><span>Best <b>O(n)</b></span><span>Average <b>O(n²)</b></span><span>Worst <b>O(n²)</b></span><span>Space <b>O(1)</b></span><span>Stable <b>Yes</b></span><span>In-place <b>Yes</b></span></div>
+<h3>Working Principle</h3>
+<ol><li>Index 0 থেকে শুরু করে প্রতিটি পাশাপাশি জোড়া (a[j], a[j+1]) তুলনা করো।</li>
+<li>a[j] &gt; a[j+1] হলে swap করো।</li>
+<li>এক pass শেষে শেষের element final। পরের pass-এ আগের চেয়ে একটি কম element দেখো।</li>
+<li>কোনো pass-এ একটিও swap না হলে array sorted, থেমে যাও (<code>swapped</code> flag)।</li></ol>
+<h3>Step-by-Step Example: [64, 25, 12, 22, 11]</h3>
+<div class="trace">Pass 1: 64>25 swap  25 64 12 22 11
+        64>12 swap  25 12 64 22 11
+        64>22 swap  25 12 22 64 11
+        64>11 swap  25 12 22 11 64   ← 64 final
+Pass 2: 25>12 swap  12 25 22 11 64
+        25>22 swap  12 22 25 11 64
+        25>11 swap  12 22 11 25 64   ← 25 final
+Pass 3: 12<22 ok    12 22 11 25 64
+        22>11 swap  12 11 22 25 64   ← 22 final
+Pass 4: 12>11 swap  11 12 22 25 64   ← sorted</div>
+<p>মোট comparison = 4+3+2+1 = <b>10</b>। মোট swap = 4+3+1+1 = <b>9</b>, যা এই array-র inversion সংখ্যার সমান।</p>
+<h3>Complexity Calculation</h3>
+<p>Pass 1 এ (n−1), pass 2 এ (n−2), ... শেষ pass এ 1 টি comparison। মোট = <code>(n−1)+(n−2)+…+1 = n(n−1)/2</code> = <b>O(n²)</b>। Already sorted array-তে flag থাকলে এক pass-এ (n−1) comparison করে থেমে যায়, তাই best case <b>O(n)</b>।</p>
+<pre><code>void bubbleSort(vector&lt;int&gt;&amp; a) {
+    int n = a.size();
+    for (int i = 0; i &lt; n - 1; i++) {
+        bool swapped = false;
+        for (int j = 0; j &lt; n - i - 1; j++)
+            if (a[j] &gt; a[j + 1]) { swap(a[j], a[j + 1]); swapped = true; }
+        if (!swapped) break;
+    }
+}</code></pre>
+</section>
+<section><h2>Simulation</h2><p>Random array-te algorithm step by step cholbe. Prev/Next dia nijer gotite dekho, ba Play dao.</p><div class="sim" data-alg="bubble"></div></section>
+<div class="pager"></div>
+</div>
+<div class="page" id="p-selection">
+<section id="selection">
+<h2>৬. Selection Sort</h2>
+<div class="def"><b>Selection Sort</b>
+Repeatedly selects the minimum element from the unsorted part and places it at the beginning of the unsorted part.
+<p>বাংলায়: অসাজানো অংশ থেকে সবচেয়ে ছোট element খুঁজে বের করে অসাজানো অংশের শুরুতে বসায়।</p></div>
+<div class="facts"><span>Best <b>O(n²)</b></span><span>Average <b>O(n²)</b></span><span>Worst <b>O(n²)</b></span><span>Space <b>O(1)</b></span><span>Stable <b>No</b></span><span>Swap <b>সর্বোচ্চ n−1</b></span></div>
+<h3>Working Principle</h3>
+<ol><li>i = 0 থেকে শুরু। a[i..n−1] এর মধ্যে minimum-এর index খোঁজো।</li>
+<li>minimum কে a[i] এর সাথে swap করো। এখন a[0..i] final।</li>
+<li>i বাড়িয়ে পুনরাবৃত্তি করো।</li></ol>
+<h3>Step-by-Step Example: [64, 25, 12, 22, 11]</h3>
+<div class="trace">i=0: min=11  swap(64,11)  11 25 12 22 64
+i=1: min=12  swap(25,12)  11 12 25 22 64
+i=2: min=22  swap(25,22)  11 12 22 25 64
+i=3: min=25  (নিজেই, swap নেই)  11 12 22 25 64</div>
+<h3>Complexity Calculation</h3>
+<p>i-তম round-এ (n−i−1) টি comparison, array যেমনই থাকুক। মোট <code>n(n−1)/2</code> = <b>O(n²)</b> সব case-এ, তাই Selection sort <b>adaptive নয়</b>। n=10 হলে comparison = 45। Swap সর্বোচ্চ (n−1) টি, যা Bubble/Insertion-এর চেয়ে অনেক কম।</p>
+<div class="trap"><b>Exam Trap: কেন Unstable?</b>
+[4<sub>a</sub>, 4<sub>b</sub>, 2] sort করলে প্রথম round-এ minimum 2 কে index 0-তে আনতে 4<sub>a</sub> এর সাথে swap হয়, ফল [2, 4<sub>b</sub>, 4<sub>a</sub>]। সমান দুটি 4-এর ক্রম উল্টে গেল। (Linked list বা shifting-ভিত্তিক বিশেষ রূপে stable করা যায়, কিন্তু standard array version unstable।)</div>
+<pre><code>void selectionSort(vector&lt;int&gt;&amp; a) {
+    int n = a.size();
+    for (int i = 0; i &lt; n - 1; i++) {
+        int mn = i;
+        for (int j = i + 1; j &lt; n; j++)
+            if (a[j] &lt; a[mn]) mn = j;
+        swap(a[i], a[mn]);
+    }
+}</code></pre>
+</section>
+<section><h2>Simulation</h2><p>Random array-te algorithm step by step cholbe. Prev/Next dia nijer gotite dekho, ba Play dao.</p><div class="sim" data-alg="selection"></div></section>
+<div class="pager"></div>
+</div>
+<div class="page" id="p-insertion">
+<section id="insertion">
+<h2>৭. Insertion Sort</h2>
+<div class="def"><b>Insertion Sort</b>
+Builds the sorted array one element at a time by inserting each new element into its correct position within the already sorted prefix.
+<p>বাংলায়: হাতে তাস সাজানোর মতো। বাম দিকের অংশ সবসময় sorted থাকে, নতুন element নিয়ে তার সঠিক জায়গায় ঢুকিয়ে দেওয়া হয়।</p></div>
+<div class="facts"><span>Best <b>O(n)</b></span><span>Average <b>O(n²)</b></span><span>Worst <b>O(n²)</b></span><span>Space <b>O(1)</b></span><span>Stable <b>Yes</b></span><span>Adaptive <b>Yes</b></span><span>Online <b>Yes</b></span></div>
+<h3>Working Principle</h3>
+<ol><li>a[0] কে sorted ধরো। i = 1 থেকে শুরু।</li>
+<li><code>key = a[i]</code> রাখো। বামের sorted অংশে key-র চেয়ে বড় element গুলোকে এক ঘর ডানে সরাও (shift)।</li>
+<li>যে ফাঁকা জায়গা তৈরি হলো সেখানে key বসাও।</li></ol>
+<h3>Step-by-Step Example: [64, 25, 12, 22, 11]</h3>
+<div class="trace">i=1: key=25  25 64 | 12 22 11       (1 shift)
+i=2: key=12  12 25 64 | 22 11       (2 shift)
+i=3: key=22  12 22 25 64 | 11       (2 shift)
+i=4: key=11  11 12 22 25 64         (4 shift)</div>
+<p>মোট shift = 1+2+2+4 = <b>9</b> = inversion সংখ্যা।</p>
+<h3>Complexity Calculation</h3>
+<p><b>Worst (উল্টো sorted):</b> i-তম element কে i ঘর shift করতে হয়: <code>1+2+…+(n−1) = n(n−1)/2</code> = O(n²)। <b>Best (sorted):</b> প্রতিটি key শুধু একবার তুলনা হয়, মোট (n−1), অর্থাৎ O(n)। <b>Average:</b> আনুমানিক n²/4, তাও O(n²)।</p>
+<div class="note"><b>কখন সেরা?</b>
+ছোট array (প্রায় ১০–৫০ element) বা প্রায় sorted data-র জন্য Insertion sort সবচেয়ে কার্যকর। তাই Introsort/TimSort-এর মতো আধুনিক hybrid algorithm ছোট অংশে Insertion sort ব্যবহার করে। Binary Insertion Sort-এ তুলনা কমে O(n log n) হয়, কিন্তু shift এখনও O(n²)।</div>
+<pre><code>void insertionSort(vector&lt;int&gt;&amp; a) {
+    int n = a.size();
+    for (int i = 1; i &lt; n; i++) {
+        int key = a[i], j = i - 1;
+        while (j &gt;= 0 &amp;&amp; a[j] &gt; key) { a[j + 1] = a[j]; j--; }
+        a[j + 1] = key;
+    }
+}</code></pre>
+</section>
+<section><h2>Simulation</h2><p>Random array-te algorithm step by step cholbe. Prev/Next dia nijer gotite dekho, ba Play dao.</p><div class="sim" data-alg="insertion"></div></section>
+<div class="pager"></div>
+</div>
+<div class="page" id="p-merge">
+<section id="merge">
+<h2>৮. Merge Sort</h2>
+<div class="def"><b>Merge Sort</b>
+A Divide and Conquer algorithm that divides the array into two halves, sorts each half recursively, and then merges the two sorted halves.
+<p>বাংলায়: array কে মাঝখান থেকে ভাগ করতে করতে এক element-এ নামানো হয় (এক element নিজেই sorted), তারপর sorted অংশ গুলোকে জোড়া লাগিয়ে (merge) উপরে ওঠা হয়।</p></div>
+<div class="facts"><span>Best <b>O(n log n)</b></span><span>Average <b>O(n log n)</b></span><span>Worst <b>O(n log n)</b></span><span>Space <b>O(n)</b></span><span>Stable <b>Yes</b></span><span>In-place <b>No</b></span></div>
+<h3>Working Principle (Divide, Conquer, Combine)</h3>
+<ol><li><b>Divide:</b> মাঝখানে m = (l + r)/2 দিয়ে দুই ভাগ করো।</li>
+<li><b>Conquer:</b> দুই ভাগকে recursively sort করো। (l ≥ r হলে থামো।)</li>
+<li><b>Combine:</b> দুটি sorted ভাগের শুরু থেকে ছোটটি তুলে নতুন temp array-তে রাখো, শেষে মূল array-তে ফেরত দাও।</li></ol>
+<h3>Step-by-Step Example: [38, 27, 43, 3, 9, 82, 10]</h3>
+<div class="trace">Divide:  [38 27 43 3 | 9 82 10]
+         [38 27 | 43 3]  [9 82 | 10]
+         [38|27] [43|3]  [9|82]  [10]
+Merge:   [27 38] [3 43]  [9 82]  [10]
+         [3 27 38 43]    [9 10 82]
+         [3 9 10 27 38 43 82]</div>
+<p>[3 27 38 43] আর [9 10 82] merge: 3 vs 9 → 3; 27 vs 9 → 9; 27 vs 10 → 10; 27 vs 82 → 27; 38 vs 82 → 38; 43 vs 82 → 43; বাকি 82।</p>
+<h3>Complexity Calculation</h3>
+<p>Recurrence: <code>T(n) = 2T(n/2) + n</code>। Recursion tree-তে level k-তে 2<sup>k</sup> টি subproblem, প্রতিটির size n/2<sup>k</sup>, তাই প্রতি level-এ মোট merge খরচ = n। Level সংখ্যা = log₂n। মোট = <b>n × log₂n = O(n log n)</b>। Master Theorem: a=2, b=2, f(n)=n=n<sup>log<sub>2</sub>2</sup>, তাই Case 2 → Θ(n log n)। Merge-এর জন্য temp array লাগে, তাই space <b>O(n)</b>।</p>
+<div class="note"><b>Stable রাখার কৌশল</b>
+Merge-এর সময় <code>a[i] &lt;= a[j]</code> (সমান হলে বাম ভাগ আগে) ব্যবহার করলেই stable থাকে। Linked list ও external sorting-এ Merge sort সবচেয়ে উপযোগী।</div>
+<pre><code>void mergeArr(vector&lt;int&gt;&amp; a, int l, int m, int r) {
+    vector&lt;int&gt; tmp;
+    int i = l, j = m + 1;
+    while (i &lt;= m &amp;&amp; j &lt;= r)
+        tmp.push_back(a[i] &lt;= a[j] ? a[i++] : a[j++]);
+    while (i &lt;= m) tmp.push_back(a[i++]);
+    while (j &lt;= r) tmp.push_back(a[j++]);
+    for (int k = l; k &lt;= r; k++) a[k] = tmp[k - l];
+}
+void mergeSort(vector&lt;int&gt;&amp; a, int l, int r) {
+    if (l &gt;= r) return;
+    int m = l + (r - l) / 2;
+    mergeSort(a, l, m);
+    mergeSort(a, m + 1, r);
+    mergeArr(a, l, m, r);
+}</code></pre>
+</section>
+<section><h2>Simulation</h2><p>Random array-te algorithm step by step cholbe. Prev/Next dia nijer gotite dekho, ba Play dao.</p><div class="sim" data-alg="merge"></div></section>
+<div class="pager"></div>
+</div>
+<div class="page" id="p-quick">
+<section id="quick">
+<h2>৯. Quick Sort</h2>
+<div class="def"><b>Quick Sort</b>
+A Divide and Conquer algorithm that picks a pivot, partitions the array so that smaller elements go left and larger go right of the pivot, then recursively sorts both sides.
+<p>বাংলায়: একটি pivot বেছে নিয়ে array এমনভাবে ভাগ করা হয় যেন pivot-এর বামে সব ছোট, ডানে সব বড় থাকে। এতে pivot তার চূড়ান্ত জায়গায় বসে যায়। তারপর বাম ও ডান অংশে একই কাজ চলে।</p></div>
+<div class="facts"><span>Best <b>O(n log n)</b></span><span>Average <b>O(n log n)</b></span><span>Worst <b>O(n²)</b></span><span>Space <b>O(log n)</b> stack</span><span>Stable <b>No</b></span><span>In-place <b>Yes</b></span></div>
+<h3>Working Principle (Lomuto Partition)</h3>
+<ol><li>শেষ element কে pivot ধরো। <code>i = l</code>।</li>
+<li>j = l থেকে r−1 পর্যন্ত: a[j] &lt; pivot হলে swap(a[i], a[j]) করে i++।</li>
+<li>শেষে swap(a[i], a[r])। pivot এখন index i-তে final।</li>
+<li>[l, i−1] ও [i+1, r] এ recursion।</li></ol>
+<h3>Step-by-Step Example (প্রথম partition): [10, 80, 30, 90, 40, 50, 70]</h3>
+<div class="trace">pivot = 70, i = 0
+j=0: 10&lt;70 swap(a0,a0) i=1   10 80 30 90 40 50 | 70
+j=1: 80 বড়, কিছু না
+j=2: 30&lt;70 swap(a1,a2) i=2   10 30 80 90 40 50 | 70
+j=3: 90 বড়, কিছু না
+j=4: 40&lt;70 swap(a2,a4) i=3   10 30 40 90 80 50 | 70
+j=5: 50&lt;70 swap(a3,a5) i=4   10 30 40 50 80 90 | 70
+শেষে swap(a4, pivot):          10 30 40 50 [70] 90 80
+pivot 70 এখন index 4-এ final। বামে [10 30 40 50], ডানে [90 80] আলাদা করে sort হবে।</div>
+<h3>Complexity Calculation</h3>
+<p><b>Best/Average:</b> pivot মোটামুটি মাঝখানে পড়লে <code>T(n) = 2T(n/2) + n</code> = O(n log n)। Random input-এ গড়ে আনুমানিক <code>1.39 n log₂ n</code> comparison লাগে।</p>
+<p><b>Worst:</b> pivot প্রতিবার সবচেয়ে ছোট বা সবচেয়ে বড় হলে (যেমন sorted array-তে শেষ element pivot) <code>T(n) = T(n−1) + n = n + (n−1) + … + 1 = n(n+1)/2</code> = <b>O(n²)</b>।</p>
+<p><b>Space:</b> বাড়তি array লাগে না, শুধু recursion stack। গড়ে O(log n), worst case-এ O(n)।</p>
+<div class="note"><b>Worst case এড়ানোর উপায়</b>
+Random pivot, বা Median-of-three (প্রথম, মাঝের ও শেষ element-এর median) pivot নিলে sorted input-এও worst case প্রায় হয় না।</div>
+<pre><code>int partitionArr(vector&lt;int&gt;&amp; a, int l, int r) {
+    int pivot = a[r], i = l;
+    for (int j = l; j &lt; r; j++)
+        if (a[j] &lt; pivot) swap(a[i++], a[j]);
+    swap(a[i], a[r]);
+    return i;
+}
+void quickSort(vector&lt;int&gt;&amp; a, int l, int r) {
+    if (l &gt;= r) return;
+    int p = partitionArr(a, l, r);
+    quickSort(a, l, p - 1);
+    quickSort(a, p + 1, r);
+}</code></pre>
+</section>
+<section><h2>Simulation</h2><p>Random array-te algorithm step by step cholbe. Prev/Next dia nijer gotite dekho, ba Play dao.</p><div class="sim" data-alg="quick"></div></section>
+<div class="pager"></div>
+</div>
+<div class="page" id="p-heap">
+<section id="heap">
+<h2>১০. Heap Sort</h2>
+<div class="def"><b>Heap Sort</b>
+A comparison-based sorting algorithm that builds a Max Heap from the array and repeatedly moves the root (maximum) to the end, shrinking the heap each time.
+<p>বাংলায়: প্রথমে array কে Max Heap বানানো হয়। তারপর root (সবচেয়ে বড়) কে শেষ element-এর সাথে swap করে heap ছোট করা হয় এবং root থেকে heap ঠিক করা হয়। এটি বারবার করলে array sorted হয়।</p></div>
+<div class="facts"><span>Best <b>O(n log n)</b></span><span>Average <b>O(n log n)</b></span><span>Worst <b>O(n log n)</b></span><span>Space <b>O(1)</b></span><span>Stable <b>No</b></span><span>In-place <b>Yes</b></span></div>
+<h3>Binary Heap Index Rule (0-indexed)</h3>
+<pre><code>parent(i) = (i - 1) / 2
+left(i)   = 2i + 1
+right(i)  = 2i + 2
+Heapify শুরু হয় শেষ non-leaf node n/2 - 1 থেকে</code></pre>
+<h3>Complexity Calculation</h3>
+<p><b>Build Heap:</b> উচ্চতা h-এর node গুলোতে heapify খরচ O(h)। সব মিলিয়ে যোগফল O(n) (O(n log n) নয়)। <b>Extract phase:</b> n−1 বার root সরানো, প্রতিবার heapify O(log n), মোট O(n log n)। সব মিলিয়ে <b>O(n log n)</b> সব case-এ।</p>
+<pre><code>void heapify(vector&lt;int&gt;&amp; a, int n, int i) {
+    int lg = i, l = 2 * i + 1, r = 2 * i + 2;
+    if (l &lt; n &amp;&amp; a[l] &gt; a[lg]) lg = l;
+    if (r &lt; n &amp;&amp; a[r] &gt; a[lg]) lg = r;
+    if (lg != i) { swap(a[i], a[lg]); heapify(a, n, lg); }
+}
+void heapSort(vector&lt;int&gt;&amp; a) {
+    int n = a.size();
+    for (int i = n / 2 - 1; i &gt;= 0; i--) heapify(a, n, i);
+    for (int i = n - 1; i &gt; 0; i--) { swap(a[0], a[i]); heapify(a, i, 0); }
+}</code></pre>
+</section>
+<section><h2>Simulation</h2><p>Random array-te algorithm step by step cholbe. Prev/Next dia nijer gotite dekho, ba Play dao.</p><div class="sim" data-alg="heap"></div></section>
+<div class="pager"></div>
+</div>
+<div class="page" id="p-linear">
+<section id="linear">
+<h2>১১. Counting, Radix ও Bucket Sort (Non-comparison)</h2>
+<p>এগুলো element-এর মধ্যে তুলনা করে না, বরং মান বা digit ব্যবহার করে সাজায়। তাই Ω(n log n) সীমা এদের জন্য প্রযোজ্য নয়।</p>
+<table><tr><th>Algorithm</th><th>কীভাবে কাজ করে</th><th>Time</th><th>Space</th><th>Stable</th></tr>
+<tr><td><b>Counting Sort</b></td><td>প্রতিটি মান কতবার আছে গোনে (count array), prefix sum দিয়ে সঠিক index বের করে বসায়। Range k ছোট হলে ভালো।</td><td>O(n + k)</td><td>O(n + k)</td><td>Yes</td></tr>
+<tr><td><b>Radix Sort</b></td><td>সবচেয়ে ডানের digit (LSD) থেকে বামে, প্রতি digit-এর জন্য একটি stable sort (সাধারণত Counting) চালায়।</td><td>O(d(n + k))</td><td>O(n + k)</td><td>Yes</td></tr>
+<tr><td><b>Bucket Sort</b></td><td>মান অনুযায়ী bucket-এ ভাগ করে, প্রতি bucket আলাদা sort করে জুড়ে দেয়। Uniform distribution-এ ভালো।</td><td>Average O(n + k), Worst O(n²)</td><td>O(n + k)</td><td>নির্ভর করে bucket-এর sort-এর ওপর</td></tr></table>
+<p>এখানে n = element সংখ্যা, k = মানের range (Radix-এ base), d = digit সংখ্যা।</p>
+<h3>Counting Sort Example: [4, 2, 2, 8, 3, 3, 1]</h3>
+<div class="trace">count[1..8] = 1:1, 2:2, 3:2, 4:1, 8:1  (বাকি 0)
+prefix sum  = 1:1, 2:3, 3:5, 4:6, 5:6, 6:6, 7:6, 8:7
+ডান থেকে বামে বসালে (stable): [1, 2, 2, 3, 3, 4, 8]</div>
+<pre><code>void countingSort(vector&lt;int&gt;&amp; a) {          // শুধু non-negative integer
+    int mx = *max_element(a.begin(), a.end());
+    vector&lt;int&gt; cnt(mx + 1, 0), out(a.size());
+    for (int x : a) cnt[x]++;
+    for (int i = 1; i &lt;= mx; i++) cnt[i] += cnt[i - 1];
+    for (int i = a.size() - 1; i &gt;= 0; i--)   // ডান থেকে = stable
+        out[--cnt[a[i]]] = a[i];
+    a = out;
+}</code></pre>
+<div class="note"><b>Shell Sort (সংক্ষেপে)</b>
+Insertion sort-এর উন্নত রূপ। প্রথমে দূরত্ব (gap) ধরে দূরের element তুলনা করা হয়, gap ধীরে ধীরে কমে 1 হয়। Worst case gap sequence-এর ওপর নির্ভর করে (Shell-এর মূল sequence-এ O(n²)), unstable, in-place।</div>
+</section>
+<div class="pager"></div>
+</div>
+<div class="page" id="p-compare">
+<section id="compare">
+<h2>১২. Comparison Table</h2>
+<div class="tw"><table>
+<tr><th>Algorithm</th><th>Best</th><th>Average</th><th>Worst</th><th>Space</th><th>Stable</th><th>In-place</th></tr>
+<tr><td>Bubble</td><td>O(n)</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Selection</td><td>O(n²)</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>No</td><td>Yes</td></tr>
+<tr><td>Insertion</td><td>O(n)</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Merge</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n)</td><td>Yes</td><td>No</td></tr>
+<tr><td>Quick</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n²)</td><td>O(log n)</td><td>No</td><td>Yes</td></tr>
+<tr><td>Heap</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n log n)</td><td>O(1)</td><td>No</td><td>Yes</td></tr>
+<tr><td>Counting</td><td>O(n + k)</td><td>O(n + k)</td><td>O(n + k)</td><td>O(n + k)</td><td>Yes</td><td>No</td></tr>
+<tr><td>Radix</td><td>O(d(n + k))</td><td>O(d(n + k))</td><td>O(d(n + k))</td><td>O(n + k)</td><td>Yes</td><td>No</td></tr>
+</table></div>
+<h3>গুরুত্বপূর্ণ পার্থক্য</h3>
+<table><tr><th>তুলনা</th><th>পার্থক্য</th></tr>
+<tr><td>Merge vs Quick</td><td>Merge: worst case O(n log n), stable, O(n) space। Quick: worst O(n²), unstable, কিন্তু in-place এবং practice-এ cache-friendly হওয়ায় সাধারণত দ্রুত।</td></tr>
+<tr><td>Bubble vs Insertion</td><td>দুটোই stable ও O(n²), কিন্তু Insertion-এ সাধারণত তুলনা/swap কম, তাই বেশি ব্যবহারযোগ্য।</td></tr>
+<tr><td>Selection vs Bubble</td><td>Selection-এ swap সর্বোচ্চ n−1 কিন্তু comparison সবসময় n(n−1)/2। Bubble flag সহ sorted input-এ O(n)।</td></tr>
+<tr><td>Merge vs Heap</td><td>দুটোরই worst O(n log n)। Merge stable কিন্তু O(n) space, Heap in-place কিন্তু unstable।</td></tr></table>
+</section>
+<section id="proscons">
+<h2>১৩. Advantages &amp; Disadvantages</h2>
+<table><tr><th>Algorithm</th><th>Advantages</th><th>Disadvantages</th></tr>
+<tr><td>Bubble</td><td>সহজ কোড, stable, sorted check করা যায়</td><td>বড় data-তে খুব ধীর, অনেক swap</td></tr>
+<tr><td>Selection</td><td>Swap কম (≤ n−1), সহজ</td><td>সব case-এ O(n²), unstable</td></tr>
+<tr><td>Insertion</td><td>Nearly sorted ও ছোট data-তে দ্রুত, stable, online</td><td>বড় random data-তে O(n²)</td></tr>
+<tr><td>Merge</td><td>Guaranteed O(n log n), stable, linked list ও external sort-এ ভালো</td><td>O(n) বাড়তি memory</td></tr>
+<tr><td>Quick</td><td>Practice-এ খুব দ্রুত, in-place</td><td>Worst O(n²), unstable</td></tr>
+<tr><td>Heap</td><td>Guaranteed O(n log n), O(1) space</td><td>Unstable, cache locality কম</td></tr></table>
+</section>
+<section id="apps">
+<h2>১৪. Applications / Real-Life Examples</h2>
+<ul>
+<li><b>C++ std::sort:</b> সাধারণত <b>Introsort</b> (Quick sort + Heap sort fallback + ছোট অংশে Insertion sort)। C++11 থেকে worst case O(n log n) নিশ্চিত।</li>
+<li><b>std::stable_sort:</b> সাধারণত Merge sort ভিত্তিক, stable।</li>
+<li><b>Python ও Java (objects):</b> <b>TimSort</b> (Merge + Insertion hybrid), stable।</li>
+<li><b>Database ORDER BY ও বড় ফাইল:</b> External Merge Sort।</li>
+<li><b>Multi-key sorting:</b> আগে নাম, তারপর বিভাগ দিয়ে sort করতে stable sort লাগে।</li>
+<li><b>Radix sort:</b> ফোন নম্বর, ID, নির্দিষ্ট দৈর্ঘ্যের string sort।</li>
+</ul>
+</section>
+<section id="formulas">
+<h2>১৫. Important Formulas</h2>
+<pre><code>Bubble / Selection comparison (সম্পূর্ণ)   = n(n-1)/2
+n=5 -> 10,  n=10 -> 45,  n=100 -> 4950
+Max inversion (উল্টো array)               = n(n-1)/2
+Bubble / Insertion swap-shift              = Inversion সংখ্যা
+Merge sort recurrence                      T(n) = 2T(n/2) + n
+Merge sort level সংখ্যা                    = log2(n)
+Quick sort worst recurrence                T(n) = T(n-1) + n
+Comparison sort lower bound                = Omega(n log n) [log2(n!)]
+Heap: parent = (i-1)/2, left = 2i+1, right = 2i+2
+Build Heap                                 = O(n)</code></pre>
+</section>
+<div class="pager"></div>
+</div>
+<div class="page" id="p-revision">
+<section id="traps">
+<h2>১৬. Common Confusions &amp; Exam Traps</h2>
+<div class="trap"><b>১. Quick sort-এর average ও worst আলাদা</b>
+Quick sort "দ্রুততম" বলে প্রসিদ্ধ, কিন্তু worst case O(n²)। প্রশ্নে "worst case" থাকলে O(n²) লেখো।</div>
+<div class="trap"><b>২. Merge sort in-place নয়</b>
+O(n) বাড়তি জায়গা লাগে। "In-place এবং O(n log n) worst case" হলে উত্তর Heap sort।</div>
+<div class="trap"><b>৩. Stable তালিকা মনে রাখার সূত্র</b>
+Stable: Bubble, Insertion, Merge, Counting, Radix। Unstable: Selection, Quick, Heap, Shell।</div>
+<div class="trap"><b>৪. Selection sort-এর best case O(n²)</b>
+Sorted input হলেও minimum খুঁজতে পুরো unsorted অংশ দেখতে হয়, তাই O(n) হয় না।</div>
+<div class="trap"><b>৫. Bubble sort-এর best case O(n) শুধু flag থাকলে</b>
+Flag ছাড়া সাধারণ Bubble sort সব case-এ O(n²)। প্রশ্নে "optimized" বা "flag" থাকলে O(n)।</div>
+<div class="trap"><b>৬. Counting sort "O(n)" নয়, O(n + k)</b>
+k (range) অনেক বড় হলে (যেমন কয়েকটি সংখ্যা, কিন্তু মান ১০⁹ পর্যন্ত) এটি অকার্যকর।</div>
+<div class="trap"><b>৭. Big-O মানে সবসময় worst নয়</b>
+Big-O আসলে upper bound, তবে পরীক্ষায় "time complexity" বললে সাধারণত worst case ধরা হয়।</div>
+</section>
+<section id="revision">
+<h2>১৮. Quick Revision / Short Notes</h2>
+<ul>
+<li><b>O(n²) গোষ্ঠী:</b> Bubble, Selection, Insertion (সবই In-place, O(1) space)।</li>
+<li><b>O(n log n) গোষ্ঠী:</b> Merge (worst-ও), Heap (worst-ও), Quick (শুধু average)।</li>
+<li><b>Best case O(n):</b> Insertion এবং flag সহ Bubble। Selection নয়।</li>
+<li><b>Stable:</b> Bubble, Insertion, Merge, Counting, Radix। <b>Unstable:</b> Selection, Quick, Heap, Shell।</li>
+<li><b>In-place নয়:</b> Merge (O(n)), Counting, Radix।</li>
+<li><b>Swap সবচেয়ে কম:</b> Selection (≤ n−1)। <b>Swap = Inversion:</b> Bubble ও Insertion।</li>
+<li><b>Divide and Conquer:</b> Merge ও Quick। Merge-এ কাজ merge-এ, Quick-এ কাজ partition-এ।</li>
+<li><b>Lower bound:</b> Comparison sort-এ Ω(n log n), Non-comparison (Counting, Radix, Bucket) এটি ভাঙতে পারে।</li>
+<li><b>সূত্র:</b> n(n−1)/2 (comparison ও max inversion), T(n) = 2T(n/2) + n (Merge)।</li>
+<li><b>Practice:</b> std::sort = Introsort (সাধারণত), std::stable_sort = Merge-ভিত্তিক, Python/Java objects = TimSort।</li>
+</ul>
+</section>
+<div class="pager"></div>
+</div>
+<div class="page" id="p-mcq">
+<section id="mcq">
+<h2>১৭. Important Exam Questions (MCQ)</h2>
+<p>আগে নিজে উত্তর ভাবো, তারপর "উত্তর দেখো" তে ক্লিক করো।</p>
+<button class="all" id="toggleAll" type="button">সব উত্তর দেখাও</button>
+
+<div class="mcq"><p class="q">১. Flag সহ optimized Bubble sort-এর Best case time complexity কত?</p>
+<ol><li>ক) O(1)</li><li>খ) O(n)</li><li>গ) O(n log n)</li><li>ঘ) O(n²)</li></ol>
+<details><summary>উত্তর দেখো</summary><div class="ans"><b class="k">খ) O(n)</b>। Sorted input-এ এক pass-এ কোনো swap হয় না, flag দেখে থেমে যায়, মোট (n−1) comparison।</div></details></div>
+
+<div class="mcq"><p class="q">২. নিচের কোনটি Stable sorting algorithm নয়?</p>
+<ol><li>ক) Merge sort</li><li>খ) Insertion sort</li><li>গ) Selection sort</li><li>ঘ) Bubble sort</li></ol>
+<details><summary>উত্তর দেখো</summary><div class="ans"><b class="k">গ) Selection sort</b>। দূরের element-এর সাথে swap করায় সমান key-এর ক্রম উল্টে যেতে পারে।</div></details></div>
+
+<div class="mcq"><p class="q">৩. Merge sort-এর Space Complexity কত?</p>
+<ol><li>ক) O(1)</li><li>খ) O(n²)</li><li>গ) O(log n)</li><li>ঘ) O(n)</li></ol>
+<details><summary>উত্তর দেখো</summary><div class="ans"><b class="k">ঘ) O(n)</b>। Merge করার সময় temp array লাগে, তাই এটি in-place নয়।</div></details></div>
+
+<div class="mcq"><p class="q">৪. Quick sort-এর Worst case time complexity কোনটি?</p>
+<ol><li>ক) O(n log n)</li><li>খ) O(n)</li><li>গ) O(log n)</li><li>ঘ) O(n²)</li></ol>
+<details><summary>উত্তর দেখো</summary><div class="ans"><b class="k">ঘ) O(n²)</b>। প্রতিবার pivot সবচেয়ে ছোট/বড় হলে T(n) = T(n−1) + n।</div></details></div>
+
+<div class="mcq"><p class="q">৫. ১০টি element-এর Selection sort-এ মোট কয়টি comparison হয়?</p>
+<ol><li>ক) 45</li><li>খ) 90</li><li>গ) 100</li><li>ঘ) 55</li></ol>
+<details><summary>উত্তর দেখো</summary><div class="ans"><b class="k">ক) 45</b>। n(n−1)/2 = 10×9/2 = 45, input যেমনই হোক।</div></details></div>
+
+<div class="mcq"><p class="q">৬. Comparison-based sorting-এর Lower Bound কত?</p>
+<ol><li>ক) Ω(n)</li><li>খ) Ω(log n)</li><li>গ) Ω(n log n)</li><li>ঘ) Ω(n²)</li></ol>
+<details><summary>উত্তর দেখো</summary><div class="ans"><b class="k">গ) Ω(n log n)</b>। n! সম্ভাব্য ফলাফলের decision tree-র উচ্চতা অন্তত log₂(n!) ≈ n log n।</div></details></div>
+
+<div class="mcq"><p class="q">৭. কোন algorithm-এ swap সংখ্যা সর্বোচ্চ (n−1), অর্থাৎ সবচেয়ে কম?</p>
+<ol><li>ক) Bubble sort</li><li>খ) Insertion sort</li><li>গ) Quick sort</li><li>ঘ) Selection sort</li></ol>
+<details><summary>উত্তর দেখো</summary><div class="ans"><b class="k">ঘ) Selection sort</b>। প্রতি round-এ মাত্র একটি swap (minimum কে জায়গায় আনতে)।</div></details></div>
+
+<div class="mcq"><p class="q">৮. প্রায় sorted এবং ছোট আকারের array-র জন্য কোনটি সবচেয়ে উপযোগী?</p>
+<ol><li>ক) Selection sort</li><li>খ) Insertion sort</li><li>গ) Heap sort</li><li>ঘ) Merge sort</li></ol>
+<details><summary>উত্তর দেখো</summary><div class="ans"><b class="k">খ) Insertion sort</b>। Adaptive, তাই inversion কম হলে প্রায় O(n) সময়ে শেষ হয়।</div></details></div>
+
+<div class="mcq"><p class="q">৯. [5, 1, 4, 2, 8] array-তে Inversion সংখ্যা কত?</p>
+<ol><li>ক) 3</li><li>খ) 4</li><li>গ) 5</li><li>ঘ) 6</li></ol>
+<details><summary>উত্তর দেখো</summary><div class="ans"><b class="k">খ) 4</b>। জোড়াগুলো: (5,1), (5,4), (5,2), (4,2)। Bubble sort-এও ঠিক 4টি swap লাগবে।</div></details></div>
+
+<div class="mcq"><p class="q">১০. Merge sort-এর Recurrence Relation কোনটি?</p>
+<ol><li>ক) T(n) = T(n−1) + n</li><li>খ) T(n) = T(n/2) + 1</li><li>গ) T(n) = 2T(n/2) + n</li><li>ঘ) T(n) = 2T(n−1) + 1</li></ol>
+<details><summary>উত্তর দেখো</summary><div class="ans"><b class="k">গ) T(n) = 2T(n/2) + n</b>। দুই অর্ধেকে recursion এবং merge-এ O(n)। সমাধান O(n log n)।</div></details></div>
+
+<div class="mcq"><p class="q">১১. Heap sort-এর Worst case time complexity কত?</p>
+<ol><li>ক) O(n²)</li><li>খ) O(n)</li><li>গ) O(log n)</li><li>ঘ) O(n log n)</li></ol>
+<details><summary>উত্তর দেখো</summary><div class="ans"><b class="k">ঘ) O(n log n)</b>। Build Heap O(n) এবং n বার extract, প্রতিটি O(log n)।</div></details></div>
+
+<div class="mcq"><p class="q">১২. কোন algorithm একই সাথে In-place এবং Worst case-এ O(n log n) নিশ্চিত করে?</p>
+<ol><li>ক) Heap sort</li><li>খ) Merge sort</li><li>গ) Quick sort</li><li>ঘ) Counting sort</li></ol>
+<details><summary>উত্তর দেখো</summary><div class="ans"><b class="k">ক) Heap sort</b>। Merge in-place নয়, Quick-এর worst O(n²), Counting-এ বাড়তি array লাগে।</div></details></div>
+
+<div class="mcq"><p class="q">১৩. Counting sort-এর Time Complexity কত? (k = মানের range)</p>
+<ol><li>ক) O(n log n)</li><li>খ) O(n²)</li><li>গ) O(n + k)</li><li>ঘ) O(k log n)</li></ol>
+<details><summary>উত্তর দেখো</summary><div class="ans"><b class="k">গ) O(n + k)</b>। n বার গোনা, k পর্যন্ত prefix sum, আবার n বার বসানো।</div></details></div>
+
+<div class="mcq"><p class="q">১৪. C++ <code>std::sort</code> সাধারণত কোন algorithm-ভিত্তিক হয়?</p>
+<ol><li>ক) Introsort (Quick + Heap + Insertion)</li><li>খ) শুধু Merge sort</li><li>গ) Bubble sort</li><li>ঘ) Counting sort</li></ol>
+<details><summary>উত্তর দেখো</summary><div class="ans"><b class="k">ক) Introsort</b>। Quick sort দিয়ে শুরু, recursion গভীর হলে Heap sort-এ যায়, ছোট অংশে Insertion sort। Standard নির্দিষ্ট algorithm বাধ্যতামূলক করেনি, তবে worst case O(n log n) নিশ্চিত করে (C++11 থেকে)।</div></details></div>
+
+<div class="mcq"><p class="q">১৫. 0-indexed Binary Heap-এ i-তম node-এর Left Child-এর index কত?</p>
+<ol><li>ক) 2i</li><li>খ) 2i + 1</li><li>গ) 2i + 2</li><li>ঘ) i / 2</li></ol>
+<details><summary>উত্তর দেখো</summary><div class="ans"><b class="k">খ) 2i + 1</b>। Right child 2i + 2, parent (i − 1)/2। (1-indexed হলে left = 2i।)</div></details></div>
+
+<div class="mcq"><p class="q">১৬. Already sorted array-তে শেষ element কে pivot নিলে Quick sort কোন case-এ পড়ে?</p>
+<ol><li>ক) Best case</li><li>খ) Average case</li><li>গ) Worst case</li><li>ঘ) প্রযোজ্য নয়</li></ol>
+<details><summary>উত্তর দেখো</summary><div class="ans"><b class="k">গ) Worst case</b>। Pivot সবসময় সবচেয়ে বড় হয়, partition এক পাশে (n−1) আর অন্য পাশে 0 element দেয়, ফলে O(n²)।</div></details></div>
+
+<div class="mcq"><p class="q">১৭. Linked List sort করার জন্য সাধারণত কোনটি সবচেয়ে উপযোগী?</p>
+<ol><li>ক) Heap sort</li><li>খ) Merge sort</li><li>গ) Binary Insertion sort</li><li>ঘ) Shell sort</li></ol>
+<details><summary>উত্তর দেখো</summary><div class="ans"><b class="k">খ) Merge sort</b>। Random access লাগে না, merge শুধু pointer বদলে হয়, বাড়তি O(n) space-ও লাগে না।</div></details></div>
+
+<div class="mcq"><p class="q">১৮. Radix sort-এর প্রতিটি digit pass-এ যে sorting ব্যবহার করা হয় তা অবশ্যই কেমন হতে হবে?</p>
+<ol><li>ক) Unstable</li><li>খ) In-place</li><li>গ) Stable</li><li>ঘ) Recursive</li></ol>
+<details><summary>উত্তর দেখো</summary><div class="ans"><b class="k">গ) Stable</b>। আগের (কম গুরুত্বপূর্ণ) digit-এর ক্রম পরের pass-এ সমান digit-এর মধ্যে বজায় রাখতে হয়, তাই সাধারণত Counting sort ব্যবহার হয়।</div></details></div>
+
+<div class="mcq"><p class="q">১৯. "Stable Sorting" বলতে কী বোঝায়?</p>
+<ol><li>ক) সমান key-যুক্ত element-এর আগের relative order বজায় থাকে</li><li>খ) Algorithm সবসময় দ্রুত চলে</li><li>গ) বাড়তি memory লাগে না</li><li>ঘ) Worst case-এ O(n log n) হয়</li></ol>
+<details><summary>উত্তর দেখো</summary><div class="ans"><b class="k">ক)</b> Stability শুধু সমান key-এর ক্রম নিয়ে। এটি গতি বা memory-র সাথে সম্পর্কিত নয়।</div></details></div>
+
+<div class="mcq"><p class="q">২০. ৮টি element-এর Merge sort-এ divide করতে করতে এক element-এ নামতে কয়টি level (ভাগের ধাপ) লাগে?</p>
+<ol><li>ক) 2</li><li>খ) 3</li><li>গ) 4</li><li>ঘ) 8</li></ol>
+<details><summary>উত্তর দেখো</summary><div class="ans"><b class="k">খ) 3</b>। 8 → 4 → 2 → 1, অর্থাৎ log₂8 = 3 ধাপ।</div></details></div>
+</section>
+<div class="pager"></div>
+</div>
+</main>
+<script>
+(function(){
+var pages=[].map.call(document.querySelectorAll('.page'),function(x){return x.id.slice(2);});
+var links=document.querySelectorAll('.site nav a');
+var stops=[];
+function show(id){
+  if(pages.indexOf(id)<0)id='home';
+  stops.forEach(function(f){f();});
+  document.querySelectorAll('.page').forEach(function(p){p.classList.toggle('on',p.id==='p-'+id);});
+  links.forEach(function(a){var on=a.dataset.p===id;a.classList.toggle('on',on);if(on){a.setAttribute('aria-current','page');a.scrollIntoView({block:'nearest',inline:'center'});}else a.removeAttribute('aria-current');});
+  window.scrollTo(0,0);
+  document.title=(links[pages.indexOf(id)].textContent)+' | Sorting Algorithms Notes';
+}
+function route(){show(location.hash.replace('#','')||'home');}
+window.addEventListener('hashchange',route);
+pages.forEach(function(id,i){
+  var pg=document.querySelector('#p-'+id+' .pager');
+  var h='';
+  if(i>0)h+='<a href="#'+pages[i-1]+'">← '+links[i-1].innerHTML+'</a>';else h+='<span></span>';
+  if(i<pages.length-1)h+='<a href="#'+pages[i+1]+'">'+links[i+1].innerHTML+' →</a>';
+  pg.innerHTML=h;
+});
+
+function gen(alg,base){
+  var a=base.slice(),f=[],c=0,w=0,sorted={},piv=-1,n=a.length;
+  function P(cmp,swp,msg){f.push({a:a.slice(),cmp:cmp||[],swp:swp||[],s:Object.assign({},sorted),piv:piv,c:c,w:w,msg:msg||''});}
+  function sw(i,j){var t=a[i];a[i]=a[j];a[j]=t;}
+  P([],[],'Shuru: unsorted array');
+  if(alg==='bubble'){
+    for(var i=0;i<n-1;i++){
+      for(var j=0;j<n-i-1;j++){c++;P([j,j+1],[],'Compare a['+j+']='+a[j]+' ar a['+(j+1)+']='+a[j+1]);
+        if(a[j]>a[j+1]){sw(j,j+1);w++;P([],[j,j+1],'Bame boro, tai swap');}}
+      sorted[n-i-1]=1;P([],[],'Pass '+(i+1)+' shesh: sobcheye boro ta ekdom dane final');}
+    sorted[0]=1;
+  }else if(alg==='selection'){
+    for(var i=0;i<n-1;i++){var m=i;
+      for(var j=i+1;j<n;j++){c++;P([m,j],[],'Ekhon porjonto minimum a['+m+']='+a[m]+'. Compare a['+j+']='+a[j]);if(a[j]<a[m])m=j;}
+      if(m!==i){sw(i,m);w++;P([],[i,m],'Minimum ke position '+i+' e anlam');}
+      sorted[i]=1;P([],[],'Position '+i+' final');}
+    sorted[n-1]=1;
+  }else if(alg==='insertion'){
+    sorted[0]=1;
+    for(var i=1;i<n;i++){var j=i;
+      while(j>0){c++;P([j-1,j],[],'a['+j+']='+a[j]+' ke bamer sorted part e jaygay boshabo');
+        if(a[j-1]>a[j]){sw(j-1,j);w++;P([],[j-1,j],'Shift: bame ar boro, tai ek ghor dane');j--;}else break;}
+      sorted[i]=1;P([],[],'Prefix 0..'+i+' ekhon sorted');}
+  }else if(alg==='merge'){
+    var ms=function(l,r){if(l>=r)return;var m=(l+r)>>1;ms(l,m);ms(m+1,r);
+      var tmp=[],i=l,j=m+1;
+      while(i<=m&&j<=r){c++;P([i,j],[],'Merge ['+l+'..'+r+']: compare '+a[i]+' vs '+a[j]);tmp.push(a[i]<=a[j]?a[i++]:a[j++]);}
+      while(i<=m)tmp.push(a[i++]);while(j<=r)tmp.push(a[j++]);
+      for(var k=l;k<=r;k++){a[k]=tmp[k-l];w++;if(l===0&&r===n-1)sorted[k]=1;P([],[k],'Merge ['+l+'..'+r+']: a['+k+'] e '+a[k]+' boshalam');}};
+    ms(0,n-1);
+  }else if(alg==='quick'){
+    var qs=function(l,r){if(l>r)return;if(l===r){sorted[l]=1;piv=-1;P([],[],'Ek element, sorted');return;}
+      var p=a[r],i=l;piv=r;P([],[],'Pivot = '+p+' (range '+l+'..'+r+')');
+      for(var j=l;j<r;j++){c++;P([j,r],[],'Compare a['+j+']='+a[j]+' with pivot '+p);
+        if(a[j]<p){if(i!==j){sw(i,j);w++;}P([],[i,j],'Choto element bame pathalam');i++;}}
+      sw(i,r);w++;piv=-1;sorted[i]=1;P([],[i,r],'Pivot ke position '+i+' e boshalam: final');
+      qs(l,i-1);qs(i+1,r);};
+    qs(0,n-1);
+  }else if(alg==='heap'){
+    var sift=function(sz,i){while(true){var lg=i,l=2*i+1,r=2*i+2;
+      if(l<sz){c++;P([lg,l],[],'Parent a['+lg+'] vs left child a['+l+']');if(a[l]>a[lg])lg=l;}
+      if(r<sz){c++;P([lg,r],[],'Boro ta vs right child a['+r+']');if(a[r]>a[lg])lg=r;}
+      if(lg===i)break;sw(i,lg);w++;P([],[i,lg],'Boro child ke parent er jaygay anlam');i=lg;}};
+    for(var i=(n>>1)-1;i>=0;i--)sift(n,i);
+    P([],[],'Max Heap toiri: root (a[0]) sobcheye boro');
+    for(var e=n-1;e>0;e--){sw(0,e);w++;sorted[e]=1;P([],[0,e],'Root ke shesh element er sathe swap, a['+e+'] final');sift(e,0);}
+  }
+  for(var q=0;q<n;q++)sorted[q]=1;piv=-1;P([],[],'Sorting complete');
+  return f;
+}
+var COL={cmp:'#EF9F27',swp:'#D85A30',sorted:'#1D9E75',piv:'#7F77DD',base:'#B4B2A9'};
+function mount(el){
+  var alg=el.dataset.alg,N=10,base=[],frames=[],idx=0,timer=null;
+  el.innerHTML='<div class="ctl"><button type="button" class="pv" aria-label="Previous step">← Prev</button><button type="button" class="nx" aria-label="Next step">Next →</button><button type="button" class="pl">Play</button><button type="button" class="nw">New array</button><label style="font-size:13px;color:var(--mute);display:flex;align-items:center;gap:6px;">Speed <input type="range" class="sp" min="1" max="10" step="1" value="6" style="width:90px"></label></div><div class="bars"></div><p class="msg" aria-live="polite"></p><div class="stats"><div>Comparisons<b class="c1">0</b></div><div>Swaps / writes<b class="c2">0</b></div><div>Step<b class="c3">0</b></div></div><div class="leg"><span style="--c:'+COL.cmp+'">comparing</span><span style="--c:'+COL.swp+'">swap / write</span><span style="--c:'+COL.sorted+'">sorted</span><span style="--c:'+COL.piv+'">pivot</span></div>';
+  var q=function(x){return el.querySelector(x);};
+  function rnd(){base=[];for(var i=0;i<N;i++)base.push(5+Math.floor(Math.random()*95));}
+  function draw(){
+    var fr=frames[idx],h='';
+    for(var i=0;i<N;i++){var col=COL.base;
+      if(fr.s[i])col=COL.sorted;if(i===fr.piv)col=COL.piv;
+      if(fr.cmp.indexOf(i)>=0)col=COL.cmp;if(fr.swp.indexOf(i)>=0)col=COL.swp;
+      h+='<div class="bar"><i>'+fr.a[i]+'</i><div style="height:'+Math.round(fr.a[i]*1.7)+'px;background:'+col+'"></div></div>';}
+    q('.bars').innerHTML=h;q('.msg').textContent=fr.msg;
+    q('.c1').textContent=fr.c;q('.c2').textContent=fr.w;q('.c3').textContent=idx+' / '+(frames.length-1);
+  }
+  function stop(){if(timer){clearInterval(timer);timer=null;}q('.pl').textContent='Play';}
+  function build(){stop();frames=gen(alg,base);idx=0;draw();}
+  function tick(){if(idx<frames.length-1){idx++;draw();}else stop();}
+  function start(){var d=1100-q('.sp').value*100;timer=setInterval(tick,d);q('.pl').textContent='Pause';}
+  q('.nx').onclick=function(){stop();tick();};
+  q('.pv').onclick=function(){stop();if(idx>0){idx--;draw();}};
+  q('.nw').onclick=function(){rnd();build();};
+  q('.pl').onclick=function(){if(timer){stop();return;}if(idx>=frames.length-1)idx=0;start();};
+  q('.sp').onchange=function(){if(timer){stop();start();}};
+  stops.push(stop);rnd();build();
+}
+document.querySelectorAll('.sim').forEach(mount);
+route();
+})();
+
+</script>
+</body>
+</html>
