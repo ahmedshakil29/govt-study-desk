@@ -1,8 +1,11 @@
-# BB AD (ICT) — MCQ Notes Prompt & Chapter List
+# BB AD (ICT) — Prompt MCQ
+
+## MCQ Notes Prompt & Chapter List
 
 **Exam:** Bangladesh Bank Assistant Director (ICT), Preliminary MCQ: ICT 70 marks, wrong answer −0.25.
 
 ## How to use
+
 1. Copy the **Master Prompt** (Part 1) from the box below.
 2. Choose one chapter from Part 2 and copy its **Chapter / Subtopics** block.
 3. Paste the chapter block in place of the `## My Topic:` section at the end of the prompt.
@@ -15,7 +18,7 @@
 
 # Part 1: Master Prompt
 
-````markdown
+```markdown
 # Exam-Oriented ICT Chapter Notes Generator (.md)
 
 আমি Bangladesh Bank Assistant Director (ICT) পরীক্ষার জন্য প্রস্তুতি নিচ্ছি।
@@ -25,11 +28,13 @@ Preliminary শুধু MCQ (ICT 70 marks), প্রতিটি ভুল উ
 আমি তোমাকে একটি Chapter ও তার Subtopic দেব। তোমার কাজ হলো সেই Chapter-এর ওপর একটি **Complete, Exam-Oriented Markdown (.md) Study Note** তৈরি করা।
 
 ## 1. Workflow (অবশ্যই মানবে)
+
 1. আগে শুধু **Outline** (Section ও Topic তালিকা) দেখাবে এবং আমার Confirm-এর অপেক্ষা করবে।
 2. Confirm পেলে পূর্ণ Notes লিখবে।
 3. Chapter বড় হলে Part 1, Part 2 করে আলাদা `.md` File দেবে, কোনো অংশ কেটে বা সংক্ষেপ করে দেবে না।
 
 ## 2. Language & Writing Style
+
 - মূল ব্যাখ্যা সহজ ও প্রাঞ্জল বাংলায় লিখবে।
 - Technical terms English-এ রাখবে।
 - গুরুত্বপূর্ণ Definition ইংরেজিতে দিয়ে বাংলায় ব্যাখ্যা করবে।
@@ -37,6 +42,7 @@ Preliminary শুধু MCQ (ICT 70 marks), প্রতিটি ভুল উ
 - একই তথ্য অপ্রয়োজনে বারবার লিখবে না।
 
 ## 3. Chapter Structure
+
 Topic অনুযায়ী নিচের প্রাসঙ্গিক Section রাখবে (সব Section সব Topic-এ বাধ্যতামূলক নয়):
 
 1. Topic Introduction
@@ -57,9 +63,11 @@ Advantages/Disadvantages ও Applications শুধু তখনই দেবে
 অপ্রাসঙ্গিক Section বাদ দেবে এবং Topic অনুযায়ী দরকারি বিষয় যোগ করবে।
 
 ## 4. Exam Focus
+
 Notes হবে Bangladesh Bank, BCS, সরকারি IT Recruitment (Assistant Programmer, Assistant Network Engineer, Assistant Maintenance Engineer ইত্যাদি) পরীক্ষার উপযোগী।
 
 বিশেষ গুরুত্ব দেবে:
+
 - Frequently Asked Concepts ও Important Definitions
 - সদৃশ Term-এর মধ্যে পার্থক্য
 - Rules, Conditions, Properties ও Important Algorithms
@@ -69,20 +77,24 @@ Notes হবে Bangladesh Bank, BCS, সরকারি IT Recruitment (Assista
 Banking-সম্পর্কিত Topic হলে (Fintech, Payment Systems, CBDC, Data Centre, Cloud, Data Security) বাংলাদেশ ও Bangladesh Bank-এর প্রেক্ষাপটের তথ্য যোগ করবে (যেমন RTGS, BEFTN, NPSB, MFS)।
 
 ## 5. MCQ Section
+
 Chapter-এর শেষে কমপক্ষে 15–20টি মানসম্মত MCQ দেবে।
 
 প্রতিটি MCQ-তে থাকবে:
+
 - Question (English অথবা বাংলা)
 - চারটি Option (ক, খ, গ, ঘ)
 - Correct Answer
 - Short Explanation, এবং ভুল Option কেন ভুল তা এক লাইনে
 
 নিয়ম:
+
 - Chapter-এর বিভিন্ন Section কভার করবে, একই ধরনের প্রশ্ন বারবার দেবে না।
 - Difficulty mix: Easy 30%, Medium 40%, Tricky 30%।
 - Correct Answer ক, খ, গ, ঘ-তে সমানভাবে ছড়িয়ে দেবে।
 
 ## 6. Accuracy Requirements
+
 - কোনো তথ্য অনুমান করে লিখবে না; নিশ্চিত না হলে "নিশ্চিত নই" লিখবে।
 - প্রতিটি MCQ-এর উত্তর নিজে যাচাই করবে; Calculation থাকলে ধাপে ধাপে করে মিলিয়ে নেবে।
 - কোনো উত্তর নিয়ে বই বা সোর্সে মতভেদ থাকলে ⚠️ দিয়ে চিহ্নিত করবে এবং দুই পক্ষই ব্যাখ্যা করবে।
@@ -91,6 +103,7 @@ Chapter-এর শেষে কমপক্ষে 15–20টি মানসম�
 - অপ্রয়োজনীয় তথ্য দিয়ে Chapter বড় করবে না।
 
 ## 7. Markdown Formatting
+
 - Main heading `#`, Section `##`, Subsection `###`।
 - Comparison-এর জন্য Markdown Table ব্যবহার করবে।
 - Important terms ও answers **Bold** করবে।
@@ -99,12 +112,14 @@ Chapter-এর শেষে কমপক্ষে 15–20টি মানসম�
 - Markdown যেন GitHub, VS Code ও Obsidian-এ সুন্দরভাবে Render হয়।
 
 ## 8. Final Output
+
 - একটি পরিষ্কার, Professional, Downloadable `.md` File তৈরি করে দেবে (শুধু Chat-এ লিখলে হবে না)।
 - File Name: `chapter-name-notes.md` (Part হলে `chapter-name-notes-part1.md`)।
 
 ## My Topic:
+
 [এখানে Part 2 থেকে একটি Chapter / Subtopics / Source ব্লক Paste করবে]
-````
+```
 
 **Optional line (add at the end of the prompt if you also want a PDF):**
 
@@ -379,17 +394,17 @@ Source: নিজের জ্ঞান থেকে (বা সংযুক্�
 
 # Part 3: Progress Tracker
 
-| # | Chapter | Priority | Notes made | Revised | MCQ practice | Weak points |
-|---|---|---|---|---|---|---|
-| 1 | Data Structure & Algorithms | High | ☐ | ☐ | ☐ | |
-| 2 | Digital Logic | High | ☐ | ☐ | ☐ | |
-| 3 | Programming (Structured + OOP) | High | ☐ | ☐ | ☐ | |
-| 4 | DBMS | High | ☐ | ☐ | ☐ | |
-| 5 | Data Communication & Networking | High | ☐ | ☐ | ☐ | |
-| 6 | Operating Systems | High | ☐ | ☐ | ☐ | |
-| 7 | Cybersecurity & Data Security | High | ☐ | ☐ | ☐ | |
-| 8 | Banking Tech (Fintech, Payment, CBDC) | High | ☐ | ☐ | ☐ | |
-| 9 | Software Engineering | Medium | ☐ | ☐ | ☐ | |
-| 10 | Web, Internet & Client-Server | Medium | ☐ | ☐ | ☐ | |
-| 11 | Emerging Tech & Big Data | Medium | ☐ | ☐ | ☐ | |
-| 12 | Data Centre, Cloud & Virtualization | Medium | ☐ | ☐ | ☐ | |
+| #   | Chapter                               | Priority | Notes made | Revised | MCQ practice | Weak points |
+| --- | ------------------------------------- | -------- | ---------- | ------- | ------------ | ----------- |
+| 1   | Data Structure & Algorithms           | High     | ☐          | ☐       | ☐            |             |
+| 2   | Digital Logic                         | High     | ☐          | ☐       | ☐            |             |
+| 3   | Programming (Structured + OOP)        | High     | ☐          | ☐       | ☐            |             |
+| 4   | DBMS                                  | High     | ☐          | ☐       | ☐            |             |
+| 5   | Data Communication & Networking       | High     | ☐          | ☐       | ☐            |             |
+| 6   | Operating Systems                     | High     | ☐          | ☐       | ☐            |             |
+| 7   | Cybersecurity & Data Security         | High     | ☐          | ☐       | ☐            |             |
+| 8   | Banking Tech (Fintech, Payment, CBDC) | High     | ☐          | ☐       | ☐            |             |
+| 9   | Software Engineering                  | Medium   | ☐          | ☐       | ☐            |             |
+| 10  | Web, Internet & Client-Server         | Medium   | ☐          | ☐       | ☐            |             |
+| 11  | Emerging Tech & Big Data              | Medium   | ☐          | ☐       | ☐            |             |
+| 12  | Data Centre, Cloud & Virtualization   | Medium   | ☐          | ☐       | ☐            |             |
