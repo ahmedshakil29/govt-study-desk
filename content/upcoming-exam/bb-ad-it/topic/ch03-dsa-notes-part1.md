@@ -1,4 +1,4 @@
-# 📘 DSA — Part 1
+# ch03-DSA — Part 1
 
 ## 📘 Data Structure and Algorithms — Part 1
 
