@@ -1,4 +1,4 @@
-# dbms - part 2
+# ch04-DBMS - Part 2
 
 ## 📘 Database Management Systems (DBMS) — Exam Notes (Part 2)
 
