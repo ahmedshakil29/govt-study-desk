@@ -1,4 +1,4 @@
-# ch02-Programming — Part 2
+# ch02-PL & OOP — Part 2
 
 ## Programming (Structured and Object-Oriented) — Part 2
 
