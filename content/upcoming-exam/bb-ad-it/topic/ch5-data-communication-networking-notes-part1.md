@@ -1,4 +1,4 @@
-# ch05-DataCom & Net.- Part 1
+# ch05-Network- Part 1
 
 # 📘 Data Communication and Networking — Part 1
 
