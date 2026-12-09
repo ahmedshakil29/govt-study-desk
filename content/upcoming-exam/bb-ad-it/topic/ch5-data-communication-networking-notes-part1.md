@@ -1,5 +1,9 @@
+# ch05-DataCom & Net.- Part 1
+
 # 📘 Data Communication and Networking — Part 1
+
 ### Physical Layer Fundamentals (Subtopic 1–5)
+
 **Bangladesh Bank Assistant Director (ICT) | Preliminary MCQ Focus**
 
 > **এই Part-এ যা আছে:** Section 1 (Data Communication Basics) → Section 2 (Performance Metrics) → Section 3 (Transmission Media) → Section 4 (Multiplexing & Switching) → Section 5 (Error Detection & Correction) → Exam Traps → Quick Revision → **20টি MCQ**
@@ -16,16 +20,16 @@
 
 **Data Communication** হলো দুই বা ততোধিক device-এর মধ্যে কোনো **transmission medium** ব্যবহার করে data আদান-প্রদানের প্রক্রিয়া।
 
-> **Definition:** *Data communication is the exchange of data between two devices via some form of transmission medium such as a wire cable or wireless link.*
+> **Definition:** _Data communication is the exchange of data between two devices via some form of transmission medium such as a wire cable or wireless link._
 
 বাংলায়: পাঠানো data যেন **সঠিক জায়গায় (Delivery), নির্ভুলভাবে (Accuracy), সময়মতো (Timeliness)** এবং **সমান ব্যবধানে (Jitter কম)** পৌঁছায় — এই চারটি হলো data communication-এর **মৌলিক বৈশিষ্ট্য**।
 
-| বৈশিষ্ট্য | অর্থ |
-|---|---|
-| **Delivery** | Data সঠিক গন্তব্যেই পৌঁছাতে হবে |
-| **Accuracy** | Data পরিবর্তন/নষ্ট না হয়ে পৌঁছাতে হবে |
-| **Timeliness** | সময়মতো পৌঁছাতে হবে (real-time audio/video-তে জরুরি) |
-| **Jitter** | Packet পৌঁছানোর সময়ের অসম ব্যবধান (variation in delay) |
+| বৈশিষ্ট্য      | অর্থ                                                    |
+| -------------- | ------------------------------------------------------- |
+| **Delivery**   | Data সঠিক গন্তব্যেই পৌঁছাতে হবে                         |
+| **Accuracy**   | Data পরিবর্তন/নষ্ট না হয়ে পৌঁছাতে হবে                  |
+| **Timeliness** | সময়মতো পৌঁছাতে হবে (real-time audio/video-তে জরুরি)    |
+| **Jitter**     | Packet পৌঁছানোর সময়ের অসম ব্যবধান (variation in delay) |
 
 ## 1.2 Five Components of Data Communication
 
@@ -36,13 +40,13 @@ flowchart LR
     P -.-> R
 ```
 
-| # | Component | ব্যাখ্যা | উদাহরণ |
-|---|---|---|---|
-| 1 | **Sender** | Data পাঠায় | Computer, phone, workstation |
-| 2 | **Receiver** | Data গ্রহণ করে | Computer, printer, server |
-| 3 | **Message** | যে তথ্য পাঠানো হয় | Text, number, image, audio, video |
-| 4 | **Transmission Medium** | যে physical পথ দিয়ে message যায় | Twisted pair, fiber, radio wave |
-| 5 | **Protocol** | Communication-এর নিয়মকানুন | TCP/IP, HTTP |
+| #   | Component               | ব্যাখ্যা                          | উদাহরণ                            |
+| --- | ----------------------- | --------------------------------- | --------------------------------- |
+| 1   | **Sender**              | Data পাঠায়                       | Computer, phone, workstation      |
+| 2   | **Receiver**            | Data গ্রহণ করে                    | Computer, printer, server         |
+| 3   | **Message**             | যে তথ্য পাঠানো হয়                | Text, number, image, audio, video |
+| 4   | **Transmission Medium** | যে physical পথ দিয়ে message যায় | Twisted pair, fiber, radio wave   |
+| 5   | **Protocol**            | Communication-এর নিয়মকানুন       | TCP/IP, HTTP                      |
 
 > **Protocol না থাকলে** দুই device সংযুক্ত থাকলেও পরস্পরকে বুঝতে পারবে না (যেমন একজন বাংলায়, আরেকজন জাপানি ভাষায় কথা বলছে)।
 >
@@ -50,11 +54,11 @@ flowchart LR
 
 ## 1.3 Transmission Modes (Direction of Data Flow)
 
-| Mode | দিক | বাস্তব উদাহরণ | বৈশিষ্ট্য |
-|---|---|---|---|
-| **Simplex** | শুধু **এক দিকে**, সবসময় | Keyboard → Computer, Monitor, TV/Radio broadcast, CCTV | পুরো channel capacity এক দিকে ব্যবহৃত হয় |
-| **Half-duplex** | **দুই দিকে, কিন্তু একসাথে নয়** (পালা করে) | Walkie-talkie, CB radio, Hub-based Ethernet | পুরো capacity একবারে একদিকে |
-| **Full-duplex** | **দুই দিকে একই সময়ে** | Telephone, Mobile phone, Switch-based Ethernet | Capacity দুই দিকে ভাগ হয় (বা আলাদা দুটি পথ) |
+| Mode            | দিক                                        | বাস্তব উদাহরণ                                          | বৈশিষ্ট্য                                    |
+| --------------- | ------------------------------------------ | ------------------------------------------------------ | -------------------------------------------- |
+| **Simplex**     | শুধু **এক দিকে**, সবসময়                   | Keyboard → Computer, Monitor, TV/Radio broadcast, CCTV | পুরো channel capacity এক দিকে ব্যবহৃত হয়    |
+| **Half-duplex** | **দুই দিকে, কিন্তু একসাথে নয়** (পালা করে) | Walkie-talkie, CB radio, Hub-based Ethernet            | পুরো capacity একবারে একদিকে                  |
+| **Full-duplex** | **দুই দিকে একই সময়ে**                     | Telephone, Mobile phone, Switch-based Ethernet         | Capacity দুই দিকে ভাগ হয় (বা আলাদা দুটি পথ) |
 
 ```
 Simplex       :  A ─────────────▶ B
@@ -63,6 +67,7 @@ Full-duplex   :  A ◀═══════════▶ B   (একই সম
 ```
 
 ### 🚨 Exam Traps
+
 - Walkie-talkie = **Half-duplex** (Telephone নয়)।
 - **Hub** → half-duplex (CSMA/CD লাগে)। **Switch** → full-duplex সম্ভব (collision নেই)।
 - Simplex-এ receiver **কখনো** sender-কে feedback পাঠাতে পারে না।
@@ -72,23 +77,23 @@ Full-duplex   :  A ◀═══════════▶ B   (একই সম
 
 > **Data** হলো তথ্য; **Signal** হলো সেই তথ্য বহনকারী electromagnetic তরঙ্গ। দুটিই analog বা digital হতে পারে।
 
-| বিষয় | **Analog** | **Digital** |
-|---|---|---|
-| মান (value) | **Continuous** (অসংখ্য মান) | **Discrete** (সীমিত মান, সাধারণত 0 ও 1) |
-| তরঙ্গরূপ | Sine wave (মসৃণ) | Square wave (ধাপযুক্ত) |
-| Noise-এর প্রভাব | বেশি; noise মেশানো বাদ দেওয়া কঠিন | কম; **regenerate** করা যায় |
-| Bandwidth | সাধারণত কম লাগে | বেশি লাগে |
-| Attenuation | Amplifier লাগে (noise-সহ বাড়ায়) | Repeater লাগে (পরিষ্কার সিগন্যাল পুনর্গঠন করে) |
-| উদাহরণ | Human voice, AM/FM radio, পুরোনো telephone | Computer data, CD/DVD, Ethernet signal |
-| পরিমাপ | **Hz** (bandwidth) | **bps** (data rate) |
+| বিষয়           | **Analog**                                 | **Digital**                                    |
+| --------------- | ------------------------------------------ | ---------------------------------------------- |
+| মান (value)     | **Continuous** (অসংখ্য মান)                | **Discrete** (সীমিত মান, সাধারণত 0 ও 1)        |
+| তরঙ্গরূপ        | Sine wave (মসৃণ)                           | Square wave (ধাপযুক্ত)                         |
+| Noise-এর প্রভাব | বেশি; noise মেশানো বাদ দেওয়া কঠিন         | কম; **regenerate** করা যায়                    |
+| Bandwidth       | সাধারণত কম লাগে                            | বেশি লাগে                                      |
+| Attenuation     | Amplifier লাগে (noise-সহ বাড়ায়)          | Repeater লাগে (পরিষ্কার সিগন্যাল পুনর্গঠন করে) |
+| উদাহরণ          | Human voice, AM/FM radio, পুরোনো telephone | Computer data, CD/DVD, Ethernet signal         |
+| পরিমাপ          | **Hz** (bandwidth)                         | **bps** (data rate)                            |
 
 ### Signal-এর তিনটি বৈশিষ্ট্য (Sine wave)
 
-| বৈশিষ্ট্য | অর্থ | একক |
-|---|---|---|
-| **Amplitude** | তরঙ্গের সর্বোচ্চ উচ্চতা (শক্তি/ voltage) | Volt |
-| **Frequency (f)** | প্রতি সেকেন্ডে চক্র (cycle) সংখ্যা | **Hz** |
-| **Phase** | সময়ের শুরুর বিন্দুর সাপেক্ষে তরঙ্গের অবস্থান | Degree/Radian |
+| বৈশিষ্ট্য         | অর্থ                                          | একক           |
+| ----------------- | --------------------------------------------- | ------------- |
+| **Amplitude**     | তরঙ্গের সর্বোচ্চ উচ্চতা (শক্তি/ voltage)      | Volt          |
+| **Frequency (f)** | প্রতি সেকেন্ডে চক্র (cycle) সংখ্যা            | **Hz**        |
+| **Phase**         | সময়ের শুরুর বিন্দুর সাপেক্ষে তরঙ্গের অবস্থান | Degree/Radian |
 
 ```
 Period  T = 1 / f          Frequency  f = 1 / T
@@ -107,33 +112,34 @@ Bandwidth = 5000 − 1000 = 4000 Hz = 4 kHz
 
 ## 1.5 Data ও Signal-এর রূপান্তর (Conversion)
 
-| Data → Signal | পদ্ধতি | উদাহরণ |
-|---|---|---|
-| **Digital → Digital** | **Line coding** | NRZ-L, NRZ-I, RZ, **Manchester**, **Differential Manchester**, AMI |
-| **Analog → Digital** | **Sampling** (PCM — Pulse Code Modulation) | Voice digitization |
-| **Digital → Analog** | **Digital modulation** (Keying) | **ASK, FSK, PSK, QAM** |
-| **Analog → Analog** | **Analog modulation** | **AM, FM, PM** |
+| Data → Signal         | পদ্ধতি                                     | উদাহরণ                                                             |
+| --------------------- | ------------------------------------------ | ------------------------------------------------------------------ |
+| **Digital → Digital** | **Line coding**                            | NRZ-L, NRZ-I, RZ, **Manchester**, **Differential Manchester**, AMI |
+| **Analog → Digital**  | **Sampling** (PCM — Pulse Code Modulation) | Voice digitization                                                 |
+| **Digital → Analog**  | **Digital modulation** (Keying)            | **ASK, FSK, PSK, QAM**                                             |
+| **Analog → Analog**   | **Analog modulation**                      | **AM, FM, PM**                                                     |
 
 ### Digital → Analog (Modem যা করে)
 
-| Technique | কী পরিবর্তন করে |
-|---|---|
-| **ASK** (Amplitude Shift Keying) | Amplitude |
-| **FSK** (Frequency Shift Keying) | Frequency |
-| **PSK** (Phase Shift Keying) | Phase |
+| Technique                                 | কী পরিবর্তন করে                                                  |
+| ----------------------------------------- | ---------------------------------------------------------------- |
+| **ASK** (Amplitude Shift Keying)          | Amplitude                                                        |
+| **FSK** (Frequency Shift Keying)          | Frequency                                                        |
+| **PSK** (Phase Shift Keying)              | Phase                                                            |
 | **QAM** (Quadrature Amplitude Modulation) | **Amplitude + Phase** একসাথে (Wi-Fi, cable modem-এ বহুল ব্যবহৃত) |
 
 > **Modem = Modulator + Demodulator।**
 
 ### Analog → Analog
 
-| Technique | কী পরিবর্তন করে | উদাহরণ |
-|---|---|---|
-| **AM** | Carrier-এর amplitude | AM radio |
-| **FM** | Carrier-এর frequency | FM radio |
-| **PM** | Carrier-এর phase | — |
+| Technique | কী পরিবর্তন করে      | উদাহরণ   |
+| --------- | -------------------- | -------- |
+| **AM**    | Carrier-এর amplitude | AM radio |
+| **FM**    | Carrier-এর frequency | FM radio |
+| **PM**    | Carrier-এর phase     | —        |
 
 ### PCM (Analog → Digital) — তিন ধাপ
+
 1. **Sampling** — নির্দিষ্ট সময় পরপর signal-এর মান মাপা।
 2. **Quantization** — মানকে নির্দিষ্ট level-এ রূপান্তর।
 3. **Encoding** — প্রতিটি level-কে binary code-এ রূপান্তর।
@@ -148,35 +154,35 @@ f_max = 4000 Hz  ⇒  Sampling rate = 2 × 4000 = 8000 samples/s
 
 ### Line Coding — সংক্ষিপ্ত তথ্য (MCQ-তে আসে)
 
-| Scheme | মূল বৈশিষ্ট্য |
-|---|---|
-| **NRZ-L** | Bit-এর মান অনুযায়ী voltage level (যেমন 0 = +V, 1 = −V); লম্বা 0/1 sequence-এ synchronization সমস্যা |
-| **NRZ-I** | **1** এলে level **inverts**, 0 এলে একই থাকে |
-| **RZ** | Bit-এর মাঝখানে zero-তে ফিরে যায় (বেশি bandwidth) |
-| **Manchester** | Bit-এর **মাঝখানে transition** (self-clocking); **10 Mbps Ethernet (IEEE 802.3)** |
-| **Differential Manchester** | মাঝখানে সবসময় transition + bit-এর শুরুতে transition থাকলে 0; **Token Ring (IEEE 802.5)** |
-| **AMI** (Bipolar) | 0 = zero voltage; 1 = পর্যায়ক্রমে +V ও −V |
+| Scheme                      | মূল বৈশিষ্ট্য                                                                                        |
+| --------------------------- | ---------------------------------------------------------------------------------------------------- |
+| **NRZ-L**                   | Bit-এর মান অনুযায়ী voltage level (যেমন 0 = +V, 1 = −V); লম্বা 0/1 sequence-এ synchronization সমস্যা |
+| **NRZ-I**                   | **1** এলে level **inverts**, 0 এলে একই থাকে                                                          |
+| **RZ**                      | Bit-এর মাঝখানে zero-তে ফিরে যায় (বেশি bandwidth)                                                    |
+| **Manchester**              | Bit-এর **মাঝখানে transition** (self-clocking); **10 Mbps Ethernet (IEEE 802.3)**                     |
+| **Differential Manchester** | মাঝখানে সবসময় transition + bit-এর শুরুতে transition থাকলে 0; **Token Ring (IEEE 802.5)**            |
+| **AMI** (Bipolar)           | 0 = zero voltage; 1 = পর্যায়ক্রমে +V ও −V                                                           |
 
 - **100BASE-TX** = **4B/5B + MLT-3** encoding। (বিস্তারিত মুখস্থ না করলেও চলে, শুধু নামটি মনে রাখুন।)
 - Manchester-এ **signal rate = data rate-এর প্রায় দ্বিগুণ** (প্রতি bit-এ দুটি signal element), তাই bandwidth বেশি লাগে।
 
 ## 1.6 Serial vs Parallel; Synchronous vs Asynchronous
 
-| বিষয় | **Parallel** | **Serial** |
-|---|---|---|
-| Bit পাঠানো | একসাথে **n bit n লাইনে** | **এক লাইনে একটি একটি করে** |
-| গতি (কম দূরত্বে) | বেশি | কম |
-| খরচ | বেশি (বেশি তার) | কম |
-| দূরত্ব | **কম দূরত্বে** (skew ও crosstalk-এর সমস্যা) | **দূরের জন্য উপযোগী** |
-| উদাহরণ | Computer-এর internal bus, পুরোনো printer port (LPT) | USB, RS-232, Ethernet, SATA |
+| বিষয়            | **Parallel**                                        | **Serial**                  |
+| ---------------- | --------------------------------------------------- | --------------------------- |
+| Bit পাঠানো       | একসাথে **n bit n লাইনে**                            | **এক লাইনে একটি একটি করে**  |
+| গতি (কম দূরত্বে) | বেশি                                                | কম                          |
+| খরচ              | বেশি (বেশি তার)                                     | কম                          |
+| দূরত্ব           | **কম দূরত্বে** (skew ও crosstalk-এর সমস্যা)         | **দূরের জন্য উপযোগী**       |
+| উদাহরণ           | Computer-এর internal bus, পুরোনো printer port (LPT) | USB, RS-232, Ethernet, SATA |
 
-| বিষয় | **Asynchronous** | **Synchronous** |
-|---|---|---|
-| Timing | প্রতিটি byte-এর আগে **Start bit (0)** ও পরে **Stop bit (1, বা 2টি)** | Start/Stop bit নেই; **Clock** দিয়ে sync |
-| Gap | Byte-এর মাঝে gap থাকতে পারে | Data continuous stream-এ যায় |
-| Overhead | **বেশি** (প্রতি byte-এ অতিরিক্ত bit) | কম |
-| গতি | তুলনামূলক ধীর | **দ্রুত** |
-| উদাহরণ | Keyboard, পুরোনো serial terminal | LAN, WAN link, high-speed data transfer |
+| বিষয়    | **Asynchronous**                                                     | **Synchronous**                          |
+| -------- | -------------------------------------------------------------------- | ---------------------------------------- |
+| Timing   | প্রতিটি byte-এর আগে **Start bit (0)** ও পরে **Stop bit (1, বা 2টি)** | Start/Stop bit নেই; **Clock** দিয়ে sync |
+| Gap      | Byte-এর মাঝে gap থাকতে পারে                                          | Data continuous stream-এ যায়            |
+| Overhead | **বেশি** (প্রতি byte-এ অতিরিক্ত bit)                                 | কম                                       |
+| গতি      | তুলনামূলক ধীর                                                        | **দ্রুত**                                |
+| উদাহরণ   | Keyboard, পুরোনো serial terminal                                     | LAN, WAN link, high-speed data transfer  |
 
 > 🚨 **Trap:** Asynchronous-এ **byte-level**-এ asynchronous, কিন্তু প্রতিটি **byte-এর ভেতরে bit-level**-এ receiver ও sender-এর timing synchronized থাকতে হয়।
 >
@@ -190,10 +196,10 @@ f_max = 4000 Hz  ⇒  Sampling rate = 2 × 4000 = 8000 samples/s
 
 **Bandwidth** শব্দটির দুটি অর্থ — **MCQ-তে context দেখে বুঝতে হবে:**
 
-| Context | সংজ্ঞা | একক |
-|---|---|---|
-| **Bandwidth in Hertz** (analog) | একটি signal/channel-এ সর্বোচ্চ ও সর্বনিম্ন frequency-র পার্থক্য (**f_max − f_min**) | **Hz** |
-| **Bandwidth in bps** (digital) | একটি channel বা link-এ প্রতি সেকেন্ডে **সর্বোচ্চ** কতটি bit পাঠানো যায় | **bps** |
+| Context                         | সংজ্ঞা                                                                              | একক     |
+| ------------------------------- | ----------------------------------------------------------------------------------- | ------- |
+| **Bandwidth in Hertz** (analog) | একটি signal/channel-এ সর্বোচ্চ ও সর্বনিম্ন frequency-র পার্থক্য (**f_max − f_min**) | **Hz**  |
+| **Bandwidth in bps** (digital)  | একটি channel বা link-এ প্রতি সেকেন্ডে **সর্বোচ্চ** কতটি bit পাঠানো যায়             | **bps** |
 
 > দুটির সম্পর্ক: Hz-bandwidth বাড়লে bps-capacity বাড়ে (Nyquist/Shannon-এর মাধ্যমে)।
 
@@ -222,16 +228,17 @@ Throughput = (12,000 × 10,000) / 60 = 2,000,000 bps = 2 Mbps
 Latency = Propagation time + Transmission time + Queuing time + Processing delay
 ```
 
-| উপাদান | সূত্র | নির্ভর করে |
-|---|---|---|
-| **Propagation time** | **দূরত্ব ÷ Propagation speed** | Medium ও দূরত্ব |
-| **Transmission time** | **Message size ÷ Bandwidth** | Message-এর আকার ও bandwidth |
-| **Queuing time** | Router/device-এ অপেক্ষার সময় | Network load/congestion |
-| **Processing delay** | Header পরীক্ষা, routing সিদ্ধান্ত নেওয়ার সময় | Device-এর গতি |
+| উপাদান                | সূত্র                                          | নির্ভর করে                  |
+| --------------------- | ---------------------------------------------- | --------------------------- |
+| **Propagation time**  | **দূরত্ব ÷ Propagation speed**                 | Medium ও দূরত্ব             |
+| **Transmission time** | **Message size ÷ Bandwidth**                   | Message-এর আকার ও bandwidth |
+| **Queuing time**      | Router/device-এ অপেক্ষার সময়                  | Network load/congestion     |
+| **Processing delay**  | Header পরীক্ষা, routing সিদ্ধান্ত নেওয়ার সময় | Device-এর গতি               |
 
 > **Propagation speed:** Free space-এ ≈ **3 × 10⁸ m/s**; Cable/fiber-এ ≈ **2 × 10⁸ m/s** (প্রায় 2/3 গুণ)।
 
 ### ✏️ Step-by-Step Example
+
 **প্রশ্ন:** 2.5 KB message, bandwidth = 1 Gbps, দূরত্ব = 12,000 km, propagation speed = 2.4 × 10⁸ m/s। Propagation ও transmission time কত?
 
 ```
@@ -242,40 +249,44 @@ Transmission time = (2500 × 8 bit) / 10⁹ bps = 20,000 / 10⁹ = 0.00002 s = 2
 > 👉 লম্বা দূরত্বে **propagation time প্রাধান্য পায়**; বড় file ও ধীর link-এ **transmission time প্রাধান্য পায়**।
 
 ### Bandwidth-Delay Product (BDP)
+
 ```
 BDP = Bandwidth (bps) × Delay (s)      →  link-এ একসাথে "ভাসমান" সর্বোচ্চ bit-এর সংখ্যা
 উদাহরণ: 1 Mbps × 5 ms = 1,000,000 × 0.005 = 5,000 bit
 ```
+
 > একে link-কে একটি **পাইপ** ধরলে: পাইপের **প্রস্থ = bandwidth**, **দৈর্ঘ্য = delay**, **আয়তন = BDP**।
 
 ## 2.4 Jitter
+
 **Jitter** = packet-গুলোর delay-এর **অসম ব্যবধান**। VoIP/video streaming-এ jitter বেশি হলে মান খারাপ হয়। Latency কম হলেও jitter বেশি থাকতে পারে।
 
 ## 2.5 Baud Rate vs Bit Rate
 
-| বিষয় | **Bit Rate** | **Baud Rate (Signal Rate)** |
-|---|---|---|
-| সংজ্ঞা | প্রতি সেকেন্ডে **bit**-এর সংখ্যা | প্রতি সেকেন্ডে **signal element (symbol)**-এর সংখ্যা |
-| একক | **bps** | **baud** |
-| সম্পর্ক | Bit rate = Baud × (প্রতি signal element-এ bit সংখ্যা) | Baud ≤ Bit rate |
+| বিষয়   | **Bit Rate**                                          | **Baud Rate (Signal Rate)**                          |
+| ------- | ----------------------------------------------------- | ---------------------------------------------------- |
+| সংজ্ঞা  | প্রতি সেকেন্ডে **bit**-এর সংখ্যা                      | প্রতি সেকেন্ডে **signal element (symbol)**-এর সংখ্যা |
+| একক     | **bps**                                               | **baud**                                             |
+| সম্পর্ক | Bit rate = Baud × (প্রতি signal element-এ bit সংখ্যা) | Baud ≤ Bit rate                                      |
 
 ```
 প্রতি signal element-এ bit সংখ্যা (n) = log₂ L       (L = signal level সংখ্যা)
 Bit rate = Baud rate × log₂ L
 ```
 
-| Level (L) | প্রতি element-এ bit | 1000 baud-এ bit rate |
-|---|---|---|
-| 2 | 1 | 1000 bps |
-| 4 | 2 | 2000 bps |
-| 8 | 3 | 3000 bps |
-| 16 (16-QAM) | 4 | 4000 bps |
+| Level (L)   | প্রতি element-এ bit | 1000 baud-এ bit rate |
+| ----------- | ------------------- | -------------------- |
+| 2           | 1                   | 1000 bps             |
+| 4           | 2                   | 2000 bps             |
+| 8           | 3                   | 3000 bps             |
+| 16 (16-QAM) | 4                   | 4000 bps             |
 
 > 🚨 **Trap:** Level = 2 (binary) হলে **Baud rate = Bit rate**। বেশি level হলে baud rate **কম** হয় (একই bit rate-এর জন্য) — তাই modem-এ multi-level ব্যবহার করে কম bandwidth-এ বেশি data পাঠানো হয়।
 
 ## 2.6 Nyquist ও Shannon Capacity
 
 ### Nyquist Formula — **Noiseless** channel
+
 ```
 Bit Rate (Max) = 2 × B × log₂ L
    B = Bandwidth (Hz),  L = Signal level সংখ্যা
@@ -287,28 +298,33 @@ Bit Rate (Max) = 2 × B × log₂ L
 > Level বাড়ালে bit rate বাড়ে — কিন্তু receiver-এর পক্ষে অসংখ্য level আলাদা করা কঠিন (noise-এর কারণে)। তাই Nyquist শুধু **তাত্ত্বিক সর্বোচ্চ (ideal)**।
 
 ### Shannon Formula — **Noisy** channel
+
 ```
 Capacity (C) = B × log₂(1 + SNR)
    SNR = Signal-to-Noise Ratio (অনুপাত, dB নয়)
 ```
 
 **dB থেকে SNR রূপান্তর:**
+
 ```
 SNR(dB) = 10 × log₁₀(SNR)        ⇒   SNR = 10^(SNR(dB)/10)
 ```
 
 **উদাহরণ 1 (dB দেওয়া):** B = 3000 Hz, SNR = 35 dB
+
 ```
 SNR = 10^(35/10) = 10^3.5 ≈ 3162
 C = 3000 × log₂(1 + 3162) = 3000 × log₂(3163) ≈ 3000 × 11.63 ≈ 34,880 bps ≈ 34.9 kbps
 ```
 
 **উদাহরণ 2:** B = 1 MHz, SNR = 63
+
 ```
 C = 10⁶ × log₂(1 + 63) = 10⁶ × log₂ 64 = 10⁶ × 6 = 6 Mbps
 ```
 
 **উদাহরণ 3 (Shannon + Nyquist একসাথে):** উপরের channel-এ 6 Mbps কয়টি signal level দিয়ে পাঠানো যায়?
+
 ```
 6,000,000 = 2 × 10⁶ × log₂ L   ⇒  log₂ L = 3  ⇒  L = 8 level
 ```
@@ -317,13 +333,13 @@ C = 10⁶ × log₂(1 + 63) = 10⁶ × log₂ 64 = 10⁶ × 6 = 6 Mbps
 
 ### 🚨 Nyquist vs Shannon — তুলনা
 
-| বিষয় | **Nyquist** | **Shannon** |
-|---|---|---|
-| Channel | **Noiseless** (আদর্শ) | **Noisy** (বাস্তব) |
-| Formula | 2·B·log₂L | B·log₂(1+SNR) |
-| নির্ভর করে | Bandwidth ও signal **level** | Bandwidth ও **SNR** |
-| Level সংখ্যা | প্রয়োজন | **প্রয়োজন নেই** |
-| ফলাফল | Max bit rate (theoretical) | Max channel capacity |
+| বিষয়        | **Nyquist**                  | **Shannon**          |
+| ------------ | ---------------------------- | -------------------- |
+| Channel      | **Noiseless** (আদর্শ)        | **Noisy** (বাস্তব)   |
+| Formula      | 2·B·log₂L                    | B·log₂(1+SNR)        |
+| নির্ভর করে   | Bandwidth ও signal **level** | Bandwidth ও **SNR**  |
+| Level সংখ্যা | প্রয়োজন                     | **প্রয়োজন নেই**     |
+| ফলাফল        | Max bit rate (theoretical)   | Max channel capacity |
 
 > 🚨 **Trap (SNR = 0 dB):** SNR = 0 dB মানে **SNR = 1** (signal power = noise power), capacity **শূন্য নয়!** C = B × log₂(1+1) = **B bps**।
 >
@@ -361,15 +377,15 @@ flowchart TD
 
 ### UTP Categories — 🔥 সবচেয়ে বেশি আসে
 
-| Category | সর্বোচ্চ গতি | Frequency | মন্তব্য |
-|---|---|---|---|
-| **Cat 3** | 10 Mbps | 16 MHz | 10BASE-T, পুরোনো telephone |
-| **Cat 5** | 100 Mbps | 100 MHz | 100BASE-TX (Fast Ethernet) |
-| **Cat 5e** | **1 Gbps** | 100 MHz | 1000BASE-T; crosstalk spec উন্নত |
-| **Cat 6** | 1 Gbps (10 Gbps **শুধু ~55 m পর্যন্ত**) | 250 MHz | ⚠️ নিচের note দেখুন |
-| **Cat 6a** | **10 Gbps (পূর্ণ 100 m)** | 500 MHz | 10GBASE-T |
-| **Cat 7** | 10 Gbps | 600 MHz | সম্পূর্ণ shielded (S/FTP); ⚠️ ISO/IEC standard |
-| **Cat 8** | 25/40 Gbps (~30 m) | 2000 MHz | Data centre |
+| Category   | সর্বোচ্চ গতি                            | Frequency | মন্তব্য                                        |
+| ---------- | --------------------------------------- | --------- | ---------------------------------------------- |
+| **Cat 3**  | 10 Mbps                                 | 16 MHz    | 10BASE-T, পুরোনো telephone                     |
+| **Cat 5**  | 100 Mbps                                | 100 MHz   | 100BASE-TX (Fast Ethernet)                     |
+| **Cat 5e** | **1 Gbps**                              | 100 MHz   | 1000BASE-T; crosstalk spec উন্নত               |
+| **Cat 6**  | 1 Gbps (10 Gbps **শুধু ~55 m পর্যন্ত**) | 250 MHz   | ⚠️ নিচের note দেখুন                            |
+| **Cat 6a** | **10 Gbps (পূর্ণ 100 m)**               | 500 MHz   | 10GBASE-T                                      |
+| **Cat 7**  | 10 Gbps                                 | 600 MHz   | সম্পূর্ণ shielded (S/FTP); ⚠️ ISO/IEC standard |
+| **Cat 8**  | 25/40 Gbps (~30 m)                      | 2000 MHz  | Data centre                                    |
 
 > ⚠️ **মতভেদ:** অনেক বইয়ে "Cat 6 = 10 Gbps" লেখা থাকে। সঠিক তথ্য: Cat 6 **10 Gbps সমর্থন করে কিন্তু শুধু প্রায় 55 m পর্যন্ত**; পূর্ণ 100 m-এ 10 Gbps পেতে **Cat 6a** দরকার। প্রশ্নে "100 m-এ 10 Gbps" থাকলে → **Cat 6a**। শুধু "10 Gbps" থাকলে এবং Cat 6a অপশনে না থাকলে Cat 6 বেছে নিন।
 >
@@ -379,16 +395,16 @@ flowchart TD
 
 **গঠন (ভেতর থেকে বাইরে):** Central **copper core** → **Insulator** → **Metallic shield (braided)** → **Plastic jacket**।
 
-| Type | Impedance | ব্যবহার |
-|---|---|---|
-| **RG-58** | **50 Ω** | Thin Ethernet (**10BASE2**) |
-| **RG-8/RG-11** | **50 Ω** | Thick Ethernet (**10BASE5**) |
-| **RG-59/RG-6** | **75 Ω** | **Cable TV**, CCTV, broadband |
+| Type           | Impedance | ব্যবহার                       |
+| -------------- | --------- | ----------------------------- |
+| **RG-58**      | **50 Ω**  | Thin Ethernet (**10BASE2**)   |
+| **RG-8/RG-11** | **50 Ω**  | Thick Ethernet (**10BASE5**)  |
+| **RG-59/RG-6** | **75 Ω**  | **Cable TV**, CCTV, broadband |
 
-| Standard | নাম | সর্বোচ্চ segment | মন্তব্য |
-|---|---|---|---|
-| **10BASE2** | Thinnet | **185 m** | BNC connector, bus topology |
-| **10BASE5** | Thicknet | **500 m** | AUI/vampire tap |
+| Standard    | নাম      | সর্বোচ্চ segment | মন্তব্য                     |
+| ----------- | -------- | ---------------- | --------------------------- |
+| **10BASE2** | Thinnet  | **185 m**        | BNC connector, bus topology |
+| **10BASE5** | Thicknet | **500 m**        | AUI/vampire tap             |
 
 > ⚠️ **মতভেদ:** 10BASE2-এর নামের "2" দেখে অনেকে **200 m** ভাবেন; নামটি শুধু **প্রায় 200 m (rounded)**। প্রকৃত standard মান **185 m**। MCQ-তে 185 m থাকলে সেটিই বাছুন।
 >
@@ -403,53 +419,53 @@ flowchart TD
 
 **গঠন:** **Core** (আলো যায়) → **Cladding** (প্রতিফলন ঘটায়) → **Buffer/Jacket** (সুরক্ষা)।
 
-| বিষয় | **Single-Mode Fiber (SMF)** | **Multi-Mode Fiber (MMF)** |
-|---|---|---|
-| Core ব্যাস | **~8–10 µm** (খুব সরু) | **50 / 62.5 µm** (মোটা) |
-| আলোর পথ | একটি মাত্র (mode) | একাধিক (mode) |
-| Light source | **Laser** | **LED / VCSEL** |
-| তরঙ্গদৈর্ঘ্য | **1310 nm, 1550 nm** | **850 nm, 1300 nm** |
-| দূরত্ব | **অনেক বেশি** (দশ থেকে শত km) | কম (কয়েকশ m থেকে ~2 km) |
-| Dispersion | কম | বেশি (modal dispersion) |
-| খরচ | বেশি | কম |
-| ব্যবহার | Long-haul, submarine cable, ISP backbone | Campus/Building LAN, data centre |
+| বিষয়        | **Single-Mode Fiber (SMF)**              | **Multi-Mode Fiber (MMF)**       |
+| ------------ | ---------------------------------------- | -------------------------------- |
+| Core ব্যাস   | **~8–10 µm** (খুব সরু)                   | **50 / 62.5 µm** (মোটা)          |
+| আলোর পথ      | একটি মাত্র (mode)                        | একাধিক (mode)                    |
+| Light source | **Laser**                                | **LED / VCSEL**                  |
+| তরঙ্গদৈর্ঘ্য | **1310 nm, 1550 nm**                     | **850 nm, 1300 nm**              |
+| দূরত্ব       | **অনেক বেশি** (দশ থেকে শত km)            | কম (কয়েকশ m থেকে ~2 km)         |
+| Dispersion   | কম                                       | বেশি (modal dispersion)          |
+| খরচ          | বেশি                                     | কম                               |
+| ব্যবহার      | Long-haul, submarine cable, ISP backbone | Campus/Building LAN, data centre |
 
 - **সুবিধা:** অত্যন্ত বেশি bandwidth, **EMI-মুক্ত**, কম attenuation, নিরাপদ (tap করা কঠিন), হালকা।
 - **অসুবিধা:** দামি, ভঙ্গুর, splicing/installation কঠিন, **এক-মুখী (unidirectional) — দুই দিকে data যেতে দুটি fiber লাগে**।
 - **Connector:** **SC, LC, ST, FC**।
 
 | Fiber Standard | Medium | প্রায় দূরত্ব |
-|---|---|---|
-| 100BASE-FX | MMF | 2 km |
-| 1000BASE-SX | MMF | ~550 m |
-| 1000BASE-LX | SMF | ~5 km |
-| 10GBASE-SR | MMF | ~300 m |
-| 10GBASE-LR | SMF | ~10 km |
-| 10GBASE-ER | SMF | ~40 km |
+| -------------- | ------ | ------------- |
+| 100BASE-FX     | MMF    | 2 km          |
+| 1000BASE-SX    | MMF    | ~550 m        |
+| 1000BASE-LX    | SMF    | ~5 km         |
+| 10GBASE-SR     | MMF    | ~300 m        |
+| 10GBASE-LR     | SMF    | ~10 km        |
+| 10GBASE-ER     | SMF    | ~40 km        |
 
 > দূরত্বগুলো আনুমানিক (fiber grade-ভেদে ভিন্ন হয়); MCQ-তে মূলত **SMF = long, MMF = short** মনে রাখাই যথেষ্ট।
 
 ## 3.5 Ethernet Cable Standards — সারসংক্ষেপ
 
-| Standard | গতি | Medium | Max length |
-|---|---|---|---|
-| **10BASE5** | 10 Mbps | Thick coax | 500 m |
-| **10BASE2** | 10 Mbps | Thin coax | 185 m |
-| **10BASE-T** | 10 Mbps | Cat 3+ UTP | 100 m |
-| **100BASE-TX** | 100 Mbps | Cat 5 UTP (2 pair) | 100 m |
-| **100BASE-FX** | 100 Mbps | MMF | 2 km |
-| **1000BASE-T** | 1 Gbps | Cat 5e+ UTP (4 pair) | 100 m |
-| **10GBASE-T** | 10 Gbps | Cat 6a UTP | 100 m |
+| Standard       | গতি      | Medium               | Max length |
+| -------------- | -------- | -------------------- | ---------- |
+| **10BASE5**    | 10 Mbps  | Thick coax           | 500 m      |
+| **10BASE2**    | 10 Mbps  | Thin coax            | 185 m      |
+| **10BASE-T**   | 10 Mbps  | Cat 3+ UTP           | 100 m      |
+| **100BASE-TX** | 100 Mbps | Cat 5 UTP (2 pair)   | 100 m      |
+| **100BASE-FX** | 100 Mbps | MMF                  | 2 km       |
+| **1000BASE-T** | 1 Gbps   | Cat 5e+ UTP (4 pair) | 100 m      |
+| **10GBASE-T**  | 10 Gbps  | Cat 6a UTP           | 100 m      |
 
 > **নামকরণের নিয়ম:** `গতি` + `BASE` (baseband) + `medium/দৈর্ঘ্য কোড`। যেমন **10BASE-T = 10 Mbps, Baseband, Twisted pair**।
 
 ## 3.6 Unguided Media (Wireless)
 
-| Type | Frequency range | বৈশিষ্ট্য | ব্যবহার |
-|---|---|---|---|
-| **Radio waves** | 3 kHz – 1 GHz | **Omnidirectional**, দেয়াল ভেদ করতে পারে | AM/FM radio, TV, cordless phone |
-| **Microwaves** | 1 GHz – 300 GHz | **Unidirectional**, **line-of-sight**, দেয়াল ভেদ করে না | Mobile network backhaul, satellite, Wi-Fi |
-| **Infrared** | 300 GHz – 400 THz | স্বল্প দূরত্ব, দেয়াল ভেদ করে না | TV remote, IrDA |
+| Type            | Frequency range   | বৈশিষ্ট্য                                                | ব্যবহার                                   |
+| --------------- | ----------------- | -------------------------------------------------------- | ----------------------------------------- |
+| **Radio waves** | 3 kHz – 1 GHz     | **Omnidirectional**, দেয়াল ভেদ করতে পারে                | AM/FM radio, TV, cordless phone           |
+| **Microwaves**  | 1 GHz – 300 GHz   | **Unidirectional**, **line-of-sight**, দেয়াল ভেদ করে না | Mobile network backhaul, satellite, Wi-Fi |
+| **Infrared**    | 300 GHz – 400 THz | স্বল্প দূরত্ব, দেয়াল ভেদ করে না                         | TV remote, IrDA                           |
 
 > 🚨 **Trap:** Wi-Fi (2.4/5 GHz) ও Bluetooth আসলে **microwave frequency range**-এর ভেতরে পড়ে, যদিও সাধারণ ভাষায় "radio" বলা হয়।
 >
@@ -457,21 +473,21 @@ flowchart TD
 
 ### Satellite Communication — কক্ষপথ (Orbit)
 
-| Orbit | উচ্চতা (প্রায়) | মন্তব্য |
-|---|---|---|
-| **LEO** (Low Earth) | ~160–2,000 km | কম delay; উদাহরণ: **Starlink** (~550 km) |
-| **MEO** (Medium Earth) | ~2,000–35,786 km | উদাহরণ: **GPS** (~20,200 km) |
-| **GEO** (Geostationary) | **~35,786 km** | পৃথিবীর সাথে একই গতিতে ঘোরে (**স্থির দেখায়**); বেশি delay (~250 ms একমুখী hop) |
+| Orbit                   | উচ্চতা (প্রায়)  | মন্তব্য                                                                         |
+| ----------------------- | ---------------- | ------------------------------------------------------------------------------- |
+| **LEO** (Low Earth)     | ~160–2,000 km    | কম delay; উদাহরণ: **Starlink** (~550 km)                                        |
+| **MEO** (Medium Earth)  | ~2,000–35,786 km | উদাহরণ: **GPS** (~20,200 km)                                                    |
+| **GEO** (Geostationary) | **~35,786 km**   | পৃথিবীর সাথে একই গতিতে ঘোরে (**স্থির দেখায়**); বেশি delay (~250 ms একমুখী hop) |
 
 > **Geostationary:** orbital period = **24 ঘণ্টা**, নিরক্ষরেখার উপর। ⚠️ Delay-এর মান বইভেদে ভিন্ন (240–280 ms); সংখ্যার চেয়ে "GEO-তে সবচেয়ে বেশি delay" মনে রাখুন।
 
 ## 3.7 Transmission Impairments
 
-| Impairment | অর্থ | প্রতিকার |
-|---|---|---|
-| **Attenuation** | দূরত্বের সাথে signal-এর **শক্তি হ্রাস** | **Amplifier / Repeater** |
-| **Distortion** | Signal-এর **আকৃতি পরিবর্তন** (বিভিন্ন frequency component ভিন্ন গতিতে চলে — delay distortion) | Equalizer |
-| **Noise** | অবাঞ্ছিত signal মিশে যাওয়া | Shielding, filtering |
+| Impairment      | অর্থ                                                                                          | প্রতিকার                 |
+| --------------- | --------------------------------------------------------------------------------------------- | ------------------------ |
+| **Attenuation** | দূরত্বের সাথে signal-এর **শক্তি হ্রাস**                                                       | **Amplifier / Repeater** |
+| **Distortion**  | Signal-এর **আকৃতি পরিবর্তন** (বিভিন্ন frequency component ভিন্ন গতিতে চলে — delay distortion) | Equalizer                |
+| **Noise**       | অবাঞ্ছিত signal মিশে যাওয়া                                                                   | Shielding, filtering     |
 
 **Noise-এর প্রকার:** **Thermal** (তাপীয় গতিজনিত, সব electronic device-এ), **Induced** (motor/appliance), **Crosstalk** (এক তারের signal পাশের তারে), **Impulse** (হঠাৎ spike — বজ্রপাত, power surge)।
 
@@ -480,6 +496,7 @@ flowchart TD
 > **Crosstalk কমাতে:** twisting ও shielding। **Fiber-এ crosstalk/EMI নেই।**
 
 ## 3.8 🇧🇩 বাংলাদেশ প্রেক্ষাপট
+
 - আন্তর্জাতিক bandwidth মূলত **submarine fiber cable** দিয়ে আসে। **SEA-ME-WE-4** (landing: **Cox's Bazar**) এবং **SEA-ME-WE-5** (landing: **Kuakata, Patuakhali**) — পরিচালনায় **BSCCL (Bangladesh Submarine Cable Company Limited)**।
 - ⚠️ নতুন submarine cable (যেমন SEA-ME-WE-6) যুক্ত হওয়ার বর্তমান অবস্থা **নিশ্চিত নই** — পরীক্ষার আগে সর্বশেষ সংবাদ যাচাই করুন।
 - Bank-এর **RTGS/BEFTN/NPSB** link-এ নির্ভরযোগ্যতার জন্য সাধারণত **redundant fiber/leased line** ব্যবহৃত হয় (principle: single point of failure এড়ানো)।
@@ -532,13 +549,13 @@ Frequency ▲
 - **Digital** signal-এর জন্য। সময়কে **slot**-এ ভাগ করে; প্রতিটি source পালা করে নিজের **time slot**-এ পাঠায়।
 - Interleaving: **bit-level** বা **byte-level**।
 
-| বিষয় | **Synchronous TDM** | **Statistical (Asynchronous) TDM** |
-|---|---|---|
-| Slot বরাদ্দ | **নির্দিষ্ট** (ডেটা না থাকলেও slot বরাদ্দ থাকে) | **চাহিদা অনুযায়ী (dynamic)** |
-| Data না থাকলে | **Slot খালি যায়, নষ্ট হয়** | Slot **বাদ** দেওয়া হয় |
-| Address | লাগে না (slot-এর অবস্থান থেকেই বোঝা যায়) | **Address/identifier লাগে** |
-| Link ব্যবহার | কম efficient | **বেশি efficient** |
-| Slot সংখ্যা | = source সংখ্যা | সাধারণত source-এর চেয়ে কম |
+| বিষয়         | **Synchronous TDM**                             | **Statistical (Asynchronous) TDM** |
+| ------------- | ----------------------------------------------- | ---------------------------------- |
+| Slot বরাদ্দ   | **নির্দিষ্ট** (ডেটা না থাকলেও slot বরাদ্দ থাকে) | **চাহিদা অনুযায়ী (dynamic)**      |
+| Data না থাকলে | **Slot খালি যায়, নষ্ট হয়**                    | Slot **বাদ** দেওয়া হয়            |
+| Address       | লাগে না (slot-এর অবস্থান থেকেই বোঝা যায়)       | **Address/identifier লাগে**        |
+| Link ব্যবহার  | কম efficient                                    | **বেশি efficient**                 |
+| Slot সংখ্যা   | = source সংখ্যা                                 | সাধারণত source-এর চেয়ে কম         |
 
 ```
 Synchronous TDM frame:  | A1 | B1 | C1 | D1 | A2 | B2 | C2 | D2 | ...
@@ -547,12 +564,12 @@ Synchronous TDM frame:  | A1 | B1 | C1 | D1 | A2 | B2 | C2 | D2 | ...
 
 ### Digital Hierarchy (TDM-এর বাস্তব রূপ)
 
-| Standard | Channel | Data rate | কোথায় |
-|---|---|---|---|
-| **DS0** | 1 voice | **64 kbps** | — |
-| **T1** | **24** DS0 | **1.544 Mbps** (24×64 = 1.536 + 8 kbps framing) | উত্তর আমেরিকা, জাপান |
-| **E1** | **32** (30 voice + 2 control) | **2.048 Mbps** | ইউরোপ ও ITU standard |
-| **T3** | 28 T1 = 672 channel | **44.736 Mbps** | — |
+| Standard | Channel                       | Data rate                                       | কোথায়               |
+| -------- | ----------------------------- | ----------------------------------------------- | -------------------- |
+| **DS0**  | 1 voice                       | **64 kbps**                                     | —                    |
+| **T1**   | **24** DS0                    | **1.544 Mbps** (24×64 = 1.536 + 8 kbps framing) | উত্তর আমেরিকা, জাপান |
+| **E1**   | **32** (30 voice + 2 control) | **2.048 Mbps**                                  | ইউরোপ ও ITU standard |
+| **T3**   | 28 T1 = 672 channel           | **44.736 Mbps**                                 | —                    |
 
 > 🚨 **Trap:** T1 = **24** channel; E1 = **32** timeslot (কিন্তু voice channel **30টি**)।
 >
@@ -564,21 +581,21 @@ Synchronous TDM frame:  | A1 | B1 | C1 | D1 | A2 | B2 | C2 | D2 | ...
 - **CWDM (Coarse):** channel spacing বড় (**20 nm**), কম channel (সর্বোচ্চ ~18), সস্তা, **short/medium distance (metro)**।
 - **DWDM (Dense):** channel spacing খুব কম (**0.8 nm বা 100 GHz** ও আরও কম), **40/80+ channel**, **long-haul**, দামি।
 
-| বিষয় | CWDM | DWDM |
-|---|---|---|
+| বিষয়   | CWDM        | DWDM                        |
+| ------- | ----------- | --------------------------- |
 | Spacing | বড় (20 nm) | অতি ক্ষুদ্র (~0.8 nm বা কম) |
-| Channel | ~8–18 | 40–80+ |
-| দূরত্ব | কম | বেশি |
-| খরচ | কম | বেশি |
+| Channel | ~8–18       | 40–80+                      |
+| দূরত্ব  | কম          | বেশি                        |
+| খরচ     | কম          | বেশি                        |
 
 ### Multiplexing তুলনা
 
-| | **FDM** | **TDM** | **WDM** |
-|---|---|---|---|
-| ভাগ করে | Frequency | **Time** | **Wavelength** |
-| Signal | Analog | Digital | Optical |
-| সময় | একই সময়ে | পালাক্রমে | একই সময়ে |
-| Medium | Coax/radio | Digital line | **Fiber** |
+|         | **FDM**    | **TDM**      | **WDM**        |
+| ------- | ---------- | ------------ | -------------- |
+| ভাগ করে | Frequency  | **Time**     | **Wavelength** |
+| Signal  | Analog     | Digital      | Optical        |
+| সময়    | একই সময়ে  | পালাক্রমে    | একই সময়ে      |
+| Medium  | Coax/radio | Digital line | **Fiber**      |
 
 > **CDM/CDMA** (Code Division) ও আছে — মোবাইলে (CDMA)। প্রতিটি user আলাদা **code** পায়; একই সময় ও frequency ব্যবহার করে।
 
@@ -596,6 +613,7 @@ flowchart TD
 ```
 
 ### 4.5.1 Circuit Switching
+
 - তিন ধাপ: **Setup → Data transfer → Teardown**।
 - পুরো সময়ের জন্য **dedicated path ও bandwidth reserved**।
 - Data সরাসরি, **ক্রমানুসারে** পৌঁছায়; **delay স্থির ও কম**; প্রতি data-তে address লাগে না।
@@ -604,24 +622,27 @@ flowchart TD
 - **Layer:** শুধু **Physical layer**।
 
 ### 4.5.2 Packet Switching
+
 - Message-কে **ছোট packet**-এ ভাগ করা হয়; প্রতিটি packet-এ **header (address)** থাকে।
 - **Store-and-forward** পদ্ধতিতে router/switch packet গ্রহণ করে পরে এগিয়ে দেয়।
 - Bandwidth **shared**; বেশি efficient।
 
-| বিষয় | **Datagram (Connectionless)** | **Virtual Circuit (Connection-oriented)** |
-|---|---|---|
-| Connection setup | **নেই** | **আছে** |
-| Routing | **প্রতিটি packet আলাদাভাবে** route হয় | সব packet **একই path** |
-| Packet order | **ক্রম ভাঙতে পারে (out-of-order)** | **ক্রমানুসারে** |
-| Header | সম্পূর্ণ destination address | **VC identifier (VCI)** |
-| উদাহরণ | **Internet (IP)** | **X.25, Frame Relay, ATM** |
+| বিষয়            | **Datagram (Connectionless)**          | **Virtual Circuit (Connection-oriented)** |
+| ---------------- | -------------------------------------- | ----------------------------------------- |
+| Connection setup | **নেই**                                | **আছে**                                   |
+| Routing          | **প্রতিটি packet আলাদাভাবে** route হয় | সব packet **একই path**                    |
+| Packet order     | **ক্রম ভাঙতে পারে (out-of-order)**     | **ক্রমানুসারে**                           |
+| Header           | সম্পূর্ণ destination address           | **VC identifier (VCI)**                   |
+| উদাহরণ           | **Internet (IP)**                      | **X.25, Frame Relay, ATM**                |
 
 ### 4.5.3 Message Switching
+
 - **সম্পূর্ণ message** একটি unit হিসেবে node-এ জমা হয় (store) এবং পরে এগিয়ে যায় (forward)।
 - Message-এর **আকারের সীমা নেই**; কিন্তু **delay অনেক বেশি**, node-এ বড় storage লাগে; real-time-এর অনুপযোগী।
 - **উদাহরণ:** Telegraph, পুরোনো email-সদৃশ ব্যবস্থা।
 
 ### ✏️ Delay উদাহরণ (Message vs Packet)
+
 **প্রশ্ন:** 12,000 bit message, প্রতি link-এর rate 1 Mbps, 3টি link (2টি মধ্যবর্তী node)। propagation delay উপেক্ষা করুন।
 
 ```
@@ -631,22 +652,24 @@ Message switching:  প্রতি link-এ 12,000 / 10⁶ = 12 ms
 Packet switching (4 packet × 3,000 bit): প্রতি link-এ প্রতি packet = 3 ms
                     মোট = (links + packets − 1) × 3 ms = (3 + 4 − 1) × 3 = 18 ms
 ```
+
 > 👉 **Packet switching-এ pipelining**-এর কারণে delay কম।
 
 ### তিন Switching-এর তুলনা
 
-| বিষয় | **Circuit** | **Packet** | **Message** |
-|---|---|---|---|
-| Dedicated path | **হ্যাঁ** | না | না |
-| Store-and-forward | না | হ্যাঁ | হ্যাঁ |
-| Setup time | লাগে | Datagram-এ নেই | নেই |
-| Bandwidth ব্যবহার | কম (idle নষ্ট) | **বেশি** | মাঝামাঝি |
-| Delay | স্থির, কম | পরিবর্তনশীল | **সবচেয়ে বেশি** |
-| Data unit | Continuous stream | **Packet** | **পূর্ণ message** |
-| Real-time (voice) | **উপযোগী** | VoIP-এ ব্যবহৃত (QoS সহ) | অনুপযোগী |
-| উদাহরণ | PSTN | **Internet** | Telegraph |
+| বিষয়             | **Circuit**       | **Packet**              | **Message**       |
+| ----------------- | ----------------- | ----------------------- | ----------------- |
+| Dedicated path    | **হ্যাঁ**         | না                      | না                |
+| Store-and-forward | না                | হ্যাঁ                   | হ্যাঁ             |
+| Setup time        | লাগে              | Datagram-এ নেই          | নেই               |
+| Bandwidth ব্যবহার | কম (idle নষ্ট)    | **বেশি**                | মাঝামাঝি          |
+| Delay             | স্থির, কম         | পরিবর্তনশীল             | **সবচেয়ে বেশি**  |
+| Data unit         | Continuous stream | **Packet**              | **পূর্ণ message** |
+| Real-time (voice) | **উপযোগী**        | VoIP-এ ব্যবহৃত (QoS সহ) | অনুপযোগী          |
+| উদাহরণ            | PSTN              | **Internet**            | Telegraph         |
 
 > 🚨 **Traps:**
+>
 > - **Internet = Packet switching (Datagram)**; PSTN = Circuit switching।
 > - **ATM = Virtual circuit, fixed 53-byte cell** (5 byte header + 48 byte payload)।
 > - Packet switching-এ packet **ক্রম ভেঙে** আসতে পারে (datagram); reassembly লাগে।
@@ -660,10 +683,10 @@ Packet switching (4 packet × 3,000 bit): প্রতি link-এ প্রত�
 
 Transmission-এ noise-এর কারণে bit **0↔1** হয়ে যেতে পারে।
 
-| Error type | অর্থ |
-|---|---|
-| **Single-bit error** | Data unit-এর **শুধু একটি** bit পরিবর্তিত |
-| **Burst error** | **একাধিক** bit পরিবর্তিত; **Burst length = প্রথম ভুল bit থেকে শেষ ভুল bit পর্যন্ত** (মাঝের bit ঠিক থাকলেও গণনায় ধরা হয়) |
+| Error type           | অর্থ                                                                                                                      |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| **Single-bit error** | Data unit-এর **শুধু একটি** bit পরিবর্তিত                                                                                  |
+| **Burst error**      | **একাধিক** bit পরিবর্তিত; **Burst length = প্রথম ভুল bit থেকে শেষ ভুল bit পর্যন্ত** (মাঝের bit ঠিক থাকলেও গণনায় ধরা হয়) |
 
 - **Burst error বেশি ঘটে** (noise-এর সময়কাল একাধিক bit-এর সমান হয়), বিশেষত **high data rate**-এ।
 - মূল ধারণা: **Redundancy** — অতিরিক্ত bit যোগ করে error ধরা বা সংশোধন করা।
@@ -689,12 +712,12 @@ Even parity bit = 1  →  প্রেরিত codeword = 10110111  (এখন 
 Odd parity bit  = 0  →  প্রেরিত codeword = 10110110  (1 আছে 5টি → বিজোড়)
 ```
 
-| বিষয় | **Simple (1D) Parity — VRC** | **2D Parity — LRC + VRC** |
-|---|---|---|
-| Detect | সব **বিজোড় সংখ্যক** bit error | 1, 2, 3-bit error এবং বেশিরভাগ burst error |
+| বিষয়      | **Simple (1D) Parity — VRC**      | **2D Parity — LRC + VRC**                       |
+| ---------- | --------------------------------- | ----------------------------------------------- |
+| Detect     | সব **বিজোড় সংখ্যক** bit error    | 1, 2, 3-bit error এবং বেশিরভাগ burst error      |
 | **ব্যর্থ** | **জোড় সংখ্যক** (2, 4…) bit error | নির্দিষ্ট 4-bit pattern (আয়তক্ষেত্রের চার কোণ) |
-| Correction | **না** | **Single-bit error সংশোধন সম্ভব** |
-| Overhead | কম (1 bit) | বেশি |
+| Correction | **না**                            | **Single-bit error সংশোধন সম্ভব**               |
+| Overhead   | কম (1 bit)                        | বেশি                                            |
 
 > 🚨 **Trap:** Single parity bit **2-bit error ধরতে পারে না**; এটি শুধু detection করে, correction করে না।
 
@@ -705,6 +728,7 @@ Odd parity bit  = 0  →  প্রেরিত codeword = 10110110  (1 আছ�
 - **ব্যবহার:** **IP header, TCP, UDP, ICMP** (Network/Transport layer)।
 
 ### ✏️ উদাহরণ (4-bit word, সংখ্যা: 7, 11, 12, 0, 6)
+
 ```
 Sender:
   যোগফল = 7+11+12+0+6 = 36 = (100100)₂
@@ -716,6 +740,7 @@ Receiver:
   Wrap: 1101 + 10 = 1111 = 15
   Complement = 0000 → ✅ কোনো error নেই
 ```
+
 > **দুর্বলতা:** word-এর ক্রম বদলে গেলে বা দুটি ভুল পরস্পর বাতিল করলে checksum ধরতে পারে না। CRC-এর চেয়ে কম শক্তিশালী।
 
 ## 5.4 CRC (Cyclic Redundancy Check)
@@ -725,6 +750,7 @@ Receiver:
 - **ব্যবহার:** **Ethernet (CRC-32 — FCS)**, Wi-Fi, HDLC, PPP, storage।
 
 ### ✏️ Step-by-Step Example
+
 **ডেটা = 1101, Generator = 1011 (x³ + x + 1)** → degree 3 ⇒ 3টি 0 যোগ: **1101000**
 
 ```
@@ -734,6 +760,7 @@ Receiver:
   ধাপ 3: 1110 ⊕ 1011 = 0101  → বাকি 101, পরের bit 0 নামাও → 1010
   ধাপ 4: 1010 ⊕ 1011 = 0001  → Remainder = 001
 ```
+
 **CRC = 001** ⇒ **প্রেরিত frame = 1101 001 = 1101001**
 
 **Receiver যাচাই:** 1101001 ÷ 1011 → ধাপে: 1101⊕1011=0110 → 1100 → 0111 → 1110 → 0101 → (পরের bit 1) 1011 ⊕ 1011 = **0000** ✅ Remainder 0 ⇒ error নেই।
@@ -743,42 +770,47 @@ Receiver:
 ## 5.5 Hamming Code (Error Correction)
 
 ### Hamming Distance
+
 > দুটি **সমান দৈর্ঘ্যের** codeword-এর **ভিন্ন bit-এর সংখ্যা** (XOR করে 1 গোনা)।
 
 ```
 10101 ⊕ 11110 = 01011  →  Hamming distance = 3
 ```
 
-| উদ্দেশ্য | প্রয়োজনীয় **minimum Hamming distance (d_min)** |
-|---|---|
-| **s টি** error **detect** | **d_min ≥ s + 1** |
-| **t টি** error **correct** | **d_min ≥ 2t + 1** |
+| উদ্দেশ্য                   | প্রয়োজনীয় **minimum Hamming distance (d_min)** |
+| -------------------------- | ------------------------------------------------ |
+| **s টি** error **detect**  | **d_min ≥ s + 1**                                |
+| **t টি** error **correct** | **d_min ≥ 2t + 1**                               |
 
 উদাহরণ: 1-bit correct করতে d_min = **3**; 2-bit correct করতে d_min = **5**।
 
 ### Redundant bit-এর সূত্র
+
 ```
 2^r ≥ m + r + 1        (m = data bit, r = redundant/parity bit)
 ```
-| m (data) | r (parity) | মোট n |
-|---|---|---|
-| 4 | **3** | 7 (Hamming 7,4) |
-| 7 | **4** | 11 |
-| 8 | **4** | 12 |
-| 11 | **4** | 15 (Hamming 15,11) |
+
+| m (data) | r (parity) | মোট n              |
+| -------- | ---------- | ------------------ |
+| 4        | **3**      | 7 (Hamming 7,4)    |
+| 7        | **4**      | 11                 |
+| 8        | **4**      | 12                 |
+| 11       | **4**      | 15 (Hamming 15,11) |
 
 > যাচাই m=7: r=3 হলে 2³=8 ≥ 7+3+1=11 ❌; r=4 হলে 16 ≥ 12 ✅ ⇒ **r = 4**।
 
 ### Parity bit-এর অবস্থান ও কভারেজ (Hamming 7,4)
+
 Parity bit থাকে **2-এর ঘাতের position-এ (1, 2, 4, 8…)**।
 
 | Parity | Position | যে position-গুলো যাচাই করে |
-|---|---|---|
-| **p1** | 1 | 1, 3, 5, 7 |
-| **p2** | 2 | 2, 3, 6, 7 |
-| **p4** | 4 | 4, 5, 6, 7 |
+| ------ | -------- | -------------------------- |
+| **p1** | 1        | 1, 3, 5, 7                 |
+| **p2** | 2        | 2, 3, 6, 7                 |
+| **p4** | 4        | 4, 5, 6, 7                 |
 
 ### ✏️ Step-by-Step (Even parity): ডেটা = 1011
+
 Layout: `p1 p2 d3 p4 d5 d6 d7` → d3=1, d5=0, d6=1, d7=1
 
 ```
@@ -790,6 +822,7 @@ Codeword (pos 1→7) = 0 1 1 0 0 1 1 = 0110011
 ```
 
 **Error সনাক্তকরণ:** ধরা যাক position **6**-এর bit বদলে গেল ⇒ গৃহীত = **0110001**
+
 ```
 c1 (1,3,5,7): 0,1,0,1 → 2 (জোড়) → c1 = 0
 c2 (2,3,6,7): 1,1,0,1 → 3 (বিজোড়) → c2 = 1
@@ -797,29 +830,30 @@ c4 (4,5,6,7): 0,0,0,1 → 1 (বিজোড়) → c4 = 1
 
 Syndrome (c4 c2 c1) = 110 = 6  ⇒ position 6-এ error → bit উল্টে দিলে সংশোধিত ✅
 ```
+
 > **Syndrome = 0** ⇒ error নেই; **Syndrome ≠ 0** ⇒ তার মানই **ভুল bit-এর position**।
 >
 > Basic Hamming code (d_min = 3): **1-bit error correct করে**; 2-bit error নির্ভরযোগ্যভাবে আলাদা করতে পারে না (ভুল correction করে ফেলতে পারে)। এজন্য **Extended Hamming (SECDED)** — **Single Error Correct, Double Error Detect** (d_min = 4)।
 
 ## 5.6 Detection vs Correction
 
-| বিষয় | **Error Detection** | **Error Correction** |
-|---|---|---|
-| কাজ | Error আছে কি না জানা | Error **কোথায়** জেনে **ঠিক করা** |
-| Redundancy | কম | **বেশি** |
-| পদ্ধতি | Parity, Checksum, **CRC** | **Hamming**, Reed-Solomon, Convolutional |
-| প্রতিকার | সাধারণত **Retransmission (ARQ)** | **FEC (Forward Error Correction)** — পুনঃ-প্রেরণ ছাড়াই |
-| উপযোগী | Wired LAN (error কম) | **Satellite, wireless, real-time**, storage |
+| বিষয়      | **Error Detection**              | **Error Correction**                                    |
+| ---------- | -------------------------------- | ------------------------------------------------------- |
+| কাজ        | Error আছে কি না জানা             | Error **কোথায়** জেনে **ঠিক করা**                       |
+| Redundancy | কম                               | **বেশি**                                                |
+| পদ্ধতি     | Parity, Checksum, **CRC**        | **Hamming**, Reed-Solomon, Convolutional                |
+| প্রতিকার   | সাধারণত **Retransmission (ARQ)** | **FEC (Forward Error Correction)** — পুনঃ-প্রেরণ ছাড়াই |
+| উপযোগী     | Wired LAN (error কম)             | **Satellite, wireless, real-time**, storage             |
 
 > **FEC vs ARQ:** যেখানে retransmission ব্যয়বহুল/অসম্ভব (satellite, deep-space, live streaming) সেখানে **FEC**; যেখানে error কম ও delay সহনীয় (Ethernet, TCP) সেখানে **detection + ARQ**। (ARQ বিস্তারিত **Part 2**-এ।)
 
 ### কোন layer-এ কোন পদ্ধতি?
 
-| Layer | ব্যবহৃত |
-|---|---|
-| **Data Link** | **CRC** (Ethernet FCS = CRC-32), parity |
-| **Network (IP)** | **Header checksum** (শুধু header-এর জন্য) |
-| **Transport (TCP/UDP)** | **Checksum** (header + data) |
+| Layer                   | ব্যবহৃত                                   |
+| ----------------------- | ----------------------------------------- |
+| **Data Link**           | **CRC** (Ethernet FCS = CRC-32), parity   |
+| **Network (IP)**        | **Header checksum** (শুধু header-এর জন্য) |
+| **Transport (TCP/UDP)** | **Checksum** (header + data)              |
 
 ---
 
@@ -850,19 +884,19 @@ Syndrome (c4 c2 c1) = 110 = 6  ⇒ position 6-এ error → bit উল্টে 
 
 # 🧠 Quick Revision & Memory Tricks
 
-| বিষয় | Trick / এক লাইনের সারকথা |
-|---|---|
+| বিষয়              | Trick / এক লাইনের সারকথা                                                                                          |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------- |
 | Transmission modes | **S**implex = **S**ingle way; **H**alf = **H**olding turns (walkie-talkie); **F**ull = **F**ree both ways (phone) |
-| Protocol উপাদান | **SST** → **S**yntax, **S**emantics, **T**iming |
-| Nyquist/Shannon | **N**yquist = **N**oiseless: `2·B·log₂L`; **S**hannon = **S**NR: `B·log₂(1+SNR)` |
-| Cat গতি | Cat3→**10M**, Cat5→**100M**, Cat5e→**1G**, Cat6a→**10G** |
-| Coax | 50 Ω = **Ethernet**; 75 Ω = **TV** |
-| Fiber | **S**ingle = **S**ingle path, **S**ilver (সরু), **S**ky-far; **M**ulti = **M**any paths, **M**oderate distance |
-| Multiplexing | **F**requency→ **F**ixed band (analog); **T**ime→ **T**urn; **W**avelength→ **W**ire of light |
-| T1 / E1 | T = **T**wenty-four (24); E = **E**xtra (32) |
-| Switching | **C**ircuit = **C**all (PSTN); **P**acket = **P**eople-net (Internet) |
-| Hamming | Parity position = **1, 2, 4, 8** (ঘাত); Syndrome = **ভুল bit-এর ঠিকানা** |
-| CRC | Generator degree **r** ⇒ **r টি 0** যোগ; remainder **0** = সঠিক |
+| Protocol উপাদান    | **SST** → **S**yntax, **S**emantics, **T**iming                                                                   |
+| Nyquist/Shannon    | **N**yquist = **N**oiseless: `2·B·log₂L`; **S**hannon = **S**NR: `B·log₂(1+SNR)`                                  |
+| Cat গতি            | Cat3→**10M**, Cat5→**100M**, Cat5e→**1G**, Cat6a→**10G**                                                          |
+| Coax               | 50 Ω = **Ethernet**; 75 Ω = **TV**                                                                                |
+| Fiber              | **S**ingle = **S**ingle path, **S**ilver (সরু), **S**ky-far; **M**ulti = **M**any paths, **M**oderate distance    |
+| Multiplexing       | **F**requency→ **F**ixed band (analog); **T**ime→ **T**urn; **W**avelength→ **W**ire of light                     |
+| T1 / E1            | T = **T**wenty-four (24); E = **E**xtra (32)                                                                      |
+| Switching          | **C**ircuit = **C**all (PSTN); **P**acket = **P**eople-net (Internet)                                             |
+| Hamming            | Parity position = **1, 2, 4, 8** (ঘাত); Syndrome = **ভুল bit-এর ঠিকানা**                                          |
+| CRC                | Generator degree **r** ⇒ **r টি 0** যোগ; remainder **0** = সঠিক                                                   |
 
 ---
 
@@ -871,7 +905,8 @@ Syndrome (c4 c2 c1) = 110 = 6  ⇒ position 6-এ error → bit উল্টে 
 > **Difficulty:** Easy (Q1–6) | Medium (Q7–14) | Tricky (Q15–20)
 > **Answer distribution:** ক = 5, খ = 5, গ = 5, ঘ = 5
 
-### Q1. যে transmission mode-এ data দুই দিকেই যেতে পারে, কিন্তু একই সময়ে নয়, তার নাম কী? *(Easy)*
+### Q1. যে transmission mode-এ data দুই দিকেই যেতে পারে, কিন্তু একই সময়ে নয়, তার নাম কী? _(Easy)_
+
 - ক) Simplex
 - খ) Half-duplex
 - গ) Full-duplex
@@ -882,7 +917,8 @@ Syndrome (c4 c2 c1) = 110 = 6  ⇒ position 6-এ error → bit উল্টে 
 
 ---
 
-### Q2. নিচের কোনটি Data Communication-এর পাঁচটি মৌলিক উপাদানের অন্তর্ভুক্ত **নয়**? *(Easy)*
+### Q2. নিচের কোনটি Data Communication-এর পাঁচটি মৌলিক উপাদানের অন্তর্ভুক্ত **নয়**? _(Easy)_
+
 - ক) Sender
 - খ) Message
 - গ) Protocol
@@ -893,7 +929,8 @@ Syndrome (c4 c2 c1) = 110 = 6  ⇒ position 6-এ error → bit উল্টে 
 
 ---
 
-### Q3. কোন transmission medium electromagnetic interference (EMI) দ্বারা প্রায় প্রভাবিত হয় **না**? *(Easy)*
+### Q3. কোন transmission medium electromagnetic interference (EMI) দ্বারা প্রায় প্রভাবিত হয় **না**? _(Easy)_
+
 - ক) Optical fiber
 - খ) UTP cable
 - গ) Coaxial cable
@@ -904,7 +941,8 @@ Syndrome (c4 c2 c1) = 110 = 6  ⇒ position 6-এ error → bit উল্টে 
 
 ---
 
-### Q4. Data transfer শুরুর আগে sender ও receiver-এর মধ্যে **dedicated path** স্থাপন করা হয় কোন switching-এ? *(Easy)*
+### Q4. Data transfer শুরুর আগে sender ও receiver-এর মধ্যে **dedicated path** স্থাপন করা হয় কোন switching-এ? _(Easy)_
+
 - ক) Message switching
 - খ) Datagram packet switching
 - গ) Circuit switching
@@ -915,7 +953,8 @@ Syndrome (c4 c2 c1) = 110 = 6  ⇒ position 6-এ error → bit উল্টে 
 
 ---
 
-### Q5. Ethernet frame-এর FCS (Frame Check Sequence) field-এ error detection-এর জন্য কোন পদ্ধতি ব্যবহৃত হয়? *(Easy)*
+### Q5. Ethernet frame-এর FCS (Frame Check Sequence) field-এ error detection-এর জন্য কোন পদ্ধতি ব্যবহৃত হয়? _(Easy)_
+
 - ক) Simple parity
 - খ) Internet checksum
 - গ) CRC-32
@@ -926,7 +965,8 @@ Syndrome (c4 c2 c1) = 110 = 6  ⇒ position 6-এ error → bit উল্টে 
 
 ---
 
-### Q6. Multiplexer (MUX)-এর কাজ কোনটি? *(Easy)*
+### Q6. Multiplexer (MUX)-এর কাজ কোনটি? _(Easy)_
+
 - ক) এক input থেকে অনেক output তৈরি করা
 - খ) অনেক input-কে একটি shared link-এ পাঠানো
 - গ) Analog signal-কে digital করা
@@ -937,7 +977,8 @@ Syndrome (c4 c2 c1) = 110 = 6  ⇒ position 6-এ error → bit উল্টে 
 
 ---
 
-### Q7. একটি system-এ baud rate 2000 এবং প্রতি signal element-এ 3 bit থাকে। Bit rate কত? *(Medium)*
+### Q7. একটি system-এ baud rate 2000 এবং প্রতি signal element-এ 3 bit থাকে। Bit rate কত? _(Medium)_
+
 - ক) 2000 bps
 - খ) 3000 bps
 - গ) 6000 bps
@@ -948,7 +989,8 @@ Syndrome (c4 c2 c1) = 110 = 6  ⇒ position 6-এ error → bit উল্টে 
 
 ---
 
-### Q8. Noiseless channel-এর bandwidth 4 kHz এবং 8টি signal level ব্যবহার হলে Nyquist অনুযায়ী সর্বোচ্চ bit rate কত? *(Medium)*
+### Q8. Noiseless channel-এর bandwidth 4 kHz এবং 8টি signal level ব্যবহার হলে Nyquist অনুযায়ী সর্বোচ্চ bit rate কত? _(Medium)_
+
 - ক) 24 kbps
 - খ) 12 kbps
 - গ) 32 kbps
@@ -959,7 +1001,8 @@ Syndrome (c4 c2 c1) = 110 = 6  ⇒ position 6-এ error → bit উল্টে 
 
 ---
 
-### Q9. একটি noisy channel-এর bandwidth 1 MHz এবং SNR = 63। Shannon capacity কত? *(Medium)*
+### Q9. একটি noisy channel-এর bandwidth 1 MHz এবং SNR = 63। Shannon capacity কত? _(Medium)_
+
 - ক) 1 Mbps
 - খ) 6 Mbps
 - গ) 63 Mbps
@@ -970,7 +1013,8 @@ Syndrome (c4 c2 c1) = 110 = 6  ⇒ position 6-এ error → bit উল্টে 
 
 ---
 
-### Q10. Single-mode fiber সম্পর্কে কোন তথ্যটি সঠিক? *(Medium)*
+### Q10. Single-mode fiber সম্পর্কে কোন তথ্যটি সঠিক? _(Medium)_
+
 - ক) Core ব্যাস multimode-এর চেয়ে বড় এবং LED ব্যবহার করে
 - খ) Multimode-এর চেয়ে সস্তা
 - গ) প্রধানত স্বল্প দূরত্বের building LAN-এ ব্যবহৃত
@@ -981,7 +1025,8 @@ Syndrome (c4 c2 c1) = 110 = 6  ⇒ position 6-এ error → bit উল্টে 
 
 ---
 
-### Q11. WDM (Wavelength Division Multiplexing)-এ কী multiplex করা হয়? *(Medium)*
+### Q11. WDM (Wavelength Division Multiplexing)-এ কী multiplex করা হয়? _(Medium)_
+
 - ক) Optical fiber-এ ভিন্ন তরঙ্গদৈর্ঘ্যের আলোক signal
 - খ) আলাদা time slot-এ digital data
 - গ) আলাদা carrier frequency-তে radio signal
@@ -992,7 +1037,8 @@ Syndrome (c4 c2 c1) = 110 = 6  ⇒ position 6-এ error → bit উল্টে 
 
 ---
 
-### Q12. Datagram packet switching সম্পর্কে সঠিক বক্তব্য কোনটি? *(Medium)*
+### Q12. Datagram packet switching সম্পর্কে সঠিক বক্তব্য কোনটি? _(Medium)_
+
 - ক) Packet সবসময় ক্রমানুসারে গন্তব্যে পৌঁছায়
 - খ) Data পাঠানোর আগে connection setup করতে হয়
 - গ) প্রতিটি packet-এর জন্য আলাদা bandwidth reserve থাকে
@@ -1003,7 +1049,8 @@ Syndrome (c4 c2 c1) = 110 = 6  ⇒ position 6-এ error → bit উল্টে 
 
 ---
 
-### Q13. 7-bit data **1011011**-এ **even parity** যোগ করলে (parity bit শেষে বসিয়ে) 8-bit codeword কী হবে? *(Medium)*
+### Q13. 7-bit data **1011011**-এ **even parity** যোগ করলে (parity bit শেষে বসিয়ে) 8-bit codeword কী হবে? _(Medium)_
+
 - ক) 10110110
 - খ) 10110111
 - গ) 01011011
@@ -1014,7 +1061,8 @@ Syndrome (c4 c2 c1) = 110 = 6  ⇒ position 6-এ error → bit উল্টে 
 
 ---
 
-### Q14. 7-bit data-র জন্য Hamming code-এ ন্যূনতম কতটি redundant (parity) bit লাগবে? *(Medium)*
+### Q14. 7-bit data-র জন্য Hamming code-এ ন্যূনতম কতটি redundant (parity) bit লাগবে? _(Medium)_
+
 - ক) 2
 - খ) 3
 - গ) 4
@@ -1025,7 +1073,8 @@ Syndrome (c4 c2 c1) = 110 = 6  ⇒ position 6-এ error → bit উল্টে 
 
 ---
 
-### Q15. একটি channel-এর bandwidth 3 kHz এবং SNR = **0 dB**। Shannon capacity কত? *(Tricky)*
+### Q15. একটি channel-এর bandwidth 3 kHz এবং SNR = **0 dB**। Shannon capacity কত? _(Tricky)_
+
 - ক) 3000 bps
 - খ) 0 bps
 - গ) 6000 bps
@@ -1036,7 +1085,8 @@ Syndrome (c4 c2 c1) = 110 = 6  ⇒ position 6-এ error → bit উল্টে 
 
 ---
 
-### Q16. **10BASE2** (Thinnet) Ethernet-এর সর্বোচ্চ segment দৈর্ঘ্য কত? *(Tricky)*
+### Q16. **10BASE2** (Thinnet) Ethernet-এর সর্বোচ্চ segment দৈর্ঘ্য কত? _(Tricky)_
+
 - ক) 100 m
 - খ) 500 m
 - গ) 1000 m
@@ -1047,7 +1097,8 @@ Syndrome (c4 c2 c1) = 110 = 6  ⇒ position 6-এ error → bit উল্টে 
 
 ---
 
-### Q17. **পূর্ণ 100 মিটার** দৈর্ঘ্যে 10 Gbps Ethernet (10GBASE-T) চালাতে ন্যূনতম কোন UTP category লাগে? *(Tricky)*
+### Q17. **পূর্ণ 100 মিটার** দৈর্ঘ্যে 10 Gbps Ethernet (10GBASE-T) চালাতে ন্যূনতম কোন UTP category লাগে? _(Tricky)_
+
 - ক) Cat 5e
 - খ) Cat 6
 - গ) Cat 6a
@@ -1058,7 +1109,8 @@ Syndrome (c4 c2 c1) = 110 = 6  ⇒ position 6-এ error → bit উল্টে 
 
 ---
 
-### Q18. Synchronous TDM-এ কোনো source-এর পাঠানোর মতো data না থাকলে তার জন্য বরাদ্দ time slot-এর কী হয়? *(Tricky)*
+### Q18. Synchronous TDM-এ কোনো source-এর পাঠানোর মতো data না থাকলে তার জন্য বরাদ্দ time slot-এর কী হয়? _(Tricky)_
+
 - ক) Slot বাদ দিয়ে পরের source-কে দেওয়া হয়
 - খ) অন্য source-কে dynamic বরাদ্দ করা হয়
 - গ) Slot-এ address যোগ করে পাঠানো হয়
@@ -1069,7 +1121,8 @@ Syndrome (c4 c2 c1) = 110 = 6  ⇒ position 6-এ error → bit উল্টে 
 
 ---
 
-### Q19. নিচের কোন প্রযুক্তি **Virtual-circuit (connection-oriented)** পদ্ধতি ব্যবহার করে? *(Tricky)*
+### Q19. নিচের কোন প্রযুক্তি **Virtual-circuit (connection-oriented)** পদ্ধতি ব্যবহার করে? _(Tricky)_
+
 - ক) ATM
 - খ) IP
 - গ) UDP
@@ -1080,7 +1133,8 @@ Syndrome (c4 c2 c1) = 110 = 6  ⇒ position 6-এ error → bit উল্টে 
 
 ---
 
-### Q20. Simple (single) parity check কোন ধরনের error **ধরতে পারে না**? *(Tricky)*
+### Q20. Simple (single) parity check কোন ধরনের error **ধরতে পারে না**? _(Tricky)_
+
 - ক) Single-bit error
 - খ) জোড় সংখ্যক (যেমন 2-bit) error
 - গ) তিন-bit error
@@ -1093,16 +1147,16 @@ Syndrome (c4 c2 c1) = 110 = 6  ⇒ position 6-এ error → bit উল্টে 
 
 ## ✅ Answer Key
 
-| Q | উত্তর | Q | উত্তর | Q | উত্তর | Q | উত্তর |
-|---|---|---|---|---|---|---|---|
-| 1 | খ | 6 | খ | 11 | ক | 16 | ঘ |
-| 2 | ঘ | 7 | গ | 12 | ঘ | 17 | গ |
-| 3 | ক | 8 | ক | 13 | খ | 18 | ঘ |
-| 4 | গ | 9 | খ | 14 | গ | 19 | ক |
-| 5 | গ | 10 | ঘ | 15 | ক | 20 | খ |
+| Q   | উত্তর | Q   | উত্তর | Q   | উত্তর | Q   | উত্তর |
+| --- | ----- | --- | ----- | --- | ----- | --- | ----- |
+| 1   | খ     | 6   | খ     | 11  | ক     | 16  | ঘ     |
+| 2   | ঘ     | 7   | গ     | 12  | ঘ     | 17  | গ     |
+| 3   | ক     | 8   | ক     | 13  | খ     | 18  | ঘ     |
+| 4   | গ     | 9   | খ     | 14  | গ     | 19  | ক     |
+| 5   | গ     | 10  | ঘ     | 15  | ক     | 20  | খ     |
 
 **ফল:** ক = 5 (Q3, 8, 11, 15, 19) | খ = 5 (Q1, 6, 9, 13, 20) | গ = 5 (Q4, 5, 7, 14, 17) | ঘ = 5 (Q2, 10, 12, 16, 18)
 
 ---
 
-*📌 Part 2 (Subtopic 6–8): Network Topology, Devices, OSI vs TCP/IP, Data Link Layer — পরবর্তী ফাইলে।*
+_📌 Part 2 (Subtopic 6–8): Network Topology, Devices, OSI vs TCP/IP, Data Link Layer — পরবর্তী ফাইলে।_
