@@ -1,4 +1,4 @@
-# ch11-ET & Big Data - Part 3
+# ch11-Big Data-Part 3
 
 # 🚀 Emerging Technologies and Big Data — Part 3
 

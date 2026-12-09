@@ -1,4 +1,4 @@
-# ch12-Data Center & Cloud - Part 1
+# ch12-Data Center-Part 1
 
 # 📘 Data Centre, Cloud Computing and Virtualization — Part 1
 
