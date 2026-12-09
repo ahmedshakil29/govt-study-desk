@@ -1,6 +1,6 @@
 # IT Jobs — Most Important MCQ
 
-**মোট প্রশ্ন:** ৩৮টি
+**মোট প্রশ্ন:** ১৪০টি
 
 ---
 
@@ -323,8 +323,6 @@ SELECT s.name, d.dept_name
 FROM students s
 FULL OUTER JOIN departments d ON s.dept_id = d.id;
 ```
-
-⚠️ **নোট:** CROSS JOIN সব সম্ভাব্য জোড়া (Cartesian product) দেয়, যা এখানে চাওয়া অর্থ নয়। MySQL সরাসরি FULL OUTER JOIN সমর্থন করে না; সাধারণত LEFT ও RIGHT JOIN-এর UNION দিয়ে করা হয়।
 
 **ভুল অপশন:**
 
@@ -868,36 +866,6 @@ CREATE TABLE users (
 
 ---
 
-# IT Jobs Preparation Hub — MCQ সমাধান (প্রশ্ন ৩৯–৭৯)
-
-> আপলোড করা অংশে মোট **৪১টি** প্রশ্ন আছে। ৪০টি পূর্ণাঙ্গ। ৭৯ নম্বর প্রশ্নের অপশন ও উত্তর আপলোড করা পৃষ্ঠায় নেই।
-> উৎসের A, B, C, D অপশন এখানে যথাক্রমে ক, খ, গ, ঘ।
-
-## যাচাইয়ের ফলাফল: ভুল উত্তরের টেবিল
-
-| প্রশ্ন | PDF-এর উত্তর | সঠিক উত্তর         | মন্তব্য                      |
-| ------ | ------------ | ------------------ | ---------------------------- |
-| ৩৯–৭৮  | —            | —                  | কোনো ভুল উত্তর পাওয়া যায়নি |
-| ৭৯     | দেওয়া নেই   | নির্ধারণ করা হয়নি | অপশন অনুপস্থিত               |
-
-## ⚠️ যেগুলোতে সতর্ক থাকবে
-
-| প্রশ্ন | কেন                                                                |
-| ------ | ------------------------------------------------------------------ |
-| ৪১     | LFU-র কিছু বাস্তবায়নেও anomaly হতে পারে                           |
-| ৪৪     | Flow control-এর window আর congestion window আলাদা                  |
-| ৫০     | তালিকার বাইরের contiguous allocation-এও external fragmentation হয় |
-| ৫৬     | SJF-এর optimality শর্তসাপেক্ষ                                      |
-| ৫৭     | Height-এর সংজ্ঞাভেদে উত্তর n অথবা n−1                              |
-| ৬০     | calloc() ও realloc()-ও ব্যবহৃত হয়                                 |
-| ৬৪     | তালিকার বাইরেও unstable sort আছে                                   |
-| ৬৫     | Classful addressing এখন ঐতিহাসিক                                   |
-| ৬৬     | DBMS ভেদে বাস্তব আচরণ কিছুটা ভিন্ন                                 |
-| ৭৩     | BCNF-ও এই ধরনের নির্ভরতা দূর করে                                   |
-| ৭৯     | প্রশ্নটি অসম্পূর্ণ                                                 |
-
----
-
 ### ৩৯. Which command removes table structure?
 
 - ক. DELETE
@@ -1144,7 +1112,7 @@ n²      = 1,048,576
 Heap Sort-এর কাজ n log n হারে বাড়ে, n² হারে নয় ✔
 ```
 
-⚠️ **নোট:** সব key সমান হলে best case O(n) হতে পারে। প্রশ্নে সাধারণ (average/worst) complexity বোঝানো হয়েছে।
+⚠️ **নোট:** সব key সমান হলে best case O(n) হতে পারে। প্রশ্নে সাধারণ (average/worst) complexity বোঝানো হয়।
 
 **ভুল অপশন:**
 
@@ -1182,7 +1150,7 @@ Heap Sort-এর কাজ n log n হারে বাড়ে, n² হার�
 
 উদাহরণ: 10 KB ও 15 KB আলাদা দুটি ফাঁকা অংশ থাকলে মোট 25 KB, তবু একটানা 20 KB segment বসবে না।
 
-⚠️ **নোট:** Contiguous allocation (variable partition)-এও external fragmentation হয়। অপশনে সেটি নেই।
+⚠️ **নোট:** Contiguous allocation (variable partition)-এও external fragmentation হয়।
 
 **ভুল অপশন:**
 
@@ -1263,7 +1231,7 @@ INNER JOIN result r ON s.id = r.student_id;
 
 ---
 
-### ৫৫. ACID property "I" stands for
+### ৫৫. CAID property "I" stands for
 
 - ক. Integrity
 - **খ. Isolation** ✅
@@ -1813,34 +1781,6 @@ h = 2 ✔
 
 ---
 
-# IT Jobs Preparation Hub — MCQ সমাধান (প্রশ্ন ৭৯–১০০)
-
-> মোট **২২টি** প্রশ্ন। উৎসের A, B, C, D অপশন এখানে যথাক্রমে ক, খ, গ, ঘ।
-> ৭৯ নম্বর প্রশ্নের লেখা আগের পৃষ্ঠায় এবং অপশন ও উত্তর এই অংশের প্রথম পৃষ্ঠায় ছিল। এখানে সম্পূর্ণ করে দেওয়া হলো।
-
-## যাচাইয়ের ফলাফল: ভুল উত্তরের টেবিল
-
-| প্রশ্ন | PDF-এর উত্তর | সঠিক উত্তর | মন্তব্য                      |
-| ------ | ------------ | ---------- | ---------------------------- |
-| ৭৯–১০০ | —            | —          | কোনো ভুল উত্তর পাওয়া যায়নি |
-
-## ⚠️ যেগুলোতে সতর্ক থাকবে
-
-| প্রশ্ন | কেন                                                      |
-| ------ | -------------------------------------------------------- |
-| ৭৯     | SJF-এও starvation হয়, কিন্তু "SJF only" কথাটি ভুল       |
-| ৮৪     | অপশনের log n বলতে O(log n) বোঝানো হয়েছে                 |
-| ৮৫     | কিছু অন্য RAID বিন্যাসও দুটি disk failure সহ্য করতে পারে |
-| ৮৮     | আনুষ্ঠানিক সংজ্ঞায় "superkey" বলা হয়                   |
-| ৯১     | প্রতিটি resource-এর একটি instance ধরা হয়েছে             |
-| ৯২     | Internal node-এ key-র সাথে child pointer-ও থাকে          |
-| ৯৩     | HTTP/3 UDP port 443 ব্যবহার করে                          |
-| ৯৪     | অপশন গ নিয়ে বিভ্রান্তি হতে পারে                         |
-| ৯৬     | Semaphore বাস্তবায়নভেদে আচরণের বিবরণ ভিন্ন              |
-| ৯৮     | বিশেষ বাস্তবায়নে worst case O(n)-এর চেয়ে ভালো          |
-
----
-
 ### ৭৯. Starvation can occur in
 
 - ক. FCFS
@@ -1849,8 +1789,6 @@ h = 2 ✔
 - ঘ. SJF only
 
 **ব্যাখ্যা:** Starvation মানে কোনো process অনির্দিষ্টকাল CPU না পাওয়া। Priority scheduling-এ বারবার বেশি priority-র process এলে কম priority-র process অপেক্ষাতেই থাকে। প্রতিকার **aging**: অপেক্ষার সময় বাড়ার সাথে priority বাড়ানো।
-
-⚠️ **নোট:** SJF/SRTF-এ ছোট job আসতে থাকলে লম্বা job-ও starve করে। অপশন ঘ বলছে "শুধু SJF", তাই সেটি ভুল।
 
 **ভুল অপশন:**
 
@@ -2086,9 +2024,7 @@ AVL তা হতে দেয় না ✔
 - গ. 2NF
 - ঘ. 4NF
 
-**ব্যাখ্যা:** BCNF-এ প্রতিটি non-trivial functional dependency X → Y-র X-কে key হতে হয়।
-
-⚠️ **নোট:** আনুষ্ঠানিক সংজ্ঞা: X অবশ্যই **superkey**। X ন্যূনতম (minimal) determinant হলে "candidate key" কথাটি খাটে। পরীক্ষায় প্রশ্নের ভাষাটি BCNF-ই নির্দেশ করে।
+**ব্যাখ্যা:** BCNF-এ প্রতিটি non-trivial functional dependency X → Y-র X-কে key হতে হয়। BCNF-এর মূল শর্ত: Every determinant must be a candidate key.
 
 **ভুল অপশন:**
 
@@ -2349,8 +2285,6 @@ Chain-এ উপাদান = 4
 শেষ উপাদান খুঁজতে তুলনা = 4 = n ✔
 ```
 
-⚠️ **নোট:** Bucket-এ balanced tree রাখলে worst case O(log n) হতে পারে (যেমন নির্দিষ্ট শর্তে Java 8+ `HashMap`)। Cuckoo hashing-এ lookup worst case O(1)। পাঠ্যবইয়ের সাধারণ hash table-এর উত্তর O(n)।
-
 **ভুল অপশন:**
 
 - O(1): average case।
@@ -2391,31 +2325,9 @@ Chain-এ উপাদান = 4
 - Prim: Minimum Spanning Tree বের করে।
 - Kruskal: এটিও Minimum Spanning Tree-র algorithm।
 
-# IT Jobs Preparation Hub — Most Important MCQs (প্রশ্ন ১–৪০)
-
-**মোট প্রশ্ন:** ৪০টি
-**যাচাইয়ের তারিখ:** ১ ডিসেম্বর ২০২৬
-**অপশন চিহ্ন:** PDF-এর A, B, C, D = এই ফাইলের ক, খ, গ, ঘ
-
-## যাচাইয়ের ফলাফল
-
-৪০টি প্রশ্নে কোনো উত্তর নিশ্চিতভাবে ভুল পাওয়া যায়নি। তবে নিচের প্রশ্নগুলোতে মতভেদ, শর্ত বা শব্দচয়নের সমস্যা আছে।
-
-### সতর্কতার প্রশ্ন (⚠️)
-
-| প্রশ্ন | PDF-এর উত্তর    | মন্তব্য                                                                 |
-| ------ | --------------- | ----------------------------------------------------------------------- |
-| ৬      | ঘ (Round Robin) | FCFS-ও সাধারণ শর্তে starvation-free; পরীক্ষার প্রচলিত উত্তর Round Robin |
-| ৯      | খ (LRU)         | সবচেয়ে কম fault দেয় Optimal (অপশনে নেই); LRU সব ক্ষেত্রে সেরা নয়     |
-| ১১     | গ (3NF)         | BCNF-ও transitive dependency রাখে না; তবে প্রথম দূর করে 3NF             |
-| ১৬     | খ (Reliable)    | TCP connection-oriented এবং stateful-ও                                  |
-| ২১     | গ               | কিছু মডেলে প্রথম ধাপ Planning (অপশনে নেই)                               |
-| ২৪     | খ               | সঠিকভাবে বললে "linearly independent path"-এর সংখ্যা, সব path নয়        |
-| ৩৮     | ক (2^l)         | root level 0 হলে ক; root level 1 হলে খ                                  |
-
 ---
 
-### ১. Time complexity of Binary Search?
+### ১০১. Time complexity of Binary Search?
 
 - ক. O(n)
 - **খ. O(log n)** ✅
@@ -2454,7 +2366,7 @@ log₂ 16 = 4 ✓
 
 ---
 
-### ২. Worst-case complexity of Quick Sort?
+### ১০২. Worst-case complexity of Quick Sort?
 
 - ক. O(n log n)
 - খ. O(log n)
@@ -2487,7 +2399,7 @@ n = 5 হলে তুলনা = 4 + 3 + 2 + 1 = 10
 
 ---
 
-### ৩. Which data structure uses LIFO?
+### ১০৩. Which data structure uses LIFO?
 
 - ক. Queue
 - **খ. Stack** ✅
@@ -2506,7 +2418,7 @@ n = 5 হলে তুলনা = 4 + 3 + 2 + 1 = 10
 
 ---
 
-### ৪. Minimum number of edges in a tree with n nodes?
+### ১০৪. Minimum number of edges in a tree with n nodes?
 
 - ক. n
 - খ. n+1
@@ -2541,7 +2453,7 @@ edge আছে 3টি
 
 ---
 
-### ৫. BFS uses:
+### ১০৫. BFS uses:
 
 - ক. Stack
 - **খ. Queue** ✅
@@ -2558,7 +2470,7 @@ edge আছে 3টি
 
 ---
 
-### ৬. Which scheduling avoids starvation?
+### ১০৬. Which scheduling avoids starvation?
 
 - ক. FCFS
 - খ. SJF
@@ -2577,7 +2489,7 @@ edge আছে 3টি
 
 ---
 
-### ৭. Deadlock requires:
+### ১০৭. Deadlock requires:
 
 - ক. 2 conditions
 - খ. 3 conditions
@@ -2599,7 +2511,7 @@ edge আছে 3টি
 
 ---
 
-### ৮. Thrashing occurs due to:
+### ১০৮. Thrashing occurs due to:
 
 - ক. CPU overload
 - **খ. Excessive paging** ✅
@@ -2616,7 +2528,7 @@ edge আছে 3টি
 
 ---
 
-### ৯. Page replacement algorithm with least faults generally:
+### ১০৯. Page replacement algorithm with least faults generally:
 
 - ক. FIFO
 - **খ. LRU** ✅
@@ -2635,7 +2547,7 @@ edge আছে 3টি
 
 ---
 
-### ১০. Semaphore is used for:
+### ১১০. Semaphore is used for:
 
 - ক. Scheduling
 - খ. Memory allocation
@@ -2660,7 +2572,7 @@ signal(S);    // resource ছেড়ে দেওয়া
 
 ---
 
-### ১১. Which normal form removes transitive dependency?
+### ১১১. Which normal form removes transitive dependency?
 
 - ক. 1NF
 - খ. 2NF
@@ -2681,7 +2593,7 @@ signal(S);    // resource ছেড়ে দেওয়া
 
 ---
 
-### ১২. ACID property 'A' stands for:
+### ১১২. ACID property 'A' stands for:
 
 - ক. Accuracy
 - **খ. Atomicity** ✅
@@ -2696,7 +2608,7 @@ signal(S);    // resource ছেড়ে দেওয়া
 
 ---
 
-### ১৩. Primary key can be:
+### ১১৩. Primary key can be:
 
 - ক. NULL
 - খ. Duplicate
@@ -2720,7 +2632,7 @@ CREATE TABLE students (
 
 ---
 
-### ১৪. SQL clause used with aggregate & non-aggregate column:
+### ১১৪. SQL clause used with aggregate & non-aggregate column:
 
 - ক. HAVING
 - খ. WHERE
@@ -2744,7 +2656,7 @@ HAVING COUNT(*) > 10;
 
 ---
 
-### ১৫. Join that returns common records:
+### ১১৫. Join that returns common records:
 
 - ক. LEFT
 - খ. RIGHT
@@ -2767,7 +2679,7 @@ INNER JOIN departments d ON s.dept_id = d.id;
 
 ---
 
-### ১৬. TCP is:
+### ১১৬. TCP is:
 
 - ক. Connectionless
 - **খ. Reliable** ✅
@@ -2786,7 +2698,7 @@ INNER JOIN departments d ON s.dept_id = d.id;
 
 ---
 
-### ১৭. Which layer handles routing?
+### ১১৭. Which layer handles routing?
 
 - ক. Transport
 - **খ. Network** ✅
@@ -2803,7 +2715,7 @@ INNER JOIN departments d ON s.dept_id = d.id;
 
 ---
 
-### ১৮. Port number size:
+### ১১৮. Port number size:
 
 - ক. 8 bit
 - **খ. 16 bit** ✅
@@ -2830,7 +2742,7 @@ INNER JOIN departments d ON s.dept_id = d.id;
 
 ---
 
-### ১৯. IPv4 size:
+### ১১৯. IPv4 size:
 
 - ক. 16 bit
 - **খ. 32 bit** ✅
@@ -2862,7 +2774,7 @@ INNER JOIN departments d ON s.dept_id = d.id;
 
 ---
 
-### ২০. Sliding window is used for:
+### ১২০. Sliding window is used for:
 
 - ক. Routing
 - **খ. Flow control** ✅
@@ -2879,7 +2791,7 @@ INNER JOIN departments d ON s.dept_id = d.id;
 
 ---
 
-### ২১. First phase of SDLC:
+### ১২১. First phase of SDLC:
 
 - ক. Coding
 - খ. Testing
@@ -2896,7 +2808,7 @@ INNER JOIN departments d ON s.dept_id = d.id;
 
 ---
 
-### ২২. Waterfall model is:
+### ১২২. Waterfall model is:
 
 - ক. Iterative
 - **খ. Linear** ✅
@@ -2915,7 +2827,7 @@ INNER JOIN departments d ON s.dept_id = d.id;
 
 ---
 
-### ২৩. Black-box testing checks:
+### ১২৩. Black-box testing checks:
 
 - ক. Internal logic
 - খ. Code
@@ -2930,7 +2842,7 @@ INNER JOIN departments d ON s.dept_id = d.id;
 
 ---
 
-### ২৪. Cyclomatic complexity measures:
+### ১২৪. Cyclomatic complexity measures:
 
 - ক. Code length
 - **খ. Number of paths** ✅
@@ -2973,7 +2885,7 @@ V(G) = decision + 1 = 2 ✓
 
 ---
 
-### ২৫. Agile focuses on:
+### ১২৫. Agile focuses on:
 
 - ক. Documentation
 - **খ. Customer interaction** ✅
@@ -2999,7 +2911,7 @@ Agile-এ ছোট iteration-এ কাজ করে নিয়মিত cust
 
 ---
 
-### ২৬. Lexical analyzer generates:
+### ১২৬. Lexical analyzer generates:
 
 - ক. Parse tree
 - **খ. Tokens** ✅
@@ -3018,7 +2930,7 @@ Agile-এ ছোট iteration-এ কাজ করে নিয়মিত cust
 
 ---
 
-### ২৭. Parsing is done in:
+### ১২৭. Parsing is done in:
 
 - ক. Lexical phase
 - **খ. Syntax phase** ✅
@@ -3037,7 +2949,7 @@ Agile-এ ছোট iteration-এ কাজ করে নিয়মিত cust
 
 ---
 
-### ২৮. Symbol table stores:
+### ১২৮. Symbol table stores:
 
 - ক. Keywords
 - **খ. Identifiers info** ✅
@@ -3054,7 +2966,7 @@ Agile-এ ছোট iteration-এ কাজ করে নিয়মিত cust
 
 ---
 
-### ২৯. XOR truth output when inputs differ?
+### ১২৯. XOR truth output when inputs differ?
 
 - ক. 0
 - **খ. 1** ✅
@@ -3074,7 +2986,7 @@ Agile-এ ছোট iteration-এ কাজ করে নিয়মিত cust
 
 ---
 
-### ৩০. Flip-flop is:
+### ১৩০. Flip-flop is:
 
 - ক. Combinational
 - **খ. Sequential** ✅
@@ -3091,7 +3003,7 @@ Agile-এ ছোট iteration-এ কাজ করে নিয়মিত cust
 
 ---
 
-### ৩১. Number of select lines in 8:1 MUX:
+### ১৩১. Number of select lines in 8:1 MUX:
 
 - ক. 2
 - **খ. 3** ✅
@@ -3120,7 +3032,7 @@ Agile-এ ছোট iteration-এ কাজ করে নিয়মিত cust
 
 ---
 
-### ৩২. Heap data structure used in:
+### ১৩২. Heap data structure used in:
 
 - ক. BFS
 - খ. DFS
@@ -3139,7 +3051,7 @@ Agile-এ ছোট iteration-এ কাজ করে নিয়মিত cust
 
 ---
 
-### ৩৩. Worst-case BST search:
+### ১৩৩. Worst-case BST search:
 
 - ক. O(log n)
 - **খ. O(n)** ✅
@@ -3172,7 +3084,7 @@ skewed tree-তে h = n − 1 (edge হিসেবে)
 
 ---
 
-### ৩৪. Context switch occurs in:
+### ১৩৪. Context switch occurs in:
 
 - ক. Process
 - খ. Thread
@@ -3185,7 +3097,7 @@ skewed tree-তে h = n − 1 (edge হিসেবে)
 
 ---
 
-### ৩৫. Which avoids deadlock?
+### ১৩৫. Which avoids deadlock?
 
 - **ক. Banker's Algorithm** ✅
 - খ. FIFO
@@ -3204,7 +3116,7 @@ skewed tree-তে h = n − 1 (edge হিসেবে)
 
 ---
 
-### ৩৬. Foreign key ensures:
+### ১৩৬. Foreign key ensures:
 
 - ক. Redundancy
 - **খ. Integrity** ✅
@@ -3228,7 +3140,7 @@ CREATE TABLE enrollments (
 
 ---
 
-### ৩৭. DNS works on:
+### ১৩৭. DNS works on:
 
 - ক. TCP
 - খ. UDP
@@ -3244,9 +3156,9 @@ CREATE TABLE enrollments (
 
 ---
 
-### ৩৮. Binary tree max nodes at level l:
+### ১৩৮. Binary tree max nodes at level l:
 
-- **ক. 2^l** ✅ _(root level 0 হলে; PDF-এর উত্তর)_
+- **ক. 2^l** ✅ _(root level 0 হলে)_
 - **খ. 2^(l-1)** ✅ _(root level 1 হলে)_
 - গ. l²
 - ঘ. 2l
@@ -3287,7 +3199,7 @@ root level 1 হলে l = 3, 2³⁻¹ = 4 ✓
 
 ---
 
-### ৩৯. Hashing average search:
+### ১৩৯. Hashing average search:
 
 - **ক. O(1)** ✅
 - খ. O(n)
@@ -3320,7 +3232,7 @@ n = 50, m = 100 হলে α = 0.5
 
 ---
 
-### ৪০. Virtual memory provides:
+### ১৪০. Virtual memory provides:
 
 - ক. Extra CPU
 - **খ. Extra RAM illusion** ✅
