@@ -1,4 +1,4 @@
-# ch08-Banking Technology - Part 2
+# ch08-Bank Tech-Part 2
 
 # 💳 Banking Technology — Part 2: Cards, Security ও Cross-border Payment
 

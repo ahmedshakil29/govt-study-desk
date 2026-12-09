@@ -1,4 +1,4 @@
-# ch08-Banking Technology - Part 1
+# ch08-Bank Tech-Part 1
 
 # 🏦 Banking Technology — Part 1: Fintech, CBS ও Payment Systems
 

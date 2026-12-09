@@ -1,4 +1,4 @@
-# ch08-Banking Technology - Part 4
+# ch08-Bank Tech-Part 4
 
 # ⛓️ Banking Technology — Part 4: Blockchain, CBDC, AI ও Financial Inclusion
 

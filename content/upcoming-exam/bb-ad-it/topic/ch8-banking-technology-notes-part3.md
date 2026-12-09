@@ -1,4 +1,4 @@
-# ch08-Banking Technology - Part 3
+# ch08-Bank Tech-Part 3
 
 # 🌐 Banking Technology — Part 3: Digital Banking, Open Banking ও Regulation
 
