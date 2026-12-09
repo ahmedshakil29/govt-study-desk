@@ -1,4 +1,4 @@
-# ch05-OS - Part 1
+# ch06-OS - Part 1
 
 # Operating Systems — Exam Notes (Part 1)
 
